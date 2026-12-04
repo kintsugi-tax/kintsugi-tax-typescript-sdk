@@ -25,6 +25,11 @@ import {
   SourceEnum$outboundSchema,
 } from "./sourceenum.js";
 import {
+  TransactionDirectionEnum,
+  TransactionDirectionEnum$inboundSchema,
+  TransactionDirectionEnum$outboundSchema,
+} from "./transactiondirectionenum.js";
+import {
   TransactionItemEstimateBase,
   TransactionItemEstimateBase$inboundSchema,
   TransactionItemEstimateBase$Outbound,
@@ -114,6 +119,7 @@ export type TransactionEstimatePublicRequestAddress = {
  * This model excludes internal fields like enriched_fields and total_amount that should not be exposed in API docs.
  */
 export type TransactionEstimatePublicRequest = {
+  direction?: TransactionDirectionEnum | undefined;
   /**
    * The date of the transaction in ISO 8601 format (e.g., 2025-01-25T12:00:00Z).
    */
@@ -273,6 +279,7 @@ export const TransactionEstimatePublicRequest$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    direction: TransactionDirectionEnum$inboundSchema.optional(),
     date: z.string().datetime({ offset: true }).transform(v => new Date(v)),
     external_id: z.string(),
     currency: CurrencyEnum$inboundSchema,
@@ -293,6 +300,7 @@ export const TransactionEstimatePublicRequest$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type TransactionEstimatePublicRequest$Outbound = {
+  direction?: string | undefined;
   date: string;
   external_id: string;
   currency: string;
@@ -311,6 +319,7 @@ export const TransactionEstimatePublicRequest$outboundSchema: z.ZodType<
   TransactionEstimatePublicRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    direction: TransactionDirectionEnum$outboundSchema.optional(),
     date: z.date().transform(v => v.toISOString()),
     externalId: z.string(),
     currency: CurrencyEnum$outboundSchema,
