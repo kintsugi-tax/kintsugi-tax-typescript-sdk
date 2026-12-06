@@ -194,6 +194,7 @@ export * from "./quarterlyprepaydeduction.js";
 export * from "./registrationcategoryenum.js";
 export * from "./registrationcreatepayload.js";
 export * from "./registrationjurisdictionoptionread.js";
+export * from "./registrationobligationread.js";
 export * from "./registrationread.js";
 export * from "./registrationreadwithpassword.js";
 export * from "./registrationsregimeenum.js";
