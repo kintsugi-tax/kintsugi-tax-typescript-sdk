@@ -8,6 +8,12 @@ import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
+  RegistrationObligationRead,
+  RegistrationObligationRead$inboundSchema,
+  RegistrationObligationRead$Outbound,
+  RegistrationObligationRead$outboundSchema,
+} from "./registrationobligationread.js";
+import {
   TaxTypeEnum,
   TaxTypeEnum$inboundSchema,
   TaxTypeEnum$outboundSchema,
@@ -40,6 +46,10 @@ export type CustomerJurisdictionSpecificFieldsResponse = {
    * Tax types that can be imported for this jurisdiction.
    */
   taxTypes: Array<TaxTypeEnum>;
+  /**
+   * Registrations this jurisdiction has, as tax type and home rule city pairs. Only the statewide entries (locality null) can be imported today; a city entry cannot.
+   */
+  obligations: Array<RegistrationObligationRead>;
 };
 
 /** @internal */
@@ -53,6 +63,7 @@ export const CustomerJurisdictionSpecificFieldsResponse$inboundSchema:
         jurisdiction_fields_json_schema: z.record(z.any()),
         metadata: z.record(z.any()),
         tax_types: z.array(TaxTypeEnum$inboundSchema),
+        obligations: z.array(RegistrationObligationRead$inboundSchema),
       }).transform((v) => {
         return remap$(v, {
           "country_code": "countryCode",
@@ -71,6 +82,7 @@ export type CustomerJurisdictionSpecificFieldsResponse$Outbound = {
   jurisdiction_fields_json_schema: { [k: string]: any };
   metadata: { [k: string]: any };
   tax_types: Array<string>;
+  obligations: Array<RegistrationObligationRead$Outbound>;
 };
 
 /** @internal */
@@ -87,6 +99,7 @@ export const CustomerJurisdictionSpecificFieldsResponse$outboundSchema:
       jurisdictionFieldsJsonSchema: z.record(z.any()),
       metadata: z.record(z.any()),
       taxTypes: z.array(TaxTypeEnum$outboundSchema),
+      obligations: z.array(RegistrationObligationRead$outboundSchema),
     }).transform((v) => {
       return remap$(v, {
         countryCode: "country_code",
