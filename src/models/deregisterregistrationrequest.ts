@@ -19,7 +19,7 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
  */
 export type DeregisterRegistrationRequest = {
   /**
-   * Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted.
+   * Effective date the permit closes with the jurisdiction (YYYY-MM-DD). Past and future dates are accepted, but not a date before the registration date.
    */
   closureDate: RFCDate;
   /**

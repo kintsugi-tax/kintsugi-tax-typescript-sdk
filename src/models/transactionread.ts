@@ -321,15 +321,15 @@ export type TransactionRead = {
    */
   transactionItems: Array<TransactionItemRead>;
   /**
-   * Recoverable input VAT across this transaction's lines, in the transaction's currency. 0.00 for sales and outside the EU and UK.
+   * Recoverable input VAT or Canada ITC/ITR across this transaction's lines, in the transaction's currency. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries.
    */
   totalRecoverableInputVat?: string | undefined;
   /**
-   * Recoverable input VAT across this transaction's lines in the destination currency. Null when the transaction is unconverted.
+   * Recoverable input VAT or Canada ITC/ITR across this transaction's lines in the destination currency. Null when the transaction is unconverted, or when every Canada line has no IMPORTED GST/HST/QST item with a converted amount.
    */
   convertedTotalRecoverableInputVat?: string | null | undefined;
   /**
-   * Pro-rata coefficient 0-100 used to scale recoverable input VAT on this purchase. Null for sales and outside the EU and UK. 100 when the organization has no partial exemption rate for the tax-point year.
+   * Pro-rata coefficient 0-100 used to scale recoverable input VAT or Canada ITC/ITR on this purchase. Null for sales and outside EU/UK Input VAT and Canada reclaim countries. 100 when the organization has no partial exemption rate for the tax-point year.
    */
   inputVatRecoveryRate?: string | null | undefined;
   /**
