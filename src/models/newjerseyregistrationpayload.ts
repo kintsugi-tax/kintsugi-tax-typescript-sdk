@@ -189,13 +189,18 @@ export type NewJerseyRegistrationPayload = {
    *
    * Registrations and filings may be SALES_AND_USE_TAX: one state account and
    * one return can cover both taxes, and each is stored as a single row.
-   * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-   * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-   * Swiss small-parcel threshold are separate obligations with their own met
-   * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-   * tax registration covers it, and it has no account and no return of its own.
+   * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+   * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+   * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+   * registration covers it, and it has no account and no return of its own.
+   * LEASE_TAX is a city tax on leased goods, such as the
+   * Chicago lease tax. It has its own account and return.
    */
   taxType?: TaxTypeEnum | undefined;
+  /**
+   * Home rule city code, such as DELTA, when you hold the registration with the city and not with the state. Not case-sensitive. Leave it out, or send null or a blank value, for a statewide registration. The request returns 400 when city registrations are not available in this environment or the city is not listed in `obligations` of the jurisdiction-specific fields response.
+   */
+  locality?: string | null | undefined;
 };
 
 /** @internal */
@@ -287,6 +292,7 @@ export const NewJerseyRegistrationPayload$inboundSchema: z.ZodType<
     jurisdiction_specific_fields: NewJerseyFields$inboundSchema,
     request_id: z.nullable(z.string()).optional(),
     tax_type: TaxTypeEnum$inboundSchema.optional(),
+    locality: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "registration_import_type": "registrationImportType",
@@ -356,6 +362,7 @@ export type NewJerseyRegistrationPayload$Outbound = {
   jurisdiction_specific_fields: NewJerseyFields$Outbound;
   request_id?: string | null | undefined;
   tax_type?: string | undefined;
+  locality?: string | null | undefined;
 };
 
 /** @internal */
@@ -410,6 +417,7 @@ export const NewJerseyRegistrationPayload$outboundSchema: z.ZodType<
     jurisdictionSpecificFields: NewJerseyFields$outboundSchema,
     requestId: z.nullable(z.string()).optional(),
     taxType: TaxTypeEnum$outboundSchema.optional(),
+    locality: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       registrationImportType: "registration_import_type",

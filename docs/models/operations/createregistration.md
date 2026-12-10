@@ -18,6 +18,7 @@ const value: models.AlabamaRegistrationPayload = {
     thirdPartyPassword: "<value>",
     salesTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -34,6 +35,7 @@ const value: models.ArizonaRegistrationPayload = {
     salesTaxId: "<id>",
     locationId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -51,6 +53,7 @@ const value: models.ArkansasRegistrationPayload = {
     zipCode: "69994-0232",
     lastPaymentToState: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -66,6 +69,7 @@ const value: models.CaliforniaRegistrationPayload = {
     businessName: "<value>",
     salesTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -82,6 +86,7 @@ const value: models.ConnecticutRegistrationPayload = {
     ctTaxRegistrationNumber: "<value>",
     lastPaymentToState: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -97,6 +102,7 @@ const value: models.DistrictOfColumbiaRegistrationPayload = {
     businessName: "<value>",
     dcStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -114,6 +120,7 @@ const value: models.GeorgiaRegistrationPayload = {
     zipCode: "50489-9014",
     lastPaymentToState: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -131,6 +138,7 @@ const value: models.HawaiiRegistrationPayload = {
     letterId: "<id>",
     lastPaymentToState: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -146,6 +154,7 @@ const value: models.IdahoRegistrationPayload = {
     businessName: "<value>",
     salesTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -165,6 +174,7 @@ const value: models.IllinoisRegistrationPayload = {
     lastName: "Quitzon",
     businessPhone: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -182,6 +192,7 @@ const value: models.IndianaRegistrationPayload = {
     locationId: "<id>",
     salesTaxAccountNumber: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -199,6 +210,7 @@ const value: models.IowaRegistrationPayload = {
     iaStateTaxPermitNumber: "<value>",
     idrNumber: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -215,6 +227,7 @@ const value: models.KansasRegistrationPayload = {
     ksStateTaxId: "<id>",
     accessCode: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -230,6 +243,7 @@ const value: models.MassachusettsRegistrationPayload = {
     businessName: "<value>",
     maStateAccountId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -247,6 +261,7 @@ const value: models.MississippiRegistrationPayload = {
     msAccountType: "SALES_TAX_LICENSE",
     letterId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -262,6 +277,7 @@ const value: models.MichiganRegistrationPayload = {
     businessName: "<value>",
     miStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -277,6 +293,7 @@ const value: models.MissouriRegistrationPayload = {
     businessName: "<value>",
     moStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -294,6 +311,7 @@ const value: models.TennesseeRegistrationPayload = {
     zipCode: "47762",
     letterId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -310,6 +328,7 @@ const value: models.TexasRegistrationPayload = {
     texasTaxpayerNumber: "<value>",
     webfileNumber: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -325,6 +344,7 @@ const value: models.UtahRegistrationPayload = {
     businessName: "<value>",
     utStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -340,6 +360,7 @@ const value: models.VermontRegistrationPayload = {
     businessName: "<value>",
     vtStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -355,6 +376,7 @@ const value: models.VirginiaRegistrationPayload = {
     businessName: "<value>",
     vaStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -370,6 +392,7 @@ const value: models.WashingtonRegistrationPayload = {
     businessName: "<value>",
     waStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -385,6 +408,7 @@ const value: models.WestVirginiaRegistrationPayload = {
     businessName: "<value>",
     wvStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -400,6 +424,7 @@ const value: models.WisconsinRegistrationPayload = {
     businessName: "<value>",
     wiStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -415,6 +440,7 @@ const value: models.MaineRegistrationPayload = {
     businessName: "<value>",
     meStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -430,6 +456,7 @@ const value: models.MinnesotaRegistrationPayload = {
     businessName: "<value>",
     mnStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -440,6 +467,7 @@ const value: models.RegistrationCreatePayload = {
   countryCode: "SI",
   stateCode: "<value>",
   stateName: "<value>",
+  locality: "DELTA",
 };
 ```
 
@@ -467,6 +495,7 @@ const value: models.KentuckyRegistrationPayload = {
     businessName: "<value>",
     kyStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -483,6 +512,7 @@ const value: models.MarylandRegistrationPayload = {
     mdStateTaxId: "<id>",
     marketplaceFacilitator: false,
   },
+  locality: "DELTA",
 };
 ```
 
@@ -498,6 +528,7 @@ const value: models.NebraskaRegistrationPayload = {
     businessName: "<value>",
     neUserId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -513,6 +544,7 @@ const value: models.NevadaRegistrationPayload = {
     businessName: "<value>",
     nvStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -528,6 +560,7 @@ const value: models.NewJerseyRegistrationPayload = {
     businessName: "<value>",
     njStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -543,6 +576,7 @@ const value: models.NewMexicoRegistrationPayload = {
     businessName: "<value>",
     nmStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -558,6 +592,7 @@ const value: models.NewYorkRegistrationPayload = {
     businessName: "<value>",
     nyStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -574,6 +609,7 @@ const value: models.NorthDakotaRegistrationPayload = {
     ndStateTaxId: "<id>",
     letterId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -591,6 +627,7 @@ const value: models.SouthCarolinaRegistrationPayload = {
     scSid: "<id>",
     letterId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -607,6 +644,7 @@ const value: models.OklahomaRegistrationPayload = {
     okStateTaxId: "<id>",
     zipCode: "54048-1695",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -625,6 +663,7 @@ const value: models.LouisianaRegistrationPayload = {
     naicsCode: "<value>",
     registeredEmailAddress: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -640,6 +679,7 @@ const value: models.OhioRegistrationPayload = {
     businessName: "<value>",
     ohStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -662,6 +702,7 @@ const value: models.PennsylvaniaRegistrationPayload = {
     accountValidationValue: "<value>",
     salesAndUseAccountId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -679,6 +720,7 @@ const value: models.RhodeIslandRegistrationPayload = {
     riStateTaxId: "<id>",
     riSalesFilingId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -694,6 +736,7 @@ const value: models.SouthDakotaRegistrationPayload = {
     businessName: "<value>",
     sdStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -710,6 +753,7 @@ const value: models.FloridaRegistrationPayload = {
     flCertificateNumber: "<value>",
     businessPartnerNumber: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -728,6 +772,7 @@ const value: models.NorthCarolinaRegistrationPayload = {
     contactEmail: "<value>",
     contactPhone: "<value>",
   },
+  locality: "DELTA",
 };
 ```
 
@@ -743,6 +788,7 @@ const value: models.WyomingRegistrationPayload = {
     businessName: "<value>",
     wyStateTaxId: "<id>",
   },
+  locality: "DELTA",
 };
 ```
 
