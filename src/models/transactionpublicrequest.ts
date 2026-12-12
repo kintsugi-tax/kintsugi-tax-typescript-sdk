@@ -52,6 +52,11 @@ import {
   TransactionAddressPublic$outboundSchema,
 } from "./transactionaddresspublic.js";
 import {
+  TransactionDirectionEnum,
+  TransactionDirectionEnum$inboundSchema,
+  TransactionDirectionEnum$outboundSchema,
+} from "./transactiondirectionenum.js";
+import {
   TransactionEmbeddedExemption,
   TransactionEmbeddedExemption$inboundSchema,
   TransactionEmbeddedExemption$Outbound,
@@ -128,6 +133,7 @@ export type TransactionPublicRequestTaxableAmount = number | string;
 export type Customer = CustomerBaseBase | TransactionImportCustomer;
 
 export type TransactionPublicRequest = {
+  direction?: TransactionDirectionEnum | undefined;
   /**
    * Indicates if transaction requires tax exemption.
    */
@@ -633,6 +639,7 @@ export const TransactionPublicRequest$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    direction: TransactionDirectionEnum$inboundSchema.optional(),
     requires_exemption: z.nullable(ExemptionRequired$inboundSchema).optional(),
     organization_id: z.string(),
     external_id: z.string(),
@@ -715,6 +722,7 @@ export const TransactionPublicRequest$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type TransactionPublicRequest$Outbound = {
+  direction?: string | undefined;
   requires_exemption?: ExemptionRequired$Outbound | null | undefined;
   organization_id: string;
   external_id: string;
@@ -767,6 +775,7 @@ export const TransactionPublicRequest$outboundSchema: z.ZodType<
   TransactionPublicRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    direction: TransactionDirectionEnum$outboundSchema.optional(),
     requiresExemption: z.nullable(ExemptionRequired$outboundSchema).optional(),
     organizationId: z.string(),
     externalId: z.string(),
