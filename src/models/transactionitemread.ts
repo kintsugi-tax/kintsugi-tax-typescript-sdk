@@ -160,11 +160,11 @@ export type TransactionItemRead = {
    */
   recoverabilityPercent?: string | null | undefined;
   /**
-   * VAT recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside the EU and UK.
+   * VAT or Canada ITC/ITR recoverable on this line in the transaction's currency, after the line's recoverability percentage and the organization's pro-rata recovery rate. 0.00 for sales and outside EU/UK Input VAT and Canada reclaim countries.
    */
   recoverableInputVat?: string | undefined;
   /**
-   * Recoverable VAT on this line in the destination currency. Null when the line has no converted amount.
+   * Recoverable VAT or Canada ITC/ITR on this line in the destination currency. Null when the line has no converted amount, or when a Canada line has no IMPORTED GST/HST/QST item with a converted amount.
    */
   convertedRecoverableInputVat?: string | null | undefined;
 };
