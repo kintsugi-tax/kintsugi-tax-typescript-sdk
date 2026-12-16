@@ -162,7 +162,7 @@ export class Products extends ClientSDK {
   async getProductCategoriesV1ProductsCategoriesGet(
     request: operations.GetProductCategoriesV1ProductsCategoriesGetRequest,
     options?: RequestOptions,
-  ): Promise<models.ProductCategoryRead> {
+  ): Promise<Array<models.ProductCategoryRead>> {
     return unwrapAsync(productsGetProductCategoriesV1ProductsCategoriesGet(
       this,
       request,
