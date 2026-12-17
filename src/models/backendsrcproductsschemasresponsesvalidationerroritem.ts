@@ -24,13 +24,13 @@ export type BackendSrcProductsSchemasResponsesValidationErrorItem = {
    */
   msg: string;
   /**
-   * Invalid input value
+   * Invalid input value. Always sent, and null when the error has no input.
    */
   input?: any | undefined;
   /**
-   * Additional context
+   * Additional context. An empty object when the error has no context.
    */
-  ctx: { [k: string]: any };
+  ctx?: { [k: string]: any } | undefined;
 };
 
 /** @internal */
@@ -45,7 +45,7 @@ export const BackendSrcProductsSchemasResponsesValidationErrorItem$inboundSchema
       loc: z.array(z.string()),
       msg: z.string(),
       input: z.any().optional(),
-      ctx: z.record(z.any()),
+      ctx: z.record(z.any()).optional(),
     })
   );
 /** @internal */
@@ -54,7 +54,7 @@ export type BackendSrcProductsSchemasResponsesValidationErrorItem$Outbound = {
   loc: Array<string>;
   msg: string;
   input?: any | undefined;
-  ctx: { [k: string]: any };
+  ctx?: { [k: string]: any } | undefined;
 };
 
 /** @internal */
@@ -69,7 +69,7 @@ export const BackendSrcProductsSchemasResponsesValidationErrorItem$outboundSchem
       loc: z.array(z.string()),
       msg: z.string(),
       input: z.any().optional(),
-      ctx: z.record(z.any()),
+      ctx: z.record(z.any()).optional(),
     })
   );
 
