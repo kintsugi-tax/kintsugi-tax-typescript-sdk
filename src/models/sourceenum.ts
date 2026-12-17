@@ -67,6 +67,7 @@ export const SourceEnum = {
   Shopware: "SHOPWARE",
   Zoho: "ZOHO",
   ZohoBooks: "ZOHO_BOOKS",
+  ZohoBilling: "ZOHO_BILLING",
   SageIntacct: "SAGE-INTACCT",
   Airwallex: "AIRWALLEX",
   Orb: "ORB",
