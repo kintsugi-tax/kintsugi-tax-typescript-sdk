@@ -12,10 +12,6 @@ let value: BackendSrcExemptionsResponsesValidationErrorItem = {
     "<value 2>",
   ],
   msg: "<value>",
-  input: "<value>",
-  ctx: {
-    "key": "<value>",
-  },
 };
 ```
 
@@ -26,5 +22,5 @@ let value: BackendSrcExemptionsResponsesValidationErrorItem = {
 | `type`                                                                                          | *string*                                                                                        | :heavy_check_mark:                                                                              | Validation issues, such as missing required<br/>                    fields or invalid field values. |
 | `loc`                                                                                           | *string*[]                                                                                      | :heavy_check_mark:                                                                              | Location of error                                                                               |
 | `msg`                                                                                           | *string*                                                                                        | :heavy_check_mark:                                                                              | Error message                                                                                   |
-| `input`                                                                                         | *any*                                                                                           | :heavy_check_mark:                                                                              | Invalid input value                                                                             |
-| `ctx`                                                                                           | Record<string, *any*>                                                                           | :heavy_check_mark:                                                                              | Additional context                                                                              |
+| `input`                                                                                         | *any*                                                                                           | :heavy_minus_sign:                                                                              | Invalid input value. Always sent, and null when the error has no input.                         |
+| `ctx`                                                                                           | Record<string, *any*>                                                                           | :heavy_minus_sign:                                                                              | Additional context. An empty object when the error has no context.                              |
