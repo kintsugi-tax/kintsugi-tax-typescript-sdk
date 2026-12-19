@@ -5056,6 +5056,7 @@ Upload an attachment for a specific registration.
 <!-- UsageSnippet language="typescript" operationID="upload_registration_attachment_v1_registrations__registration_id__attachments_post" method="post" path="/v1/registrations/{registration_id}/attachments" -->
 ```typescript
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
+import { openAsBlob } from "node:fs";
 
 const sdk = new SDK({
   apiKeyHeader: "<YOUR_API_KEY_HERE>",
@@ -5066,7 +5067,7 @@ async function run() {
     registrationId: "<id>",
     xOrganizationId: "org_12345",
     bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost: {
-      file: "" // Populate with string from file, for example example.file,
+      file: await openAsBlob("example.file"),
     },
   });
 
@@ -5085,6 +5086,7 @@ import { SDKCore } from "@kintsugi-tax/tax-platform-sdk/core.js";
 import {
   registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost,
 } from "@kintsugi-tax/tax-platform-sdk/funcs/registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost.js";
+import { openAsBlob } from "node:fs";
 
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -5097,7 +5099,7 @@ async function run() {
     registrationId: "<id>",
     xOrganizationId: "org_12345",
     bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost: {
-      file: "" // Populate with string from file, for example example.file,
+      file: await openAsBlob("example.file"),
     },
   });
   if (res.ok) {
