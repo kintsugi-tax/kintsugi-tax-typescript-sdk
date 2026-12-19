@@ -4,16 +4,93 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { blobLikeSchema } from "../types/blobs.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+
+export type BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile =
+  {
+    fileName: string;
+    content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
+  };
 
 export type BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost =
   {
     /**
      * The file to be uploaded. Supported format: PDF. Max size: 10 MB.
      */
-    file: string;
+    file:
+      | BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile
+      | Blob;
   };
+
+/** @internal */
+export const BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$inboundSchema:
+  z.ZodType<
+    BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fileName: z.string(),
+      content: z.union([
+        z.instanceof(ReadableStream<Uint8Array>),
+        z.instanceof(Blob),
+        z.instanceof(ArrayBuffer),
+        z.instanceof(Uint8Array),
+      ]),
+    })
+  );
+/** @internal */
+export type BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$Outbound =
+  {
+    fileName: string;
+    content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
+  };
+
+/** @internal */
+export const BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$outboundSchema:
+  z.ZodType<
+    BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$Outbound,
+    z.ZodTypeDef,
+    BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fileName: z.string(),
+      content: z.union([
+        z.instanceof(ReadableStream<Uint8Array>),
+        z.instanceof(Blob),
+        z.instanceof(ArrayBuffer),
+        z.instanceof(Uint8Array),
+      ]),
+    })
+  );
+
+export function bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFileToJSON(
+  bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile:
+    BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile,
+): string {
+  return JSON.stringify(
+    BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$outboundSchema
+      .parse(
+        bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile,
+      ),
+  );
+}
+export function bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFileFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile' from JSON`,
+  );
+}
 
 /** @internal */
 export const BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$inboundSchema:
@@ -23,13 +100,17 @@ export const BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      file: z.string(),
+      file: z.lazy(() =>
+        BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$inboundSchema
+      ),
     })
   );
 /** @internal */
 export type BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$Outbound =
   {
-    file: string;
+    file:
+      | BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$Outbound
+      | Blob;
   };
 
 /** @internal */
@@ -40,7 +121,9 @@ export const BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPos
     BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      file: z.string(),
+      file: z.lazy(() =>
+        BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostFile$outboundSchema
+      ).or(blobLikeSchema),
     })
   );
 

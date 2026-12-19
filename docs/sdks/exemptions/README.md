@@ -470,6 +470,7 @@ The Upload Exemption Certificate API allows you
 <!-- UsageSnippet language="typescript" operationID="upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post" method="post" path="/v1/exemptions/{exemption_id}/attachments" -->
 ```typescript
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
+import { openAsBlob } from "node:fs";
 
 const sdk = new SDK({
   apiKeyHeader: "<YOUR_API_KEY_HERE>",
@@ -480,7 +481,7 @@ async function run() {
     exemptionId: "<id>",
     xOrganizationId: "org_12345",
     bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost: {
-      file: "" // Populate with string from file, for example example.file,
+      file: await openAsBlob("example.file"),
     },
   });
 
@@ -497,6 +498,7 @@ The standalone function version of this method:
 ```typescript
 import { SDKCore } from "@kintsugi-tax/tax-platform-sdk/core.js";
 import { exemptionsUploadCertificate } from "@kintsugi-tax/tax-platform-sdk/funcs/exemptionsUploadCertificate.js";
+import { openAsBlob } from "node:fs";
 
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
@@ -509,7 +511,7 @@ async function run() {
     exemptionId: "<id>",
     xOrganizationId: "org_12345",
     bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost: {
-      file: "" // Populate with string from file, for example example.file,
+      file: await openAsBlob("example.file"),
     },
   });
   if (res.ok) {
