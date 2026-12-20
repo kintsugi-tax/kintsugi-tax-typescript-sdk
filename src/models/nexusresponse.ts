@@ -113,11 +113,12 @@ export type NexusResponse = {
    *
    * Registrations and filings may be SALES_AND_USE_TAX: one state account and
    * one return can cover both taxes, and each is stored as a single row.
-   * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, or
-   * SMALL_PARCEL_VAT. Sales tax, use tax, the retail delivery fee, and the
-   * Swiss small-parcel threshold are separate obligations with their own met
-   * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales
-   * tax registration covers it, and it has no account and no return of its own.
+   * Nexus rows are SALES_TAX, USE_TAX, RETAIL_DELIVERY_FEE, SMALL_PARCEL_VAT,
+   * or LEASE_TAX. Each of these is a separate obligation. Each has its own met
+   * dates and period models. SMALL_PARCEL_VAT is a threshold only. A sales tax
+   * registration covers it, and it has no account and no return of its own.
+   * LEASE_TAX is a city tax on leased goods, such as the
+   * Chicago lease tax. It has its own account and return.
    */
   taxType?: TaxTypeEnum | undefined;
   economicNexusMet?: boolean | undefined;
@@ -172,6 +173,7 @@ export type NexusResponse = {
    * - NONE: everything else, and always NONE on a row that is not use tax
    */
   useTaxRegistrationPath?: UseTaxRegistrationPath | undefined;
+  locality?: string | null | undefined;
   thresholdSales: number;
   isVdaEligible: boolean;
   nexusType: NexusTypeEnum;
@@ -261,6 +263,7 @@ export const NexusResponse$inboundSchema: z.ZodType<
     ior_eligible_at_registration: z.boolean().default(false),
     requires_ior_number_to_register: z.boolean().default(false),
     use_tax_registration_path: UseTaxRegistrationPath$inboundSchema.optional(),
+    locality: z.nullable(z.string()).optional(),
     threshold_sales: z.number().int(),
     is_vda_eligible: z.boolean(),
     nexus_type: NexusTypeEnum$inboundSchema,
@@ -398,6 +401,7 @@ export type NexusResponse$Outbound = {
   ior_eligible_at_registration: boolean;
   requires_ior_number_to_register: boolean;
   use_tax_registration_path?: string | undefined;
+  locality?: string | null | undefined;
   threshold_sales: number;
   is_vda_eligible: boolean;
   nexus_type: string;
@@ -487,6 +491,7 @@ export const NexusResponse$outboundSchema: z.ZodType<
     iorEligibleAtRegistration: z.boolean().default(false),
     requiresIorNumberToRegister: z.boolean().default(false),
     useTaxRegistrationPath: UseTaxRegistrationPath$outboundSchema.optional(),
+    locality: z.nullable(z.string()).optional(),
     thresholdSales: z.number().int(),
     isVdaEligible: z.boolean(),
     nexusType: NexusTypeEnum$outboundSchema,

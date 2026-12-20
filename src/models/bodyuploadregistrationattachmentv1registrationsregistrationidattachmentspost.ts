@@ -4,13 +4,90 @@
 
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { blobLikeSchema } from "../types/blobs.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
+export type BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile =
+  {
+    fileName: string;
+    content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
+  };
+
 export type BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost =
   {
-    file: string;
+    file:
+      | BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile
+      | Blob;
   };
+
+/** @internal */
+export const BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$inboundSchema:
+  z.ZodType<
+    BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fileName: z.string(),
+      content: z.union([
+        z.instanceof(ReadableStream<Uint8Array>),
+        z.instanceof(Blob),
+        z.instanceof(ArrayBuffer),
+        z.instanceof(Uint8Array),
+      ]),
+    })
+  );
+/** @internal */
+export type BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$Outbound =
+  {
+    fileName: string;
+    content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
+  };
+
+/** @internal */
+export const BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$outboundSchema:
+  z.ZodType<
+    BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$Outbound,
+    z.ZodTypeDef,
+    BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fileName: z.string(),
+      content: z.union([
+        z.instanceof(ReadableStream<Uint8Array>),
+        z.instanceof(Blob),
+        z.instanceof(ArrayBuffer),
+        z.instanceof(Uint8Array),
+      ]),
+    })
+  );
+
+export function bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFileToJSON(
+  bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile:
+    BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile,
+): string {
+  return JSON.stringify(
+    BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$outboundSchema
+      .parse(
+        bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile,
+      ),
+  );
+}
+export function bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFileFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$inboundSchema
+        .parse(JSON.parse(x)),
+    `Failed to parse 'BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile' from JSON`,
+  );
+}
 
 /** @internal */
 export const BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$inboundSchema:
@@ -20,13 +97,17 @@ export const BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttach
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      file: z.string(),
+      file: z.lazy(() =>
+        BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$inboundSchema
+      ),
     })
   );
 /** @internal */
 export type BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$Outbound =
   {
-    file: string;
+    file:
+      | BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$Outbound
+      | Blob;
   };
 
 /** @internal */
@@ -37,7 +118,9 @@ export const BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttach
     BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      file: z.string(),
+      file: z.lazy(() =>
+        BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostFile$outboundSchema
+      ).or(blobLikeSchema),
     })
   );
 

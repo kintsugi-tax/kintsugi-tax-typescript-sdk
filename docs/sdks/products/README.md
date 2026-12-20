@@ -260,7 +260,7 @@ run();
 
 ### Response
 
-**Promise\<[models.ProductCategoryRead](../../models/productcategoryread.md)\>**
+**Promise\<[models.ProductCategoryRead[]](../../models/.md)\>**
 
 ### Errors
 

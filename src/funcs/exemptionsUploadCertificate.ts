@@ -3,7 +3,12 @@
  */
 
 import { SDKCore } from "../core.js";
-import { appendForm, encodeSimple } from "../lib/encodings.js";
+import { appendForm, encodeSimple, normalizeBlob } from "../lib/encodings.js";
+import {
+  bytesToBlob,
+  getContentTypeFromFileName,
+  readableStreamToArrayBuffer,
+} from "../lib/files.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
@@ -24,7 +29,9 @@ import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
+import { isBlobLike } from "../types/blobs.js";
 import { Result } from "../types/fp.js";
+import { isReadableStream } from "../types/streams.js";
 
 /**
  * Upload exemption certificate
@@ -99,13 +106,67 @@ async function $do(
   const payload = parsed.value;
   const body = new FormData();
 
-  appendForm(
-    body,
-    "file",
-    payload
-      .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
-      .file,
-  );
+  if (
+    isBlobLike(
+      payload
+        .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+        .file,
+    )
+  ) {
+    const file =
+      payload
+        .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+        .file;
+    const blob = await normalizeBlob(file);
+    const name = "name" in file ? (file.name as string) : undefined;
+    appendForm(body, "file", blob, name);
+  } else if (
+    isReadableStream(
+      payload
+        .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+        .file.content,
+    )
+  ) {
+    const buffer = await readableStreamToArrayBuffer(
+      payload
+        .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+        .file.content,
+    );
+    const contentType =
+      getContentTypeFromFileName(
+        payload
+          .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+          .file.fileName,
+      ) || "application/octet-stream";
+    appendForm(
+      body,
+      "file",
+      bytesToBlob(buffer, contentType),
+      payload
+        .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+        .file.fileName,
+    );
+  } else {
+    const contentType =
+      getContentTypeFromFileName(
+        payload
+          .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+          .file.fileName,
+      ) || "application/octet-stream";
+    appendForm(
+      body,
+      "file",
+      bytesToBlob(
+        payload
+          .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+          .file.content,
+        contentType,
+      ),
+      payload
+        .Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post
+        .file.fileName,
+    );
+  }
 
   const pathParams = {
     exemption_id: encodeSimple("exemption_id", payload.exemption_id, {
