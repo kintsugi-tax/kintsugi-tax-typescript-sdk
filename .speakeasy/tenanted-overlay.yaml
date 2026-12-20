@@ -1,0 +1,263 @@
+overlay: 1.0.0
+x-speakeasy-jsonpath: rfc9535
+info:
+  title: Tenanted SDK overlay
+  version: 0.0.1
+  description: >-
+    Groups Tenanted operations under sdk.tenanted.* so existing v1 method
+    names stay stable, and sets Api-Version defaults to the latest public
+    Tenanted release 2026-12-12. Does not add endpoints or rewrite paths.
+actions:
+  # After a namespaced merge the document has no global security, so Speakeasy
+  # would hoist the more common Tenanted Api-Key scheme and force every v1
+  # method to take per-call credentials. Keep both public API-key schemes as
+  # document-level alternatives so v1 methods keep global SDK security.
+  - target: $
+    update:
+      security:
+        - v1_APIKeyHeader: []
+        - tenanted_APIKeyHeader: []
+  # Latest public Tenanted release. Schema default is currently 2026-07-21;
+  # published examples already use 2026-12-12. v1 operations have no
+  # Api-Version parameter, so this target is Tenanted-only after merge.
+  - target: $..parameters[?(@.name == "Api-Version")]["schema"]
+    update:
+      default: "2026-12-12"
+  # Nested groups keep Tenanted products off the v1 products class.
+  - target: $["paths"]["/addresses/suggestions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+  - target: $["paths"]["/addresses/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.addresses
+  - target: $["paths"]["/api-keys"]["get"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys"]["post"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys/{api_key_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/api-keys/{api_key_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.apiKeys
+  - target: $["paths"]["/attachments"]["get"]
+    update:
+      x-speakeasy-group: tenanted.attachments
+  - target: $["paths"]["/connections"]["get"]
+    update:
+      x-speakeasy-group: tenanted.connections
+  - target: $["paths"]["/connections/{conn_id}/enable-tax-collection"]["post"]
+    update:
+      x-speakeasy-group: tenanted.connections
+  - target: $["paths"]["/credits"]["get"]
+    update:
+      x-speakeasy-group: tenanted.credits
+  - target: $["paths"]["/credits"]["post"]
+    update:
+      x-speakeasy-group: tenanted.credits
+  - target: $["paths"]["/customers"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/customers/{customer_id}/tax-registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.customers
+  - target: $["paths"]["/exemption-requests"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests/{request_id}/certificates"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemption-requests/{request_id}/resend"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptionRequests
+  - target: $["paths"]["/exemptions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates"]["post"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/exemptions/{exemption_id}/certificates/{certificate_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.exemptions
+  - target: $["paths"]["/filings"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingRequest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingRequest/options"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/backFilingTerms/current"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/summary"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}/approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/filings/{filing_id}/paymentInstructions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.filings
+  - target: $["paths"]["/imports/template"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/validate"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}/error-file"]["get"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/imports/{import_id}/ingest"]["post"]
+    update:
+      x-speakeasy-group: tenanted.imports
+  - target: $["paths"]["/nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+  - target: $["paths"]["/nexus/{nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.nexus
+  - target: $["paths"]["/organization-details"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organization-details"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/organizations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.organizations
+  - target: $["paths"]["/physical-nexus"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus"]["post"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/physical-nexus/{physical_nexus_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.physicalNexus
+  - target: $["paths"]["/products"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/bulk-approve"]["post"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/categories"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["delete"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/products/{product_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.products
+  - target: $["paths"]["/registration-jurisdiction-fields"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registration-jurisdictions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/attachments"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/deregister"]["post"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/registrations/{registration_id}/oss-countries"]["get"]
+    update:
+      x-speakeasy-group: tenanted.registrations
+  - target: $["paths"]["/tax-estimations"]["post"]
+    update:
+      x-speakeasy-group: tenanted.taxEstimations
+  - target: $["paths"]["/transactions"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/archive"]["post"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/filings/{filing_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}"]["put"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}/related"]["get"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/transactions/{transaction_id}/tax-only"]["patch"]
+    update:
+      x-speakeasy-group: tenanted.transactions
+  - target: $["paths"]["/users"]["get"]
+    update:
+      x-speakeasy-group: tenanted.users
