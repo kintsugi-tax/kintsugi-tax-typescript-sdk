@@ -5,16 +5,7 @@
 ```typescript
 import { UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest } from "@kintsugi-tax/tax-platform-sdk/models/operations";
 
-let value:
-  UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest =
-    {
-      registrationId: "<id>",
-      xOrganizationId: "org_12345",
-      bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost:
-        {
-          file: "<value>",
-        },
-    };
+// No examples available for this model
 ```
 
 ## Fields
