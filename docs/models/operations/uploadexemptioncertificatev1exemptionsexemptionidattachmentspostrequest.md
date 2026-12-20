@@ -5,14 +5,7 @@
 ```typescript
 import { UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest } from "@kintsugi-tax/tax-platform-sdk/models/operations";
 
-let value:
-  UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest = {
-    exemptionId: "<id>",
-    xOrganizationId: "org_12345",
-    bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost: {
-      file: "<value>",
-    },
-  };
+// No examples available for this model
 ```
 
 ## Fields
