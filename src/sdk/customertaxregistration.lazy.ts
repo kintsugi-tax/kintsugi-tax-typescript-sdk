@@ -3,8 +3,8 @@
  */
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -47,7 +47,7 @@ export class CustomerTaxRegistration extends ClientSDK {
     request:
       operations.UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.CustomerTaxRegistrationRead> {
+  ): Promise<v1.CustomerTaxRegistrationRead> {
     return unwrapAsync(
       customerTaxRegistrationUpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPost(
         this,

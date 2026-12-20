@@ -7,109 +7,109 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateRegistration =
-  | models.AlabamaRegistrationPayload
-  | models.ArizonaRegistrationPayload
-  | models.ArkansasRegistrationPayload
-  | models.CaliforniaRegistrationPayload
-  | models.ConnecticutRegistrationPayload
-  | models.DistrictOfColumbiaRegistrationPayload
-  | models.GeorgiaRegistrationPayload
-  | models.HawaiiRegistrationPayload
-  | models.IdahoRegistrationPayload
-  | models.IllinoisRegistrationPayload
-  | models.IndianaRegistrationPayload
-  | models.IowaRegistrationPayload
-  | models.KansasRegistrationPayload
-  | models.MassachusettsRegistrationPayload
-  | models.MississippiRegistrationPayload
-  | models.MichiganRegistrationPayload
-  | models.MissouriRegistrationPayload
-  | models.TennesseeRegistrationPayload
-  | models.TexasRegistrationPayload
-  | models.UtahRegistrationPayload
-  | models.VermontRegistrationPayload
-  | models.VirginiaRegistrationPayload
-  | models.WashingtonRegistrationPayload
-  | models.WestVirginiaRegistrationPayload
-  | models.WisconsinRegistrationPayload
-  | models.MaineRegistrationPayload
-  | models.MinnesotaRegistrationPayload
-  | models.KentuckyRegistrationPayload
-  | models.MarylandRegistrationPayload
-  | models.NebraskaRegistrationPayload
-  | models.NevadaRegistrationPayload
-  | models.NewJerseyRegistrationPayload
-  | models.NewMexicoRegistrationPayload
-  | models.NewYorkRegistrationPayload
-  | models.NorthDakotaRegistrationPayload
-  | models.SouthCarolinaRegistrationPayload
-  | models.OklahomaRegistrationPayload
-  | models.LouisianaRegistrationPayload
-  | models.OhioRegistrationPayload
-  | models.PennsylvaniaRegistrationPayload
-  | models.RhodeIslandRegistrationPayload
-  | models.SouthDakotaRegistrationPayload
-  | models.FloridaRegistrationPayload
-  | models.NorthCarolinaRegistrationPayload
-  | models.WyomingRegistrationPayload
-  | models.RegistrationCreatePayload
-  | models.OSSRegistrationCreatePayload
-  | models.SSTRegistrationCreatePayload;
+  | v1.AlabamaRegistrationPayload
+  | v1.ArizonaRegistrationPayload
+  | v1.ArkansasRegistrationPayload
+  | v1.CaliforniaRegistrationPayload
+  | v1.ConnecticutRegistrationPayload
+  | v1.DistrictOfColumbiaRegistrationPayload
+  | v1.GeorgiaRegistrationPayload
+  | v1.HawaiiRegistrationPayload
+  | v1.IdahoRegistrationPayload
+  | v1.IllinoisRegistrationPayload
+  | v1.IndianaRegistrationPayload
+  | v1.IowaRegistrationPayload
+  | v1.KansasRegistrationPayload
+  | v1.MassachusettsRegistrationPayload
+  | v1.MississippiRegistrationPayload
+  | v1.MichiganRegistrationPayload
+  | v1.MissouriRegistrationPayload
+  | v1.TennesseeRegistrationPayload
+  | v1.TexasRegistrationPayload
+  | v1.UtahRegistrationPayload
+  | v1.VermontRegistrationPayload
+  | v1.VirginiaRegistrationPayload
+  | v1.WashingtonRegistrationPayload
+  | v1.WestVirginiaRegistrationPayload
+  | v1.WisconsinRegistrationPayload
+  | v1.MaineRegistrationPayload
+  | v1.MinnesotaRegistrationPayload
+  | v1.KentuckyRegistrationPayload
+  | v1.MarylandRegistrationPayload
+  | v1.NebraskaRegistrationPayload
+  | v1.NevadaRegistrationPayload
+  | v1.NewJerseyRegistrationPayload
+  | v1.NewMexicoRegistrationPayload
+  | v1.NewYorkRegistrationPayload
+  | v1.NorthDakotaRegistrationPayload
+  | v1.SouthCarolinaRegistrationPayload
+  | v1.OklahomaRegistrationPayload
+  | v1.LouisianaRegistrationPayload
+  | v1.OhioRegistrationPayload
+  | v1.PennsylvaniaRegistrationPayload
+  | v1.RhodeIslandRegistrationPayload
+  | v1.SouthDakotaRegistrationPayload
+  | v1.FloridaRegistrationPayload
+  | v1.NorthCarolinaRegistrationPayload
+  | v1.WyomingRegistrationPayload
+  | v1.RegistrationCreatePayload
+  | v1.OSSRegistrationCreatePayload
+  | v1.SSTRegistrationCreatePayload;
 
 export type CreateRegistrationV1RegistrationsPostRequest = {
   xOrganizationId: string | null;
   requestBody:
-    | models.AlabamaRegistrationPayload
-    | models.ArizonaRegistrationPayload
-    | models.ArkansasRegistrationPayload
-    | models.CaliforniaRegistrationPayload
-    | models.ConnecticutRegistrationPayload
-    | models.DistrictOfColumbiaRegistrationPayload
-    | models.GeorgiaRegistrationPayload
-    | models.HawaiiRegistrationPayload
-    | models.IdahoRegistrationPayload
-    | models.IllinoisRegistrationPayload
-    | models.IndianaRegistrationPayload
-    | models.IowaRegistrationPayload
-    | models.KansasRegistrationPayload
-    | models.MassachusettsRegistrationPayload
-    | models.MississippiRegistrationPayload
-    | models.MichiganRegistrationPayload
-    | models.MissouriRegistrationPayload
-    | models.TennesseeRegistrationPayload
-    | models.TexasRegistrationPayload
-    | models.UtahRegistrationPayload
-    | models.VermontRegistrationPayload
-    | models.VirginiaRegistrationPayload
-    | models.WashingtonRegistrationPayload
-    | models.WestVirginiaRegistrationPayload
-    | models.WisconsinRegistrationPayload
-    | models.MaineRegistrationPayload
-    | models.MinnesotaRegistrationPayload
-    | models.KentuckyRegistrationPayload
-    | models.MarylandRegistrationPayload
-    | models.NebraskaRegistrationPayload
-    | models.NevadaRegistrationPayload
-    | models.NewJerseyRegistrationPayload
-    | models.NewMexicoRegistrationPayload
-    | models.NewYorkRegistrationPayload
-    | models.NorthDakotaRegistrationPayload
-    | models.SouthCarolinaRegistrationPayload
-    | models.OklahomaRegistrationPayload
-    | models.LouisianaRegistrationPayload
-    | models.OhioRegistrationPayload
-    | models.PennsylvaniaRegistrationPayload
-    | models.RhodeIslandRegistrationPayload
-    | models.SouthDakotaRegistrationPayload
-    | models.FloridaRegistrationPayload
-    | models.NorthCarolinaRegistrationPayload
-    | models.WyomingRegistrationPayload
-    | models.RegistrationCreatePayload
-    | models.OSSRegistrationCreatePayload
-    | models.SSTRegistrationCreatePayload;
+    | v1.AlabamaRegistrationPayload
+    | v1.ArizonaRegistrationPayload
+    | v1.ArkansasRegistrationPayload
+    | v1.CaliforniaRegistrationPayload
+    | v1.ConnecticutRegistrationPayload
+    | v1.DistrictOfColumbiaRegistrationPayload
+    | v1.GeorgiaRegistrationPayload
+    | v1.HawaiiRegistrationPayload
+    | v1.IdahoRegistrationPayload
+    | v1.IllinoisRegistrationPayload
+    | v1.IndianaRegistrationPayload
+    | v1.IowaRegistrationPayload
+    | v1.KansasRegistrationPayload
+    | v1.MassachusettsRegistrationPayload
+    | v1.MississippiRegistrationPayload
+    | v1.MichiganRegistrationPayload
+    | v1.MissouriRegistrationPayload
+    | v1.TennesseeRegistrationPayload
+    | v1.TexasRegistrationPayload
+    | v1.UtahRegistrationPayload
+    | v1.VermontRegistrationPayload
+    | v1.VirginiaRegistrationPayload
+    | v1.WashingtonRegistrationPayload
+    | v1.WestVirginiaRegistrationPayload
+    | v1.WisconsinRegistrationPayload
+    | v1.MaineRegistrationPayload
+    | v1.MinnesotaRegistrationPayload
+    | v1.KentuckyRegistrationPayload
+    | v1.MarylandRegistrationPayload
+    | v1.NebraskaRegistrationPayload
+    | v1.NevadaRegistrationPayload
+    | v1.NewJerseyRegistrationPayload
+    | v1.NewMexicoRegistrationPayload
+    | v1.NewYorkRegistrationPayload
+    | v1.NorthDakotaRegistrationPayload
+    | v1.SouthCarolinaRegistrationPayload
+    | v1.OklahomaRegistrationPayload
+    | v1.LouisianaRegistrationPayload
+    | v1.OhioRegistrationPayload
+    | v1.PennsylvaniaRegistrationPayload
+    | v1.RhodeIslandRegistrationPayload
+    | v1.SouthDakotaRegistrationPayload
+    | v1.FloridaRegistrationPayload
+    | v1.NorthCarolinaRegistrationPayload
+    | v1.WyomingRegistrationPayload
+    | v1.RegistrationCreatePayload
+    | v1.OSSRegistrationCreatePayload
+    | v1.SSTRegistrationCreatePayload;
 };
 
 /** @internal */
@@ -119,106 +119,106 @@ export const CreateRegistration$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    models.AlabamaRegistrationPayload$inboundSchema,
-    models.ArizonaRegistrationPayload$inboundSchema,
-    models.ArkansasRegistrationPayload$inboundSchema,
-    models.CaliforniaRegistrationPayload$inboundSchema,
-    models.ConnecticutRegistrationPayload$inboundSchema,
-    models.DistrictOfColumbiaRegistrationPayload$inboundSchema,
-    models.GeorgiaRegistrationPayload$inboundSchema,
-    models.HawaiiRegistrationPayload$inboundSchema,
-    models.IdahoRegistrationPayload$inboundSchema,
-    models.IllinoisRegistrationPayload$inboundSchema,
-    models.IndianaRegistrationPayload$inboundSchema,
-    models.IowaRegistrationPayload$inboundSchema,
-    models.KansasRegistrationPayload$inboundSchema,
-    models.MassachusettsRegistrationPayload$inboundSchema,
-    models.MississippiRegistrationPayload$inboundSchema,
-    models.MichiganRegistrationPayload$inboundSchema,
-    models.MissouriRegistrationPayload$inboundSchema,
-    models.TennesseeRegistrationPayload$inboundSchema,
-    models.TexasRegistrationPayload$inboundSchema,
-    models.UtahRegistrationPayload$inboundSchema,
-    models.VermontRegistrationPayload$inboundSchema,
-    models.VirginiaRegistrationPayload$inboundSchema,
-    models.WashingtonRegistrationPayload$inboundSchema,
-    models.WestVirginiaRegistrationPayload$inboundSchema,
-    models.WisconsinRegistrationPayload$inboundSchema,
-    models.MaineRegistrationPayload$inboundSchema,
-    models.MinnesotaRegistrationPayload$inboundSchema,
-    models.KentuckyRegistrationPayload$inboundSchema,
-    models.MarylandRegistrationPayload$inboundSchema,
-    models.NebraskaRegistrationPayload$inboundSchema,
-    models.NevadaRegistrationPayload$inboundSchema,
-    models.NewJerseyRegistrationPayload$inboundSchema,
-    models.NewMexicoRegistrationPayload$inboundSchema,
-    models.NewYorkRegistrationPayload$inboundSchema,
-    models.NorthDakotaRegistrationPayload$inboundSchema,
-    models.SouthCarolinaRegistrationPayload$inboundSchema,
-    models.OklahomaRegistrationPayload$inboundSchema,
-    models.LouisianaRegistrationPayload$inboundSchema,
-    models.OhioRegistrationPayload$inboundSchema,
-    models.PennsylvaniaRegistrationPayload$inboundSchema,
-    models.RhodeIslandRegistrationPayload$inboundSchema,
-    models.SouthDakotaRegistrationPayload$inboundSchema,
-    models.FloridaRegistrationPayload$inboundSchema,
-    models.NorthCarolinaRegistrationPayload$inboundSchema,
-    models.WyomingRegistrationPayload$inboundSchema,
-    models.RegistrationCreatePayload$inboundSchema,
-    models.OSSRegistrationCreatePayload$inboundSchema,
-    models.SSTRegistrationCreatePayload$inboundSchema,
+    v1.AlabamaRegistrationPayload$inboundSchema,
+    v1.ArizonaRegistrationPayload$inboundSchema,
+    v1.ArkansasRegistrationPayload$inboundSchema,
+    v1.CaliforniaRegistrationPayload$inboundSchema,
+    v1.ConnecticutRegistrationPayload$inboundSchema,
+    v1.DistrictOfColumbiaRegistrationPayload$inboundSchema,
+    v1.GeorgiaRegistrationPayload$inboundSchema,
+    v1.HawaiiRegistrationPayload$inboundSchema,
+    v1.IdahoRegistrationPayload$inboundSchema,
+    v1.IllinoisRegistrationPayload$inboundSchema,
+    v1.IndianaRegistrationPayload$inboundSchema,
+    v1.IowaRegistrationPayload$inboundSchema,
+    v1.KansasRegistrationPayload$inboundSchema,
+    v1.MassachusettsRegistrationPayload$inboundSchema,
+    v1.MississippiRegistrationPayload$inboundSchema,
+    v1.MichiganRegistrationPayload$inboundSchema,
+    v1.MissouriRegistrationPayload$inboundSchema,
+    v1.TennesseeRegistrationPayload$inboundSchema,
+    v1.TexasRegistrationPayload$inboundSchema,
+    v1.UtahRegistrationPayload$inboundSchema,
+    v1.VermontRegistrationPayload$inboundSchema,
+    v1.VirginiaRegistrationPayload$inboundSchema,
+    v1.WashingtonRegistrationPayload$inboundSchema,
+    v1.WestVirginiaRegistrationPayload$inboundSchema,
+    v1.WisconsinRegistrationPayload$inboundSchema,
+    v1.MaineRegistrationPayload$inboundSchema,
+    v1.MinnesotaRegistrationPayload$inboundSchema,
+    v1.KentuckyRegistrationPayload$inboundSchema,
+    v1.MarylandRegistrationPayload$inboundSchema,
+    v1.NebraskaRegistrationPayload$inboundSchema,
+    v1.NevadaRegistrationPayload$inboundSchema,
+    v1.NewJerseyRegistrationPayload$inboundSchema,
+    v1.NewMexicoRegistrationPayload$inboundSchema,
+    v1.NewYorkRegistrationPayload$inboundSchema,
+    v1.NorthDakotaRegistrationPayload$inboundSchema,
+    v1.SouthCarolinaRegistrationPayload$inboundSchema,
+    v1.OklahomaRegistrationPayload$inboundSchema,
+    v1.LouisianaRegistrationPayload$inboundSchema,
+    v1.OhioRegistrationPayload$inboundSchema,
+    v1.PennsylvaniaRegistrationPayload$inboundSchema,
+    v1.RhodeIslandRegistrationPayload$inboundSchema,
+    v1.SouthDakotaRegistrationPayload$inboundSchema,
+    v1.FloridaRegistrationPayload$inboundSchema,
+    v1.NorthCarolinaRegistrationPayload$inboundSchema,
+    v1.WyomingRegistrationPayload$inboundSchema,
+    v1.RegistrationCreatePayload$inboundSchema,
+    v1.OSSRegistrationCreatePayload$inboundSchema,
+    v1.SSTRegistrationCreatePayload$inboundSchema,
   ])
 );
 /** @internal */
 export type CreateRegistration$Outbound =
-  | models.AlabamaRegistrationPayload$Outbound
-  | models.ArizonaRegistrationPayload$Outbound
-  | models.ArkansasRegistrationPayload$Outbound
-  | models.CaliforniaRegistrationPayload$Outbound
-  | models.ConnecticutRegistrationPayload$Outbound
-  | models.DistrictOfColumbiaRegistrationPayload$Outbound
-  | models.GeorgiaRegistrationPayload$Outbound
-  | models.HawaiiRegistrationPayload$Outbound
-  | models.IdahoRegistrationPayload$Outbound
-  | models.IllinoisRegistrationPayload$Outbound
-  | models.IndianaRegistrationPayload$Outbound
-  | models.IowaRegistrationPayload$Outbound
-  | models.KansasRegistrationPayload$Outbound
-  | models.MassachusettsRegistrationPayload$Outbound
-  | models.MississippiRegistrationPayload$Outbound
-  | models.MichiganRegistrationPayload$Outbound
-  | models.MissouriRegistrationPayload$Outbound
-  | models.TennesseeRegistrationPayload$Outbound
-  | models.TexasRegistrationPayload$Outbound
-  | models.UtahRegistrationPayload$Outbound
-  | models.VermontRegistrationPayload$Outbound
-  | models.VirginiaRegistrationPayload$Outbound
-  | models.WashingtonRegistrationPayload$Outbound
-  | models.WestVirginiaRegistrationPayload$Outbound
-  | models.WisconsinRegistrationPayload$Outbound
-  | models.MaineRegistrationPayload$Outbound
-  | models.MinnesotaRegistrationPayload$Outbound
-  | models.KentuckyRegistrationPayload$Outbound
-  | models.MarylandRegistrationPayload$Outbound
-  | models.NebraskaRegistrationPayload$Outbound
-  | models.NevadaRegistrationPayload$Outbound
-  | models.NewJerseyRegistrationPayload$Outbound
-  | models.NewMexicoRegistrationPayload$Outbound
-  | models.NewYorkRegistrationPayload$Outbound
-  | models.NorthDakotaRegistrationPayload$Outbound
-  | models.SouthCarolinaRegistrationPayload$Outbound
-  | models.OklahomaRegistrationPayload$Outbound
-  | models.LouisianaRegistrationPayload$Outbound
-  | models.OhioRegistrationPayload$Outbound
-  | models.PennsylvaniaRegistrationPayload$Outbound
-  | models.RhodeIslandRegistrationPayload$Outbound
-  | models.SouthDakotaRegistrationPayload$Outbound
-  | models.FloridaRegistrationPayload$Outbound
-  | models.NorthCarolinaRegistrationPayload$Outbound
-  | models.WyomingRegistrationPayload$Outbound
-  | models.RegistrationCreatePayload$Outbound
-  | models.OSSRegistrationCreatePayload$Outbound
-  | models.SSTRegistrationCreatePayload$Outbound;
+  | v1.AlabamaRegistrationPayload$Outbound
+  | v1.ArizonaRegistrationPayload$Outbound
+  | v1.ArkansasRegistrationPayload$Outbound
+  | v1.CaliforniaRegistrationPayload$Outbound
+  | v1.ConnecticutRegistrationPayload$Outbound
+  | v1.DistrictOfColumbiaRegistrationPayload$Outbound
+  | v1.GeorgiaRegistrationPayload$Outbound
+  | v1.HawaiiRegistrationPayload$Outbound
+  | v1.IdahoRegistrationPayload$Outbound
+  | v1.IllinoisRegistrationPayload$Outbound
+  | v1.IndianaRegistrationPayload$Outbound
+  | v1.IowaRegistrationPayload$Outbound
+  | v1.KansasRegistrationPayload$Outbound
+  | v1.MassachusettsRegistrationPayload$Outbound
+  | v1.MississippiRegistrationPayload$Outbound
+  | v1.MichiganRegistrationPayload$Outbound
+  | v1.MissouriRegistrationPayload$Outbound
+  | v1.TennesseeRegistrationPayload$Outbound
+  | v1.TexasRegistrationPayload$Outbound
+  | v1.UtahRegistrationPayload$Outbound
+  | v1.VermontRegistrationPayload$Outbound
+  | v1.VirginiaRegistrationPayload$Outbound
+  | v1.WashingtonRegistrationPayload$Outbound
+  | v1.WestVirginiaRegistrationPayload$Outbound
+  | v1.WisconsinRegistrationPayload$Outbound
+  | v1.MaineRegistrationPayload$Outbound
+  | v1.MinnesotaRegistrationPayload$Outbound
+  | v1.KentuckyRegistrationPayload$Outbound
+  | v1.MarylandRegistrationPayload$Outbound
+  | v1.NebraskaRegistrationPayload$Outbound
+  | v1.NevadaRegistrationPayload$Outbound
+  | v1.NewJerseyRegistrationPayload$Outbound
+  | v1.NewMexicoRegistrationPayload$Outbound
+  | v1.NewYorkRegistrationPayload$Outbound
+  | v1.NorthDakotaRegistrationPayload$Outbound
+  | v1.SouthCarolinaRegistrationPayload$Outbound
+  | v1.OklahomaRegistrationPayload$Outbound
+  | v1.LouisianaRegistrationPayload$Outbound
+  | v1.OhioRegistrationPayload$Outbound
+  | v1.PennsylvaniaRegistrationPayload$Outbound
+  | v1.RhodeIslandRegistrationPayload$Outbound
+  | v1.SouthDakotaRegistrationPayload$Outbound
+  | v1.FloridaRegistrationPayload$Outbound
+  | v1.NorthCarolinaRegistrationPayload$Outbound
+  | v1.WyomingRegistrationPayload$Outbound
+  | v1.RegistrationCreatePayload$Outbound
+  | v1.OSSRegistrationCreatePayload$Outbound
+  | v1.SSTRegistrationCreatePayload$Outbound;
 
 /** @internal */
 export const CreateRegistration$outboundSchema: z.ZodType<
@@ -227,54 +227,54 @@ export const CreateRegistration$outboundSchema: z.ZodType<
   CreateRegistration
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    models.AlabamaRegistrationPayload$outboundSchema,
-    models.ArizonaRegistrationPayload$outboundSchema,
-    models.ArkansasRegistrationPayload$outboundSchema,
-    models.CaliforniaRegistrationPayload$outboundSchema,
-    models.ConnecticutRegistrationPayload$outboundSchema,
-    models.DistrictOfColumbiaRegistrationPayload$outboundSchema,
-    models.GeorgiaRegistrationPayload$outboundSchema,
-    models.HawaiiRegistrationPayload$outboundSchema,
-    models.IdahoRegistrationPayload$outboundSchema,
-    models.IllinoisRegistrationPayload$outboundSchema,
-    models.IndianaRegistrationPayload$outboundSchema,
-    models.IowaRegistrationPayload$outboundSchema,
-    models.KansasRegistrationPayload$outboundSchema,
-    models.MassachusettsRegistrationPayload$outboundSchema,
-    models.MississippiRegistrationPayload$outboundSchema,
-    models.MichiganRegistrationPayload$outboundSchema,
-    models.MissouriRegistrationPayload$outboundSchema,
-    models.TennesseeRegistrationPayload$outboundSchema,
-    models.TexasRegistrationPayload$outboundSchema,
-    models.UtahRegistrationPayload$outboundSchema,
-    models.VermontRegistrationPayload$outboundSchema,
-    models.VirginiaRegistrationPayload$outboundSchema,
-    models.WashingtonRegistrationPayload$outboundSchema,
-    models.WestVirginiaRegistrationPayload$outboundSchema,
-    models.WisconsinRegistrationPayload$outboundSchema,
-    models.MaineRegistrationPayload$outboundSchema,
-    models.MinnesotaRegistrationPayload$outboundSchema,
-    models.KentuckyRegistrationPayload$outboundSchema,
-    models.MarylandRegistrationPayload$outboundSchema,
-    models.NebraskaRegistrationPayload$outboundSchema,
-    models.NevadaRegistrationPayload$outboundSchema,
-    models.NewJerseyRegistrationPayload$outboundSchema,
-    models.NewMexicoRegistrationPayload$outboundSchema,
-    models.NewYorkRegistrationPayload$outboundSchema,
-    models.NorthDakotaRegistrationPayload$outboundSchema,
-    models.SouthCarolinaRegistrationPayload$outboundSchema,
-    models.OklahomaRegistrationPayload$outboundSchema,
-    models.LouisianaRegistrationPayload$outboundSchema,
-    models.OhioRegistrationPayload$outboundSchema,
-    models.PennsylvaniaRegistrationPayload$outboundSchema,
-    models.RhodeIslandRegistrationPayload$outboundSchema,
-    models.SouthDakotaRegistrationPayload$outboundSchema,
-    models.FloridaRegistrationPayload$outboundSchema,
-    models.NorthCarolinaRegistrationPayload$outboundSchema,
-    models.WyomingRegistrationPayload$outboundSchema,
-    models.RegistrationCreatePayload$outboundSchema,
-    models.OSSRegistrationCreatePayload$outboundSchema,
-    models.SSTRegistrationCreatePayload$outboundSchema,
+    v1.AlabamaRegistrationPayload$outboundSchema,
+    v1.ArizonaRegistrationPayload$outboundSchema,
+    v1.ArkansasRegistrationPayload$outboundSchema,
+    v1.CaliforniaRegistrationPayload$outboundSchema,
+    v1.ConnecticutRegistrationPayload$outboundSchema,
+    v1.DistrictOfColumbiaRegistrationPayload$outboundSchema,
+    v1.GeorgiaRegistrationPayload$outboundSchema,
+    v1.HawaiiRegistrationPayload$outboundSchema,
+    v1.IdahoRegistrationPayload$outboundSchema,
+    v1.IllinoisRegistrationPayload$outboundSchema,
+    v1.IndianaRegistrationPayload$outboundSchema,
+    v1.IowaRegistrationPayload$outboundSchema,
+    v1.KansasRegistrationPayload$outboundSchema,
+    v1.MassachusettsRegistrationPayload$outboundSchema,
+    v1.MississippiRegistrationPayload$outboundSchema,
+    v1.MichiganRegistrationPayload$outboundSchema,
+    v1.MissouriRegistrationPayload$outboundSchema,
+    v1.TennesseeRegistrationPayload$outboundSchema,
+    v1.TexasRegistrationPayload$outboundSchema,
+    v1.UtahRegistrationPayload$outboundSchema,
+    v1.VermontRegistrationPayload$outboundSchema,
+    v1.VirginiaRegistrationPayload$outboundSchema,
+    v1.WashingtonRegistrationPayload$outboundSchema,
+    v1.WestVirginiaRegistrationPayload$outboundSchema,
+    v1.WisconsinRegistrationPayload$outboundSchema,
+    v1.MaineRegistrationPayload$outboundSchema,
+    v1.MinnesotaRegistrationPayload$outboundSchema,
+    v1.KentuckyRegistrationPayload$outboundSchema,
+    v1.MarylandRegistrationPayload$outboundSchema,
+    v1.NebraskaRegistrationPayload$outboundSchema,
+    v1.NevadaRegistrationPayload$outboundSchema,
+    v1.NewJerseyRegistrationPayload$outboundSchema,
+    v1.NewMexicoRegistrationPayload$outboundSchema,
+    v1.NewYorkRegistrationPayload$outboundSchema,
+    v1.NorthDakotaRegistrationPayload$outboundSchema,
+    v1.SouthCarolinaRegistrationPayload$outboundSchema,
+    v1.OklahomaRegistrationPayload$outboundSchema,
+    v1.LouisianaRegistrationPayload$outboundSchema,
+    v1.OhioRegistrationPayload$outboundSchema,
+    v1.PennsylvaniaRegistrationPayload$outboundSchema,
+    v1.RhodeIslandRegistrationPayload$outboundSchema,
+    v1.SouthDakotaRegistrationPayload$outboundSchema,
+    v1.FloridaRegistrationPayload$outboundSchema,
+    v1.NorthCarolinaRegistrationPayload$outboundSchema,
+    v1.WyomingRegistrationPayload$outboundSchema,
+    v1.RegistrationCreatePayload$outboundSchema,
+    v1.OSSRegistrationCreatePayload$outboundSchema,
+    v1.SSTRegistrationCreatePayload$outboundSchema,
   ])
 );
 
@@ -305,54 +305,54 @@ export const CreateRegistrationV1RegistrationsPostRequest$inboundSchema:
     z.object({
       "x-organization-id": z.nullable(z.string()),
       RequestBody: z.union([
-        models.AlabamaRegistrationPayload$inboundSchema,
-        models.ArizonaRegistrationPayload$inboundSchema,
-        models.ArkansasRegistrationPayload$inboundSchema,
-        models.CaliforniaRegistrationPayload$inboundSchema,
-        models.ConnecticutRegistrationPayload$inboundSchema,
-        models.DistrictOfColumbiaRegistrationPayload$inboundSchema,
-        models.GeorgiaRegistrationPayload$inboundSchema,
-        models.HawaiiRegistrationPayload$inboundSchema,
-        models.IdahoRegistrationPayload$inboundSchema,
-        models.IllinoisRegistrationPayload$inboundSchema,
-        models.IndianaRegistrationPayload$inboundSchema,
-        models.IowaRegistrationPayload$inboundSchema,
-        models.KansasRegistrationPayload$inboundSchema,
-        models.MassachusettsRegistrationPayload$inboundSchema,
-        models.MississippiRegistrationPayload$inboundSchema,
-        models.MichiganRegistrationPayload$inboundSchema,
-        models.MissouriRegistrationPayload$inboundSchema,
-        models.TennesseeRegistrationPayload$inboundSchema,
-        models.TexasRegistrationPayload$inboundSchema,
-        models.UtahRegistrationPayload$inboundSchema,
-        models.VermontRegistrationPayload$inboundSchema,
-        models.VirginiaRegistrationPayload$inboundSchema,
-        models.WashingtonRegistrationPayload$inboundSchema,
-        models.WestVirginiaRegistrationPayload$inboundSchema,
-        models.WisconsinRegistrationPayload$inboundSchema,
-        models.MaineRegistrationPayload$inboundSchema,
-        models.MinnesotaRegistrationPayload$inboundSchema,
-        models.KentuckyRegistrationPayload$inboundSchema,
-        models.MarylandRegistrationPayload$inboundSchema,
-        models.NebraskaRegistrationPayload$inboundSchema,
-        models.NevadaRegistrationPayload$inboundSchema,
-        models.NewJerseyRegistrationPayload$inboundSchema,
-        models.NewMexicoRegistrationPayload$inboundSchema,
-        models.NewYorkRegistrationPayload$inboundSchema,
-        models.NorthDakotaRegistrationPayload$inboundSchema,
-        models.SouthCarolinaRegistrationPayload$inboundSchema,
-        models.OklahomaRegistrationPayload$inboundSchema,
-        models.LouisianaRegistrationPayload$inboundSchema,
-        models.OhioRegistrationPayload$inboundSchema,
-        models.PennsylvaniaRegistrationPayload$inboundSchema,
-        models.RhodeIslandRegistrationPayload$inboundSchema,
-        models.SouthDakotaRegistrationPayload$inboundSchema,
-        models.FloridaRegistrationPayload$inboundSchema,
-        models.NorthCarolinaRegistrationPayload$inboundSchema,
-        models.WyomingRegistrationPayload$inboundSchema,
-        models.RegistrationCreatePayload$inboundSchema,
-        models.OSSRegistrationCreatePayload$inboundSchema,
-        models.SSTRegistrationCreatePayload$inboundSchema,
+        v1.AlabamaRegistrationPayload$inboundSchema,
+        v1.ArizonaRegistrationPayload$inboundSchema,
+        v1.ArkansasRegistrationPayload$inboundSchema,
+        v1.CaliforniaRegistrationPayload$inboundSchema,
+        v1.ConnecticutRegistrationPayload$inboundSchema,
+        v1.DistrictOfColumbiaRegistrationPayload$inboundSchema,
+        v1.GeorgiaRegistrationPayload$inboundSchema,
+        v1.HawaiiRegistrationPayload$inboundSchema,
+        v1.IdahoRegistrationPayload$inboundSchema,
+        v1.IllinoisRegistrationPayload$inboundSchema,
+        v1.IndianaRegistrationPayload$inboundSchema,
+        v1.IowaRegistrationPayload$inboundSchema,
+        v1.KansasRegistrationPayload$inboundSchema,
+        v1.MassachusettsRegistrationPayload$inboundSchema,
+        v1.MississippiRegistrationPayload$inboundSchema,
+        v1.MichiganRegistrationPayload$inboundSchema,
+        v1.MissouriRegistrationPayload$inboundSchema,
+        v1.TennesseeRegistrationPayload$inboundSchema,
+        v1.TexasRegistrationPayload$inboundSchema,
+        v1.UtahRegistrationPayload$inboundSchema,
+        v1.VermontRegistrationPayload$inboundSchema,
+        v1.VirginiaRegistrationPayload$inboundSchema,
+        v1.WashingtonRegistrationPayload$inboundSchema,
+        v1.WestVirginiaRegistrationPayload$inboundSchema,
+        v1.WisconsinRegistrationPayload$inboundSchema,
+        v1.MaineRegistrationPayload$inboundSchema,
+        v1.MinnesotaRegistrationPayload$inboundSchema,
+        v1.KentuckyRegistrationPayload$inboundSchema,
+        v1.MarylandRegistrationPayload$inboundSchema,
+        v1.NebraskaRegistrationPayload$inboundSchema,
+        v1.NevadaRegistrationPayload$inboundSchema,
+        v1.NewJerseyRegistrationPayload$inboundSchema,
+        v1.NewMexicoRegistrationPayload$inboundSchema,
+        v1.NewYorkRegistrationPayload$inboundSchema,
+        v1.NorthDakotaRegistrationPayload$inboundSchema,
+        v1.SouthCarolinaRegistrationPayload$inboundSchema,
+        v1.OklahomaRegistrationPayload$inboundSchema,
+        v1.LouisianaRegistrationPayload$inboundSchema,
+        v1.OhioRegistrationPayload$inboundSchema,
+        v1.PennsylvaniaRegistrationPayload$inboundSchema,
+        v1.RhodeIslandRegistrationPayload$inboundSchema,
+        v1.SouthDakotaRegistrationPayload$inboundSchema,
+        v1.FloridaRegistrationPayload$inboundSchema,
+        v1.NorthCarolinaRegistrationPayload$inboundSchema,
+        v1.WyomingRegistrationPayload$inboundSchema,
+        v1.RegistrationCreatePayload$inboundSchema,
+        v1.OSSRegistrationCreatePayload$inboundSchema,
+        v1.SSTRegistrationCreatePayload$inboundSchema,
       ]),
     }).transform((v) => {
       return remap$(v, {
@@ -365,54 +365,54 @@ export const CreateRegistrationV1RegistrationsPostRequest$inboundSchema:
 export type CreateRegistrationV1RegistrationsPostRequest$Outbound = {
   "x-organization-id": string | null;
   RequestBody:
-    | models.AlabamaRegistrationPayload$Outbound
-    | models.ArizonaRegistrationPayload$Outbound
-    | models.ArkansasRegistrationPayload$Outbound
-    | models.CaliforniaRegistrationPayload$Outbound
-    | models.ConnecticutRegistrationPayload$Outbound
-    | models.DistrictOfColumbiaRegistrationPayload$Outbound
-    | models.GeorgiaRegistrationPayload$Outbound
-    | models.HawaiiRegistrationPayload$Outbound
-    | models.IdahoRegistrationPayload$Outbound
-    | models.IllinoisRegistrationPayload$Outbound
-    | models.IndianaRegistrationPayload$Outbound
-    | models.IowaRegistrationPayload$Outbound
-    | models.KansasRegistrationPayload$Outbound
-    | models.MassachusettsRegistrationPayload$Outbound
-    | models.MississippiRegistrationPayload$Outbound
-    | models.MichiganRegistrationPayload$Outbound
-    | models.MissouriRegistrationPayload$Outbound
-    | models.TennesseeRegistrationPayload$Outbound
-    | models.TexasRegistrationPayload$Outbound
-    | models.UtahRegistrationPayload$Outbound
-    | models.VermontRegistrationPayload$Outbound
-    | models.VirginiaRegistrationPayload$Outbound
-    | models.WashingtonRegistrationPayload$Outbound
-    | models.WestVirginiaRegistrationPayload$Outbound
-    | models.WisconsinRegistrationPayload$Outbound
-    | models.MaineRegistrationPayload$Outbound
-    | models.MinnesotaRegistrationPayload$Outbound
-    | models.KentuckyRegistrationPayload$Outbound
-    | models.MarylandRegistrationPayload$Outbound
-    | models.NebraskaRegistrationPayload$Outbound
-    | models.NevadaRegistrationPayload$Outbound
-    | models.NewJerseyRegistrationPayload$Outbound
-    | models.NewMexicoRegistrationPayload$Outbound
-    | models.NewYorkRegistrationPayload$Outbound
-    | models.NorthDakotaRegistrationPayload$Outbound
-    | models.SouthCarolinaRegistrationPayload$Outbound
-    | models.OklahomaRegistrationPayload$Outbound
-    | models.LouisianaRegistrationPayload$Outbound
-    | models.OhioRegistrationPayload$Outbound
-    | models.PennsylvaniaRegistrationPayload$Outbound
-    | models.RhodeIslandRegistrationPayload$Outbound
-    | models.SouthDakotaRegistrationPayload$Outbound
-    | models.FloridaRegistrationPayload$Outbound
-    | models.NorthCarolinaRegistrationPayload$Outbound
-    | models.WyomingRegistrationPayload$Outbound
-    | models.RegistrationCreatePayload$Outbound
-    | models.OSSRegistrationCreatePayload$Outbound
-    | models.SSTRegistrationCreatePayload$Outbound;
+    | v1.AlabamaRegistrationPayload$Outbound
+    | v1.ArizonaRegistrationPayload$Outbound
+    | v1.ArkansasRegistrationPayload$Outbound
+    | v1.CaliforniaRegistrationPayload$Outbound
+    | v1.ConnecticutRegistrationPayload$Outbound
+    | v1.DistrictOfColumbiaRegistrationPayload$Outbound
+    | v1.GeorgiaRegistrationPayload$Outbound
+    | v1.HawaiiRegistrationPayload$Outbound
+    | v1.IdahoRegistrationPayload$Outbound
+    | v1.IllinoisRegistrationPayload$Outbound
+    | v1.IndianaRegistrationPayload$Outbound
+    | v1.IowaRegistrationPayload$Outbound
+    | v1.KansasRegistrationPayload$Outbound
+    | v1.MassachusettsRegistrationPayload$Outbound
+    | v1.MississippiRegistrationPayload$Outbound
+    | v1.MichiganRegistrationPayload$Outbound
+    | v1.MissouriRegistrationPayload$Outbound
+    | v1.TennesseeRegistrationPayload$Outbound
+    | v1.TexasRegistrationPayload$Outbound
+    | v1.UtahRegistrationPayload$Outbound
+    | v1.VermontRegistrationPayload$Outbound
+    | v1.VirginiaRegistrationPayload$Outbound
+    | v1.WashingtonRegistrationPayload$Outbound
+    | v1.WestVirginiaRegistrationPayload$Outbound
+    | v1.WisconsinRegistrationPayload$Outbound
+    | v1.MaineRegistrationPayload$Outbound
+    | v1.MinnesotaRegistrationPayload$Outbound
+    | v1.KentuckyRegistrationPayload$Outbound
+    | v1.MarylandRegistrationPayload$Outbound
+    | v1.NebraskaRegistrationPayload$Outbound
+    | v1.NevadaRegistrationPayload$Outbound
+    | v1.NewJerseyRegistrationPayload$Outbound
+    | v1.NewMexicoRegistrationPayload$Outbound
+    | v1.NewYorkRegistrationPayload$Outbound
+    | v1.NorthDakotaRegistrationPayload$Outbound
+    | v1.SouthCarolinaRegistrationPayload$Outbound
+    | v1.OklahomaRegistrationPayload$Outbound
+    | v1.LouisianaRegistrationPayload$Outbound
+    | v1.OhioRegistrationPayload$Outbound
+    | v1.PennsylvaniaRegistrationPayload$Outbound
+    | v1.RhodeIslandRegistrationPayload$Outbound
+    | v1.SouthDakotaRegistrationPayload$Outbound
+    | v1.FloridaRegistrationPayload$Outbound
+    | v1.NorthCarolinaRegistrationPayload$Outbound
+    | v1.WyomingRegistrationPayload$Outbound
+    | v1.RegistrationCreatePayload$Outbound
+    | v1.OSSRegistrationCreatePayload$Outbound
+    | v1.SSTRegistrationCreatePayload$Outbound;
 };
 
 /** @internal */
@@ -425,54 +425,54 @@ export const CreateRegistrationV1RegistrationsPostRequest$outboundSchema:
     z.object({
       xOrganizationId: z.nullable(z.string()),
       requestBody: z.union([
-        models.AlabamaRegistrationPayload$outboundSchema,
-        models.ArizonaRegistrationPayload$outboundSchema,
-        models.ArkansasRegistrationPayload$outboundSchema,
-        models.CaliforniaRegistrationPayload$outboundSchema,
-        models.ConnecticutRegistrationPayload$outboundSchema,
-        models.DistrictOfColumbiaRegistrationPayload$outboundSchema,
-        models.GeorgiaRegistrationPayload$outboundSchema,
-        models.HawaiiRegistrationPayload$outboundSchema,
-        models.IdahoRegistrationPayload$outboundSchema,
-        models.IllinoisRegistrationPayload$outboundSchema,
-        models.IndianaRegistrationPayload$outboundSchema,
-        models.IowaRegistrationPayload$outboundSchema,
-        models.KansasRegistrationPayload$outboundSchema,
-        models.MassachusettsRegistrationPayload$outboundSchema,
-        models.MississippiRegistrationPayload$outboundSchema,
-        models.MichiganRegistrationPayload$outboundSchema,
-        models.MissouriRegistrationPayload$outboundSchema,
-        models.TennesseeRegistrationPayload$outboundSchema,
-        models.TexasRegistrationPayload$outboundSchema,
-        models.UtahRegistrationPayload$outboundSchema,
-        models.VermontRegistrationPayload$outboundSchema,
-        models.VirginiaRegistrationPayload$outboundSchema,
-        models.WashingtonRegistrationPayload$outboundSchema,
-        models.WestVirginiaRegistrationPayload$outboundSchema,
-        models.WisconsinRegistrationPayload$outboundSchema,
-        models.MaineRegistrationPayload$outboundSchema,
-        models.MinnesotaRegistrationPayload$outboundSchema,
-        models.KentuckyRegistrationPayload$outboundSchema,
-        models.MarylandRegistrationPayload$outboundSchema,
-        models.NebraskaRegistrationPayload$outboundSchema,
-        models.NevadaRegistrationPayload$outboundSchema,
-        models.NewJerseyRegistrationPayload$outboundSchema,
-        models.NewMexicoRegistrationPayload$outboundSchema,
-        models.NewYorkRegistrationPayload$outboundSchema,
-        models.NorthDakotaRegistrationPayload$outboundSchema,
-        models.SouthCarolinaRegistrationPayload$outboundSchema,
-        models.OklahomaRegistrationPayload$outboundSchema,
-        models.LouisianaRegistrationPayload$outboundSchema,
-        models.OhioRegistrationPayload$outboundSchema,
-        models.PennsylvaniaRegistrationPayload$outboundSchema,
-        models.RhodeIslandRegistrationPayload$outboundSchema,
-        models.SouthDakotaRegistrationPayload$outboundSchema,
-        models.FloridaRegistrationPayload$outboundSchema,
-        models.NorthCarolinaRegistrationPayload$outboundSchema,
-        models.WyomingRegistrationPayload$outboundSchema,
-        models.RegistrationCreatePayload$outboundSchema,
-        models.OSSRegistrationCreatePayload$outboundSchema,
-        models.SSTRegistrationCreatePayload$outboundSchema,
+        v1.AlabamaRegistrationPayload$outboundSchema,
+        v1.ArizonaRegistrationPayload$outboundSchema,
+        v1.ArkansasRegistrationPayload$outboundSchema,
+        v1.CaliforniaRegistrationPayload$outboundSchema,
+        v1.ConnecticutRegistrationPayload$outboundSchema,
+        v1.DistrictOfColumbiaRegistrationPayload$outboundSchema,
+        v1.GeorgiaRegistrationPayload$outboundSchema,
+        v1.HawaiiRegistrationPayload$outboundSchema,
+        v1.IdahoRegistrationPayload$outboundSchema,
+        v1.IllinoisRegistrationPayload$outboundSchema,
+        v1.IndianaRegistrationPayload$outboundSchema,
+        v1.IowaRegistrationPayload$outboundSchema,
+        v1.KansasRegistrationPayload$outboundSchema,
+        v1.MassachusettsRegistrationPayload$outboundSchema,
+        v1.MississippiRegistrationPayload$outboundSchema,
+        v1.MichiganRegistrationPayload$outboundSchema,
+        v1.MissouriRegistrationPayload$outboundSchema,
+        v1.TennesseeRegistrationPayload$outboundSchema,
+        v1.TexasRegistrationPayload$outboundSchema,
+        v1.UtahRegistrationPayload$outboundSchema,
+        v1.VermontRegistrationPayload$outboundSchema,
+        v1.VirginiaRegistrationPayload$outboundSchema,
+        v1.WashingtonRegistrationPayload$outboundSchema,
+        v1.WestVirginiaRegistrationPayload$outboundSchema,
+        v1.WisconsinRegistrationPayload$outboundSchema,
+        v1.MaineRegistrationPayload$outboundSchema,
+        v1.MinnesotaRegistrationPayload$outboundSchema,
+        v1.KentuckyRegistrationPayload$outboundSchema,
+        v1.MarylandRegistrationPayload$outboundSchema,
+        v1.NebraskaRegistrationPayload$outboundSchema,
+        v1.NevadaRegistrationPayload$outboundSchema,
+        v1.NewJerseyRegistrationPayload$outboundSchema,
+        v1.NewMexicoRegistrationPayload$outboundSchema,
+        v1.NewYorkRegistrationPayload$outboundSchema,
+        v1.NorthDakotaRegistrationPayload$outboundSchema,
+        v1.SouthCarolinaRegistrationPayload$outboundSchema,
+        v1.OklahomaRegistrationPayload$outboundSchema,
+        v1.LouisianaRegistrationPayload$outboundSchema,
+        v1.OhioRegistrationPayload$outboundSchema,
+        v1.PennsylvaniaRegistrationPayload$outboundSchema,
+        v1.RhodeIslandRegistrationPayload$outboundSchema,
+        v1.SouthDakotaRegistrationPayload$outboundSchema,
+        v1.FloridaRegistrationPayload$outboundSchema,
+        v1.NorthCarolinaRegistrationPayload$outboundSchema,
+        v1.WyomingRegistrationPayload$outboundSchema,
+        v1.RegistrationCreatePayload$outboundSchema,
+        v1.OSSRegistrationCreatePayload$outboundSchema,
+        v1.SSTRegistrationCreatePayload$outboundSchema,
       ]),
     }).transform((v) => {
       return remap$(v, {

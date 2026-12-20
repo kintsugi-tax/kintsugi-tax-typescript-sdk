@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest =
   {
@@ -20,7 +20,7 @@ export type UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequ
      */
     xOrganizationId: string | null;
     bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost:
-      models.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
+      v1.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost;
   };
 
 /** @internal */
@@ -34,8 +34,7 @@ export const UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostReq
       exemption_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
       Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post:
-        models
-          .BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$inboundSchema,
+        v1.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "exemption_id": "exemptionId",
@@ -51,7 +50,7 @@ export type UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequ
     exemption_id: string;
     "x-organization-id": string | null;
     Body_upload_exemption_certificate_v1_exemptions__exemption_id__attachments_post:
-      models.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$Outbound;
+      v1.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$Outbound;
   };
 
 /** @internal */
@@ -65,8 +64,7 @@ export const UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostReq
       exemptionId: z.string(),
       xOrganizationId: z.nullable(z.string()),
       bodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost:
-        models
-          .BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$outboundSchema,
+        v1.BodyUploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPost$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         exemptionId: "exemption_id",

@@ -23,7 +23,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -62,7 +64,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -104,16 +108,16 @@ run();
 
 ### Response
 
-**Promise\<[models.FastapiPaginationDefaultPageExemptionRead2](../../models/fastapipaginationdefaultpageexemptionread2.md)\>**
+**Promise\<[v1.FastapiPaginationDefaultPageExemptionRead2](../../models/v1/fastapipaginationdefaultpageexemptionread2.md)\>**
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| errors.ErrorResponse                                        | 401                                                         | application/json                                            |
-| errors.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| errors.ErrorResponse                                        | 500                                                         | application/json                                            |
-| errors.SDKDefaultError                                      | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                              | Status Code                                             | Content Type                                            |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| v1.ErrorResponse                                        | 401                                                     | application/json                                        |
+| v1.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                     | application/json                                        |
+| v1.ErrorResponse                                        | 500                                                     | application/json                                        |
+| errors.SDKDefaultError                                  | 4XX, 5XX                                                | \*/\*                                                   |
 
 ## create
 
@@ -129,7 +133,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -146,7 +152,7 @@ async function run() {
       reseller: true,
       fein: "12-3456789",
       salesTaxId: "ST-98765",
-      status: "ACTIVE",
+      exemptionStatus: "ACTIVE",
     },
   });
 
@@ -168,7 +174,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -185,7 +193,7 @@ async function run() {
       reseller: true,
       fein: "12-3456789",
       salesTaxId: "ST-98765",
-      status: "ACTIVE",
+      exemptionStatus: "ACTIVE",
     },
   });
   if (res.ok) {
@@ -210,16 +218,16 @@ run();
 
 ### Response
 
-**Promise\<[models.BackendSrcExemptionsSerializersExemptionRead](../../models/backendsrcexemptionsserializersexemptionread.md)\>**
+**Promise\<[v1.BackendSrcExemptionsSerializersExemptionRead](../../models/v1/backendsrcexemptionsserializersexemptionread.md)\>**
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| errors.ErrorResponse                                        | 401                                                         | application/json                                            |
-| errors.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| errors.ErrorResponse                                        | 500                                                         | application/json                                            |
-| errors.SDKDefaultError                                      | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                              | Status Code                                             | Content Type                                            |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| v1.ErrorResponse                                        | 401                                                     | application/json                                        |
+| v1.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                     | application/json                                        |
+| v1.ErrorResponse                                        | 500                                                     | application/json                                        |
+| errors.SDKDefaultError                                  | 4XX, 5XX                                                | \*/\*                                                   |
 
 ## listPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet
 
@@ -232,7 +240,9 @@ Certificate forms a partial exemption may use. Pass jurisdiction to limit the li
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -258,7 +268,9 @@ import { exemptionsListPartialCertificateTypesV1ExemptionsPartialCertificateType
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -288,14 +300,14 @@ run();
 
 ### Response
 
-**Promise\<[models.PartialCertificateTypeRead[]](../../models/.md)\>**
+**Promise\<[v1.PartialCertificateTypeRead[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## get
 
@@ -311,7 +323,9 @@ The Get Exemption By ID API retrieves a specific exemption record by
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -337,7 +351,9 @@ import { exemptionsGet } from "@kintsugi-tax/tax-platform-sdk/funcs/exemptionsGe
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -367,16 +383,16 @@ run();
 
 ### Response
 
-**Promise\<[models.BackendSrcExemptionsSchemasExemptionExemptionRead](../../models/backendsrcexemptionsschemasexemptionexemptionread.md)\>**
+**Promise\<[v1.BackendSrcExemptionsSchemasExemptionExemptionRead](../../models/v1/backendsrcexemptionsschemasexemptionexemptionread.md)\>**
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| errors.ErrorResponse                                        | 404                                                         | application/json                                            |
-| errors.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| errors.ErrorResponse                                        | 500                                                         | application/json                                            |
-| errors.SDKDefaultError                                      | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                              | Status Code                                             | Content Type                                            |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| v1.ErrorResponse                                        | 404                                                     | application/json                                        |
+| v1.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                     | application/json                                        |
+| v1.ErrorResponse                                        | 500                                                     | application/json                                        |
+| errors.SDKDefaultError                                  | 4XX, 5XX                                                | \*/\*                                                   |
 
 ## getAttachments
 
@@ -392,7 +408,9 @@ The Get Attachments for Exemption API retrieves all
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -418,7 +436,9 @@ import { exemptionsGetAttachments } from "@kintsugi-tax/tax-platform-sdk/funcs/e
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -448,15 +468,15 @@ run();
 
 ### Response
 
-**Promise\<[models.AttachmentRead[]](../../models/.md)\>**
+**Promise\<[v1.AttachmentRead[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| errors.ErrorResponse                                        | 401                                                         | application/json                                            |
-| errors.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| errors.SDKDefaultError                                      | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                              | Status Code                                             | Content Type                                            |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| v1.ErrorResponse                                        | 401                                                     | application/json                                        |
+| v1.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                     | application/json                                        |
+| errors.SDKDefaultError                                  | 4XX, 5XX                                                | \*/\*                                                   |
 
 ## uploadCertificate
 
@@ -473,7 +493,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { openAsBlob } from "node:fs";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -503,7 +525,9 @@ import { openAsBlob } from "node:fs";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -536,13 +560,13 @@ run();
 
 ### Response
 
-**Promise\<[models.AttachmentRead](../../models/attachmentread.md)\>**
+**Promise\<[v1.AttachmentRead](../../models/v1/attachmentread.md)\>**
 
 ### Errors
 
-| Error Type                                                  | Status Code                                                 | Content Type                                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| errors.ErrorResponse                                        | 401                                                         | application/json                                            |
-| errors.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                         | application/json                                            |
-| errors.ErrorResponse                                        | 500                                                         | application/json                                            |
-| errors.SDKDefaultError                                      | 4XX, 5XX                                                    | \*/\*                                                       |
+| Error Type                                              | Status Code                                             | Content Type                                            |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| v1.ErrorResponse                                        | 401                                                     | application/json                                        |
+| v1.BackendSrcExemptionsResponsesValidationErrorResponse | 422                                                     | application/json                                        |
+| v1.ErrorResponse                                        | 500                                                     | application/json                                        |
+| errors.SDKDefaultError                                  | 4XX, 5XX                                                | \*/\*                                                   |

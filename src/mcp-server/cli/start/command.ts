@@ -35,9 +35,17 @@ export const startCommand = buildCommand({
           return z.string().parse(value);
         },
       },
-      "api-key-header": {
+      "v1-api-key-header": {
         kind: "parsed",
-        brief: "Sets the apiKeyHeader auth field for the API",
+        brief: "Sets the v1APIKeyHeader auth field for the API",
+        optional: true,
+        parse: (value) => {
+          return z.string().parse(value);
+        },
+      },
+      "tenanted-api-key-header": {
+        kind: "parsed",
+        brief: "Sets the tenantedAPIKeyHeader auth field for the API",
         optional: true,
         parse: (value) => {
           return z.string().parse(value);

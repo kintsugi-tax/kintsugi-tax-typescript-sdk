@@ -7,14 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreatePhysicalNexusV1NexusPhysicalNexusPostRequest = {
   /**
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  physicalNexusCreate: models.PhysicalNexusCreate;
+  physicalNexusCreate: v1.PhysicalNexusCreate;
 };
 
 /** @internal */
@@ -26,7 +26,7 @@ export const CreatePhysicalNexusV1NexusPhysicalNexusPostRequest$inboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       "x-organization-id": z.nullable(z.string()),
-      PhysicalNexusCreate: models.PhysicalNexusCreate$inboundSchema,
+      PhysicalNexusCreate: v1.PhysicalNexusCreate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "x-organization-id": "xOrganizationId",
@@ -37,7 +37,7 @@ export const CreatePhysicalNexusV1NexusPhysicalNexusPostRequest$inboundSchema:
 /** @internal */
 export type CreatePhysicalNexusV1NexusPhysicalNexusPostRequest$Outbound = {
   "x-organization-id": string | null;
-  PhysicalNexusCreate: models.PhysicalNexusCreate$Outbound;
+  PhysicalNexusCreate: v1.PhysicalNexusCreate$Outbound;
 };
 
 /** @internal */
@@ -49,7 +49,7 @@ export const CreatePhysicalNexusV1NexusPhysicalNexusPostRequest$outboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       xOrganizationId: z.nullable(z.string()),
-      physicalNexusCreate: models.PhysicalNexusCreate$outboundSchema,
+      physicalNexusCreate: v1.PhysicalNexusCreate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         xOrganizationId: "x-organization-id",

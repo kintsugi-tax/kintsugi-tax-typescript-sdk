@@ -12,6 +12,7 @@ import { Nexus } from "./nexus.lazy.js";
 import { Products } from "./products.lazy.js";
 import { Registrations } from "./registrations.lazy.js";
 import { TaxEstimation } from "./taxestimation.lazy.js";
+import { Tenanted } from "./tenanted.lazy.js";
 import { Transactions } from "./transactions.lazy.js";
 
 export class SDK extends ClientSDK {
@@ -65,5 +66,10 @@ export class SDK extends ClientSDK {
   private _transactions?: Transactions;
   get transactions(): Transactions {
     return (this._transactions ??= new Transactions(this._options));
+  }
+
+  private _tenanted?: Tenanted;
+  get tenanted(): Tenanted {
+    return (this._tenanted ??= new Tenanted(this._options));
   }
 }

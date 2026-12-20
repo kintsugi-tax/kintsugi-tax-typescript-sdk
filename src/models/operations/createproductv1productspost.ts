@@ -7,14 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateProductV1ProductsPostRequest = {
   /**
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  productCreateManual: models.ProductCreateManual;
+  productCreateManual: v1.ProductCreateManual;
 };
 
 /** @internal */
@@ -25,7 +25,7 @@ export const CreateProductV1ProductsPostRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "x-organization-id": z.nullable(z.string()),
-    ProductCreateManual: models.ProductCreateManual$inboundSchema,
+    ProductCreateManual: v1.ProductCreateManual$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "x-organization-id": "xOrganizationId",
@@ -36,7 +36,7 @@ export const CreateProductV1ProductsPostRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateProductV1ProductsPostRequest$Outbound = {
   "x-organization-id": string | null;
-  ProductCreateManual: models.ProductCreateManual$Outbound;
+  ProductCreateManual: v1.ProductCreateManual$Outbound;
 };
 
 /** @internal */
@@ -47,7 +47,7 @@ export const CreateProductV1ProductsPostRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOrganizationId: z.nullable(z.string()),
-    productCreateManual: models.ProductCreateManual$outboundSchema,
+    productCreateManual: v1.ProductCreateManual$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOrganizationId: "x-organization-id",

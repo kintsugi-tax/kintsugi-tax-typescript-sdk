@@ -20,7 +20,7 @@ let value: UpdateTransactionV1TransactionsTransactionIdPutRequest = {
         externalProductId: "<id>",
       },
     ],
-    customer: {},
+    customerUpdate: {},
   },
 };
 ```
@@ -31,4 +31,4 @@ let value: UpdateTransactionV1TransactionsTransactionIdPutRequest = {
 | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
 | `transactionId`                                               | *string*                                                      | :heavy_check_mark:                                            | N/A                                                           |                                                               |
 | `xOrganizationId`                                             | *string*                                                      | :heavy_check_mark:                                            | The unique identifier for the organization making the request | org_12345                                                     |
-| `transactionUpdate`                                           | [models.TransactionUpdate](../../models/transactionupdate.md) | :heavy_check_mark:                                            | N/A                                                           |                                                               |
+| `transactionUpdate`                                           | [v1.TransactionUpdate](../../models/v1/transactionupdate.md)  | :heavy_check_mark:                                            | N/A                                                           |                                                               |

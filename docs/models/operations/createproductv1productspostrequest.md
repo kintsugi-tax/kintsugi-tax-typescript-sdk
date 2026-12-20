@@ -10,7 +10,7 @@ let value: CreateProductV1ProductsPostRequest = {
   productCreateManual: {
     externalId: "<id>",
     name: "<value>",
-    productCategory: "Physical",
+    publicProductCategoryEnum: "Physical",
     productSubcategory: "General Clothing",
     taxExempt: false,
   },
@@ -19,7 +19,7 @@ let value: CreateProductV1ProductsPostRequest = {
 
 ## Fields
 
-| Field                                                             | Type                                                              | Required                                                          | Description                                                       | Example                                                           |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `xOrganizationId`                                                 | *string*                                                          | :heavy_check_mark:                                                | The unique identifier for the organization making the request     | org_12345                                                         |
-| `productCreateManual`                                             | [models.ProductCreateManual](../../models/productcreatemanual.md) | :heavy_check_mark:                                                | N/A                                                               |                                                                   |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      | Example                                                          |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `xOrganizationId`                                                | *string*                                                         | :heavy_check_mark:                                               | The unique identifier for the organization making the request    | org_12345                                                        |
+| `productCreateManual`                                            | [v1.ProductCreateManual](../../models/v1/productcreatemanual.md) | :heavy_check_mark:                                               | N/A                                                              |                                                                  |
