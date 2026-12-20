@@ -7,14 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateTransactionV1TransactionsPostRequest = {
   /**
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  transactionPublicRequest: models.TransactionPublicRequest;
+  transactionPublicRequest: v1.TransactionPublicRequest;
 };
 
 /** @internal */
@@ -23,7 +23,7 @@ export const CreateTransactionV1TransactionsPostRequest$inboundSchema:
     /* @__PURE__ */ lazySchema$(() =>
       z.object({
         "x-organization-id": z.nullable(z.string()),
-        TransactionPublicRequest: models.TransactionPublicRequest$inboundSchema,
+        TransactionPublicRequest: v1.TransactionPublicRequest$inboundSchema,
       }).transform((v) => {
         return remap$(v, {
           "x-organization-id": "xOrganizationId",
@@ -34,7 +34,7 @@ export const CreateTransactionV1TransactionsPostRequest$inboundSchema:
 /** @internal */
 export type CreateTransactionV1TransactionsPostRequest$Outbound = {
   "x-organization-id": string | null;
-  TransactionPublicRequest: models.TransactionPublicRequest$Outbound;
+  TransactionPublicRequest: v1.TransactionPublicRequest$Outbound;
 };
 
 /** @internal */
@@ -46,7 +46,7 @@ export const CreateTransactionV1TransactionsPostRequest$outboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       xOrganizationId: z.nullable(z.string()),
-      transactionPublicRequest: models.TransactionPublicRequest$outboundSchema,
+      transactionPublicRequest: v1.TransactionPublicRequest$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         xOrganizationId: "x-organization-id",

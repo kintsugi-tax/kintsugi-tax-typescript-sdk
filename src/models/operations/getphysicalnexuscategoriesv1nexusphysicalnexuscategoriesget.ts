@@ -7,11 +7,11 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest =
   {
-    countryCode?: models.CountryCodeEnum | null | undefined;
+    countryCode?: v1.CountryCodeEnum | null | undefined;
     stateCode?: string | null | undefined;
     /**
      * The unique identifier for the organization making the request
@@ -27,7 +27,7 @@ export const GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest$
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      country_code: z.nullable(models.CountryCodeEnum$inboundSchema).optional(),
+      country_code: z.nullable(v1.CountryCodeEnum$inboundSchema).optional(),
       state_code: z.nullable(z.string()).optional(),
       "x-organization-id": z.nullable(z.string()),
     }).transform((v) => {
@@ -54,7 +54,7 @@ export const GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest$
     GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      countryCode: z.nullable(models.CountryCodeEnum$outboundSchema).optional(),
+      countryCode: z.nullable(v1.CountryCodeEnum$outboundSchema).optional(),
       stateCode: z.nullable(z.string()).optional(),
       xOrganizationId: z.nullable(z.string()),
     }).transform((v) => {

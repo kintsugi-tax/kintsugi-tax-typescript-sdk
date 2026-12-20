@@ -3,7 +3,9 @@
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {

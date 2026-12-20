@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest =
   {
@@ -16,7 +16,7 @@ export type SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest =
      * The unique identifier for the organization making the request
      */
     xOrganizationId: string | null;
-    taxOnlyUpdate: models.TaxOnlyUpdate;
+    taxOnlyUpdate: v1.TaxOnlyUpdate;
   };
 
 /** @internal */
@@ -29,7 +29,7 @@ export const SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest$
     z.object({
       transaction_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      TaxOnlyUpdate: models.TaxOnlyUpdate$inboundSchema,
+      TaxOnlyUpdate: v1.TaxOnlyUpdate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "transaction_id": "transactionId",
@@ -43,7 +43,7 @@ export type SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest$O
   {
     transaction_id: string;
     "x-organization-id": string | null;
-    TaxOnlyUpdate: models.TaxOnlyUpdate$Outbound;
+    TaxOnlyUpdate: v1.TaxOnlyUpdate$Outbound;
   };
 
 /** @internal */
@@ -56,7 +56,7 @@ export const SetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPostRequest$
     z.object({
       transactionId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      taxOnlyUpdate: models.TaxOnlyUpdate$outboundSchema,
+      taxOnlyUpdate: v1.TaxOnlyUpdate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         transactionId: "transaction_id",

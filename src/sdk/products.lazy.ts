@@ -3,8 +3,8 @@
  */
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -115,7 +115,7 @@ export class Products extends ClientSDK {
   async getProductsV1ProductsGet(
     request: operations.GetProductsV1ProductsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.PageProductRead> {
+  ): Promise<v1.PageProductRead> {
     return unwrapAsync(productsGetProductsV1ProductsGet(
       this,
       request,
@@ -143,7 +143,7 @@ export class Products extends ClientSDK {
   async createProductV1ProductsPost(
     request: operations.CreateProductV1ProductsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.ProductRead> {
+  ): Promise<v1.ProductRead> {
     return unwrapAsync(productsCreateProductV1ProductsPost(
       this,
       request,
@@ -162,7 +162,7 @@ export class Products extends ClientSDK {
   async getProductCategoriesV1ProductsCategoriesGet(
     request: operations.GetProductCategoriesV1ProductsCategoriesGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.ProductCategoryRead>> {
+  ): Promise<Array<v1.ProductCategoryRead>> {
     return unwrapAsync(productsGetProductCategoriesV1ProductsCategoriesGet(
       this,
       request,
@@ -181,7 +181,7 @@ export class Products extends ClientSDK {
   async get(
     request: operations.GetProductByIdV1ProductsProductIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.ProductRead> {
+  ): Promise<v1.ProductRead> {
     return unwrapAsync(productsGet(
       this,
       request,
@@ -203,7 +203,7 @@ export class Products extends ClientSDK {
   async update(
     request: operations.UpdateProductV1ProductsProductIdPutRequest,
     options?: RequestOptions,
-  ): Promise<models.ProductRead> {
+  ): Promise<v1.ProductRead> {
     return unwrapAsync(productsUpdate(
       this,
       request,

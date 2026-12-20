@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type GetNexusForOrgV1NexusGetRequest = {
   /**
@@ -41,8 +41,8 @@ export type GetNexusForOrgV1NexusGetRequest = {
  * Successful Response
  */
 export type ResponseGetNexusForOrgV1NexusGet =
-  | models.PageNexusResponse
-  | Array<models.NexusResponse>;
+  | v1.PageNexusResponse
+  | Array<v1.NexusResponse>;
 
 /** @internal */
 export const GetNexusForOrgV1NexusGetRequest$inboundSchema: z.ZodType<
@@ -160,14 +160,14 @@ export const ResponseGetNexusForOrgV1NexusGet$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    models.PageNexusResponse$inboundSchema,
-    z.array(models.NexusResponse$inboundSchema),
+    v1.PageNexusResponse$inboundSchema,
+    z.array(v1.NexusResponse$inboundSchema),
   ])
 );
 /** @internal */
 export type ResponseGetNexusForOrgV1NexusGet$Outbound =
-  | models.PageNexusResponse$Outbound
-  | Array<models.NexusResponse$Outbound>;
+  | v1.PageNexusResponse$Outbound
+  | Array<v1.NexusResponse$Outbound>;
 
 /** @internal */
 export const ResponseGetNexusForOrgV1NexusGet$outboundSchema: z.ZodType<
@@ -176,8 +176,8 @@ export const ResponseGetNexusForOrgV1NexusGet$outboundSchema: z.ZodType<
   ResponseGetNexusForOrgV1NexusGet
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    models.PageNexusResponse$outboundSchema,
-    z.array(models.NexusResponse$outboundSchema),
+    v1.PageNexusResponse$outboundSchema,
+    z.array(v1.NexusResponse$outboundSchema),
   ])
 );
 

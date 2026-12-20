@@ -21,7 +21,9 @@ This API validates and enriches address information
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -54,7 +56,9 @@ import { addressValidationSearch } from "@kintsugi-tax/tax-platform-sdk/funcs/ad
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -84,23 +88,23 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [models.AddressBase](../../models/addressbase.md)                                                                                                                              | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [v1.AddressBase](../../models/v1/addressbase.md)                                                                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
 
 ### Response
 
-**Promise\<[models.AddressSearchResponse[]](../../models/.md)\>**
+**Promise\<[v1.AddressSearchResponse[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                                                         | Status Code                                                        | Content Type                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| errors.ErrorResponse                                               | 401                                                                | application/json                                                   |
-| errors.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                | application/json                                                   |
-| errors.ErrorResponse                                               | 500                                                                | application/json                                                   |
-| errors.SDKDefaultError                                             | 4XX, 5XX                                                           | \*/\*                                                              |
+| Error Type                                                     | Status Code                                                    | Content Type                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| v1.ErrorResponse                                               | 401                                                            | application/json                                               |
+| v1.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                            | application/json                                               |
+| v1.ErrorResponse                                               | 500                                                            | application/json                                               |
+| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
 
 ## suggest
 
@@ -117,7 +121,9 @@ This API endpoint provides address suggestions based on
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -153,7 +159,9 @@ import { addressValidationSuggest } from "@kintsugi-tax/tax-platform-sdk/funcs/a
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -197,9 +205,9 @@ run();
 
 ### Errors
 
-| Error Type                                                         | Status Code                                                        | Content Type                                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| errors.ErrorResponse                                               | 401                                                                | application/json                                                   |
-| errors.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                                | application/json                                                   |
-| errors.ErrorResponse                                               | 500                                                                | application/json                                                   |
-| errors.SDKDefaultError                                             | 4XX, 5XX                                                           | \*/\*                                                              |
+| Error Type                                                     | Status Code                                                    | Content Type                                                   |
+| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
+| v1.ErrorResponse                                               | 401                                                            | application/json                                               |
+| v1.BackendSrcAddressValidationResponsesValidationErrorResponse | 422                                                            | application/json                                               |
+| v1.ErrorResponse                                               | 500                                                            | application/json                                               |
+| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |

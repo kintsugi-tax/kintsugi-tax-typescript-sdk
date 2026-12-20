@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPostRequest =
   {
@@ -16,8 +16,7 @@ export type UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPo
      * The unique identifier for the organization making the request
      */
     xOrganizationId: string | null;
-    customerTaxRegistrationCreateUpdate:
-      models.CustomerTaxRegistrationCreateUpdate;
+    customerTaxRegistrationCreateUpdate: v1.CustomerTaxRegistrationCreateUpdate;
   };
 
 /** @internal */
@@ -31,7 +30,7 @@ export const UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsP
       customer_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
       CustomerTaxRegistrationCreateUpdate:
-        models.CustomerTaxRegistrationCreateUpdate$inboundSchema,
+        v1.CustomerTaxRegistrationCreateUpdate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "customer_id": "customerId",
@@ -47,7 +46,7 @@ export type UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsPo
     customer_id: string;
     "x-organization-id": string | null;
     CustomerTaxRegistrationCreateUpdate:
-      models.CustomerTaxRegistrationCreateUpdate$Outbound;
+      v1.CustomerTaxRegistrationCreateUpdate$Outbound;
   };
 
 /** @internal */
@@ -61,7 +60,7 @@ export const UpsertCustomerTaxRegistrationV1CustomersCustomerIdTaxRegistrationsP
       customerId: z.string(),
       xOrganizationId: z.nullable(z.string()),
       customerTaxRegistrationCreateUpdate:
-        models.CustomerTaxRegistrationCreateUpdate$outboundSchema,
+        v1.CustomerTaxRegistrationCreateUpdate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         customerId: "customer_id",

@@ -25,7 +25,9 @@ The Get Customers API retrieves
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -59,7 +61,9 @@ import { customersList } from "@kintsugi-tax/tax-platform-sdk/funcs/customersLis
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -97,16 +101,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PageCustomerRead](../../models/pagecustomerread.md)\>**
+**Promise\<[v1.PageCustomerRead](../../models/v1/pagecustomerread.md)\>**
 
 ### Errors
 
-| Error Type                                                 | Status Code                                                | Content Type                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| errors.ErrorResponse                                       | 401, 404                                                   | application/json                                           |
-| errors.BackendSrcCustomersResponsesValidationErrorResponse | 422                                                        | application/json                                           |
-| errors.ErrorResponse                                       | 500                                                        | application/json                                           |
-| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
+| Error Type                                             | Status Code                                            | Content Type                                           |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| v1.ErrorResponse                                       | 401, 404                                               | application/json                                       |
+| v1.BackendSrcCustomersResponsesValidationErrorResponse | 422                                                    | application/json                                       |
+| v1.ErrorResponse                                       | 500                                                    | application/json                                       |
+| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
 
 ## create
 
@@ -120,7 +124,9 @@ details like name, contact information, and address, along with optional metadat
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -137,7 +143,7 @@ async function run() {
       country: "US",
       name: "Jane Smith",
       externalId: "cust_002",
-      status: "ARCHIVED",
+      statusEnum: "ARCHIVED",
       email: "jane.smith@example.com",
       source: "SHOPIFY",
       addressStatus: "PARTIALLY_VERIFIED",
@@ -161,7 +167,9 @@ import { customersCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/customersC
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -178,7 +186,7 @@ async function run() {
       country: "US",
       name: "Jane Smith",
       externalId: "cust_002",
-      status: "ARCHIVED",
+      statusEnum: "ARCHIVED",
       email: "jane.smith@example.com",
       source: "SHOPIFY",
       addressStatus: "PARTIALLY_VERIFIED",
@@ -206,16 +214,16 @@ run();
 
 ### Response
 
-**Promise\<[models.CustomerRead](../../models/customerread.md)\>**
+**Promise\<[v1.CustomerRead](../../models/v1/customerread.md)\>**
 
 ### Errors
 
-| Error Type                                                 | Status Code                                                | Content Type                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| errors.ErrorResponse                                       | 401, 404                                                   | application/json                                           |
-| errors.BackendSrcCustomersResponsesValidationErrorResponse | 422                                                        | application/json                                           |
-| errors.ErrorResponse                                       | 500                                                        | application/json                                           |
-| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
+| Error Type                                             | Status Code                                            | Content Type                                           |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| v1.ErrorResponse                                       | 401, 404                                               | application/json                                       |
+| v1.BackendSrcCustomersResponsesValidationErrorResponse | 422                                                    | application/json                                       |
+| v1.ErrorResponse                                       | 500                                                    | application/json                                       |
+| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
 
 ## getByExternalId
 
@@ -230,7 +238,9 @@ an external ID is available.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -256,7 +266,9 @@ import { customersGetByExternalId } from "@kintsugi-tax/tax-platform-sdk/funcs/c
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -286,14 +298,14 @@ run();
 
 ### Response
 
-**Promise\<[models.CustomerRead](../../models/customerread.md)\>**
+**Promise\<[v1.CustomerRead](../../models/v1/customerread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## get
 
@@ -308,7 +320,9 @@ The Get Customer By ID API retrieves the details of a single customer
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -334,7 +348,9 @@ import { customersGet } from "@kintsugi-tax/tax-platform-sdk/funcs/customersGet.
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -364,14 +380,14 @@ run();
 
 ### Response
 
-**Promise\<[models.CustomerRead](../../models/customerread.md)\>**
+**Promise\<[v1.CustomerRead](../../models/v1/customerread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## update
 
@@ -386,7 +402,9 @@ The Update Customer API allows you to modify an existing customer's
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -429,7 +447,9 @@ import { customersUpdate } from "@kintsugi-tax/tax-platform-sdk/funcs/customersU
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -476,16 +496,16 @@ run();
 
 ### Response
 
-**Promise\<[models.CustomerRead](../../models/customerread.md)\>**
+**Promise\<[v1.CustomerRead](../../models/v1/customerread.md)\>**
 
 ### Errors
 
-| Error Type                                                 | Status Code                                                | Content Type                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| errors.ErrorResponse                                       | 401, 404                                                   | application/json                                           |
-| errors.BackendSrcCustomersResponsesValidationErrorResponse | 422                                                        | application/json                                           |
-| errors.ErrorResponse                                       | 500                                                        | application/json                                           |
-| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
+| Error Type                                             | Status Code                                            | Content Type                                           |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| v1.ErrorResponse                                       | 401, 404                                               | application/json                                       |
+| v1.BackendSrcCustomersResponsesValidationErrorResponse | 422                                                    | application/json                                       |
+| v1.ErrorResponse                                       | 500                                                    | application/json                                       |
+| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
 
 ## getTransactions
 
@@ -498,7 +518,9 @@ Get a list of transactions for a customer by their unique ID. When pagination pa
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -524,7 +546,9 @@ import { customersGetTransactions } from "@kintsugi-tax/tax-platform-sdk/funcs/c
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -558,10 +582,10 @@ run();
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## createTransaction
 
@@ -574,7 +598,9 @@ Create a new transaction for a specific customer.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -620,7 +646,9 @@ import { customersCreateTransaction } from "@kintsugi-tax/tax-platform-sdk/funcs
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -670,11 +698,11 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead](../../models/transactionread.md)\>**
+**Promise\<[v1.TransactionRead](../../models/v1/transactionread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |

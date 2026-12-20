@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UpdateRegistrationV1RegistrationsRegistrationIdPutRequest = {
   /**
@@ -18,7 +18,7 @@ export type UpdateRegistrationV1RegistrationsRegistrationIdPutRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  registrationUpdateAPI: models.RegistrationUpdateAPI;
+  registrationUpdateAPI: v1.RegistrationUpdateAPI;
 };
 
 /** @internal */
@@ -31,7 +31,7 @@ export const UpdateRegistrationV1RegistrationsRegistrationIdPutRequest$inboundSc
     z.object({
       registration_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      RegistrationUpdateAPI: models.RegistrationUpdateAPI$inboundSchema,
+      RegistrationUpdateAPI: v1.RegistrationUpdateAPI$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "registration_id": "registrationId",
@@ -45,7 +45,7 @@ export type UpdateRegistrationV1RegistrationsRegistrationIdPutRequest$Outbound =
   {
     registration_id: string;
     "x-organization-id": string | null;
-    RegistrationUpdateAPI: models.RegistrationUpdateAPI$Outbound;
+    RegistrationUpdateAPI: v1.RegistrationUpdateAPI$Outbound;
   };
 
 /** @internal */
@@ -58,7 +58,7 @@ export const UpdateRegistrationV1RegistrationsRegistrationIdPutRequest$outboundS
     z.object({
       registrationId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      registrationUpdateAPI: models.RegistrationUpdateAPI$outboundSchema,
+      registrationUpdateAPI: v1.RegistrationUpdateAPI$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         registrationId: "registration_id",

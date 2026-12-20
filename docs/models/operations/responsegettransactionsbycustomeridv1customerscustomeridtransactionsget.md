@@ -5,40 +5,40 @@ Successful Response
 
 ## Supported Types
 
-### `models.TransactionRead[]`
+### `v1.TransactionRead[]`
 
 ```typescript
-const value: models.TransactionRead[] = [
+const value: v1.TransactionRead[] = [
   {
     organizationId: "<id>",
     externalId: "<id>",
-    date: "2024-03-14",
+    date: "2024-04-06",
     id: "<id>",
     addresses: [],
     transactionItems: [
       {
         organizationId: "<id>",
-        date: "2024-08-28",
+        date: "2024-05-28",
         externalProductId: "<id>",
         id: "<id>",
         taxItems: [
           {
             rate: "<value>",
-            amount: "930.91",
+            amount: "769.72",
             name: "<value>",
           },
         ],
       },
     ],
-    type: "SALE",
+    transactionTypeEnum: "PARTIAL_CREDIT_NOTE",
   },
 ];
 ```
 
-### `models.PageTransactionRead`
+### `v1.PageTransactionRead`
 
 ```typescript
-const value: models.PageTransactionRead = {
+const value: v1.PageTransactionRead = {
   items: [
     {
       organizationId: "<id>",
@@ -47,7 +47,7 @@ const value: models.PageTransactionRead = {
       id: "<id>",
       addresses: [],
       transactionItems: [],
-      type: "TAX_COLLECTION",
+      transactionTypeEnum: "TAX_COLLECTION",
     },
   ],
   total: 467045,

@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type PUTUpdateCreditNoteByTransactionIdRequest = {
   originalTransactionId: string;
@@ -16,7 +16,7 @@ export type PUTUpdateCreditNoteByTransactionIdRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  creditNoteCreate: models.CreditNoteCreate;
+  creditNoteCreate: v1.CreditNoteCreate;
 };
 
 /** @internal */
@@ -29,7 +29,7 @@ export const PUTUpdateCreditNoteByTransactionIdRequest$inboundSchema: z.ZodType<
     original_transaction_id: z.string(),
     credit_note_id: z.string(),
     "x-organization-id": z.nullable(z.string()),
-    CreditNoteCreate: models.CreditNoteCreate$inboundSchema,
+    CreditNoteCreate: v1.CreditNoteCreate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "original_transaction_id": "originalTransactionId",
@@ -44,7 +44,7 @@ export type PUTUpdateCreditNoteByTransactionIdRequest$Outbound = {
   original_transaction_id: string;
   credit_note_id: string;
   "x-organization-id": string | null;
-  CreditNoteCreate: models.CreditNoteCreate$Outbound;
+  CreditNoteCreate: v1.CreditNoteCreate$Outbound;
 };
 
 /** @internal */
@@ -58,7 +58,7 @@ export const PUTUpdateCreditNoteByTransactionIdRequest$outboundSchema:
       originalTransactionId: z.string(),
       creditNoteId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      creditNoteCreate: models.CreditNoteCreate$outboundSchema,
+      creditNoteCreate: v1.CreditNoteCreate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         originalTransactionId: "original_transaction_id",

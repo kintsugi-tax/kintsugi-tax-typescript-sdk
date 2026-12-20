@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest = {
   /**
@@ -21,7 +21,7 @@ export type UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  physicalNexusUpdate: models.PhysicalNexusUpdate;
+  physicalNexusUpdate: v1.PhysicalNexusUpdate;
 };
 
 /** @internal */
@@ -34,7 +34,7 @@ export const UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest$in
     z.object({
       physical_nexus_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      PhysicalNexusUpdate: models.PhysicalNexusUpdate$inboundSchema,
+      PhysicalNexusUpdate: v1.PhysicalNexusUpdate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "physical_nexus_id": "physicalNexusId",
@@ -48,7 +48,7 @@ export type UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest$Out
   {
     physical_nexus_id: string;
     "x-organization-id": string | null;
-    PhysicalNexusUpdate: models.PhysicalNexusUpdate$Outbound;
+    PhysicalNexusUpdate: v1.PhysicalNexusUpdate$Outbound;
   };
 
 /** @internal */
@@ -61,7 +61,7 @@ export const UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest$ou
     z.object({
       physicalNexusId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      physicalNexusUpdate: models.PhysicalNexusUpdate$outboundSchema,
+      physicalNexusUpdate: v1.PhysicalNexusUpdate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         physicalNexusId: "physical_nexus_id",
