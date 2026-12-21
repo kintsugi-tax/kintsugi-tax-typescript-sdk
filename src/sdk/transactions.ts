@@ -13,8 +13,8 @@ import { transactionsSetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost
 import { transactionsUpdate } from "../funcs/transactionsUpdate.js";
 import { transactionsUpdateCreditNote } from "../funcs/transactionsUpdateCreditNote.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class Transactions extends ClientSDK {
@@ -28,7 +28,7 @@ export class Transactions extends ClientSDK {
   async get(
     request: operations.GetTransactionsV1TransactionsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.PageTransactionRead> {
+  ): Promise<v1.PageTransactionRead> {
     return unwrapAsync(transactionsGet(
       this,
       request,
@@ -45,7 +45,7 @@ export class Transactions extends ClientSDK {
   async create(
     request: operations.CreateTransactionV1TransactionsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionRead> {
+  ): Promise<v1.TransactionRead> {
     return unwrapAsync(transactionsCreate(
       this,
       request,
@@ -83,7 +83,7 @@ export class Transactions extends ClientSDK {
     request:
       operations.GetTransactionByExternalIdV1TransactionsExternalExternalIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionRead> {
+  ): Promise<v1.TransactionRead> {
     return unwrapAsync(transactionsGetByExternalId(
       this,
       request,
@@ -101,7 +101,7 @@ export class Transactions extends ClientSDK {
     request:
       operations.GetTransactionsByFilingIdV1TransactionsFilingsFilingIdGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.TransactionRead>> {
+  ): Promise<Array<v1.TransactionRead>> {
     return unwrapAsync(transactionsGetByFilingId(
       this,
       request,
@@ -118,7 +118,7 @@ export class Transactions extends ClientSDK {
   async createCreditNote(
     request: operations.POSTCreateCreditNoteByTransactionIdRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionRead> {
+  ): Promise<v1.TransactionRead> {
     return unwrapAsync(transactionsCreateCreditNote(
       this,
       request,
@@ -153,7 +153,7 @@ export class Transactions extends ClientSDK {
   async getById(
     request: operations.GetTransactionByIdV1TransactionsTransactionIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionRead> {
+  ): Promise<v1.TransactionRead> {
     return unwrapAsync(transactionsGetById(
       this,
       request,
@@ -170,7 +170,7 @@ export class Transactions extends ClientSDK {
   async update(
     request: operations.UpdateTransactionV1TransactionsTransactionIdPutRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionRead> {
+  ): Promise<v1.TransactionRead> {
     return unwrapAsync(transactionsUpdate(
       this,
       request,

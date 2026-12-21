@@ -17,7 +17,8 @@ interface StartCommandFlags {
   readonly transport: "stdio" | "sse";
   readonly port: number;
   readonly tool?: string[];
-  readonly "api-key-header"?: string | undefined;
+  readonly "v1-api-key-header"?: string | undefined;
+  readonly "tenanted-api-key-header"?: string | undefined;
   readonly "server-url"?: string;
   readonly "server-index"?: SDKOptions["serverIdx"];
   readonly "log-level": ConsoleLoggerLevel;
@@ -46,8 +47,10 @@ async function startStdio(flags: StartCommandFlags) {
   const createServer = createMCPServerFactory({
     logger,
     allowedTools: flags.tool,
-    apiKeyHeader: flags["api-key-header"] ?? "",
-
+    security: {
+      v1APIKeyHeader: flags["v1-api-key-header"] ?? "",
+      tenantedAPIKeyHeader: flags["tenanted-api-key-header"] ?? "",
+    },
     serverURL: flags["server-url"],
     serverIdx: flags["server-index"],
   });
@@ -73,8 +76,10 @@ async function startSSE(flags: StartCommandFlags) {
   const mcpServer = createMCPServer({
     logger,
     allowedTools: flags.tool,
-    apiKeyHeader: flags["api-key-header"] ?? "",
-
+    security: {
+      v1APIKeyHeader: flags["v1-api-key-header"] ?? "",
+      tenantedAPIKeyHeader: flags["tenanted-api-key-header"] ?? "",
+    },
     serverURL: flags["server-url"],
     serverIdx: flags["server-index"],
   });

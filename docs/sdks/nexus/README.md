@@ -23,7 +23,9 @@ Get a list of all nexuses for the organization.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -50,7 +52,9 @@ import { nexusList } from "@kintsugi-tax/tax-platform-sdk/funcs/nexusList.js";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -85,10 +89,10 @@ run();
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## listPhysical
 
@@ -102,7 +106,9 @@ Retrieve a paginated list of
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -128,7 +134,9 @@ import { nexusListPhysical } from "@kintsugi-tax/tax-platform-sdk/funcs/nexusLis
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -158,16 +166,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PagePhysicalNexusRead](../../models/pagephysicalnexusread.md)\>**
+**Promise\<[v1.PagePhysicalNexusRead](../../models/v1/pagephysicalnexusread.md)\>**
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                         | Status Code                                        | Content Type                                       |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| v1.ErrorResponse                                   | 401, 404                                           | application/json                                   |
+| v1.BackendSrcNexusResponsesValidationErrorResponse | 422                                                | application/json                                   |
+| v1.ErrorResponse                                   | 500                                                | application/json                                   |
+| errors.SDKDefaultError                             | 4XX, 5XX                                           | \*/\*                                              |
 
 ## createPhysical
 
@@ -183,20 +191,22 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
   const result = await sdk.nexus.createPhysical({
     xOrganizationId: "org_12345",
     physicalNexusCreate: {
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "CA",
       startDate: new RFCDate("2024-01-01"),
       endDate: new RFCDate("2025-01-01"),
-      category: "PHYSICAL_BUSINESS_LOCATION",
+      physicalNexusCategory: "PHYSICAL_BUSINESS_LOCATION",
       externalId: "ext_ABC123",
-      source: "USER",
+      physicalNexusSource: "USER",
       street1: "123 Main Street",
       street2: "Suite 100",
       city: "San Francisco",
@@ -222,20 +232,22 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
   const res = await nexusCreatePhysical(sdk, {
     xOrganizationId: "org_12345",
     physicalNexusCreate: {
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "CA",
       startDate: new RFCDate("2024-01-01"),
       endDate: new RFCDate("2025-01-01"),
-      category: "PHYSICAL_BUSINESS_LOCATION",
+      physicalNexusCategory: "PHYSICAL_BUSINESS_LOCATION",
       externalId: "ext_ABC123",
-      source: "USER",
+      physicalNexusSource: "USER",
       street1: "123 Main Street",
       street2: "Suite 100",
       city: "San Francisco",
@@ -264,16 +276,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PhysicalNexusRead](../../models/physicalnexusread.md)\>**
+**Promise\<[v1.PhysicalNexusRead](../../models/v1/physicalnexusread.md)\>**
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401                                                    | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                         | Status Code                                        | Content Type                                       |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| v1.ErrorResponse                                   | 401                                                | application/json                                   |
+| v1.BackendSrcNexusResponsesValidationErrorResponse | 422                                                | application/json                                   |
+| v1.ErrorResponse                                   | 500                                                | application/json                                   |
+| errors.SDKDefaultError                             | 4XX, 5XX                                           | \*/\*                                              |
 
 ## getPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet
 
@@ -286,7 +298,9 @@ Get physical nexus categories
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -311,7 +325,9 @@ import { nexusGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet } from
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -340,14 +356,14 @@ run();
 
 ### Response
 
-**Promise\<[models.PhysicalNexusCategories[]](../../models/.md)\>**
+**Promise\<[v1.PhysicalNexusCategories[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## deletePhysical
 
@@ -361,7 +377,9 @@ The Delete Physical Nexus API allows you to remove an existing
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -387,7 +405,9 @@ import { nexusDeletePhysical } from "@kintsugi-tax/tax-platform-sdk/funcs/nexusD
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -421,12 +441,12 @@ run();
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                         | Status Code                                        | Content Type                                       |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| v1.ErrorResponse                                   | 401, 404                                           | application/json                                   |
+| v1.BackendSrcNexusResponsesValidationErrorResponse | 422                                                | application/json                                   |
+| v1.ErrorResponse                                   | 500                                                | application/json                                   |
+| errors.SDKDefaultError                             | 4XX, 5XX                                           | \*/\*                                              |
 
 ## updatePhysical
 
@@ -441,7 +461,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -451,7 +473,7 @@ async function run() {
     physicalNexusUpdate: {
       startDate: new RFCDate("2024-01-01"),
       endDate: new RFCDate("2025-01-01"),
-      category: "PHYSICAL_BUSINESS_LOCATION",
+      physicalNexusCategory: "PHYSICAL_BUSINESS_LOCATION",
       street1: "123 Main Street",
       street2: "Suite 100",
       city: "San Francisco",
@@ -477,7 +499,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -487,7 +511,7 @@ async function run() {
     physicalNexusUpdate: {
       startDate: new RFCDate("2024-01-01"),
       endDate: new RFCDate("2025-01-01"),
-      category: "PHYSICAL_BUSINESS_LOCATION",
+      physicalNexusCategory: "PHYSICAL_BUSINESS_LOCATION",
       street1: "123 Main Street",
       street2: "Suite 100",
       city: "San Francisco",
@@ -516,16 +540,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PhysicalNexusRead](../../models/physicalnexusread.md)\>**
+**Promise\<[v1.PhysicalNexusRead](../../models/v1/physicalnexusread.md)\>**
 
 ### Errors
 
-| Error Type                                             | Status Code                                            | Content Type                                           |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| errors.ErrorResponse                                   | 401, 404                                               | application/json                                       |
-| errors.BackendSrcNexusResponsesValidationErrorResponse | 422                                                    | application/json                                       |
-| errors.ErrorResponse                                   | 500                                                    | application/json                                       |
-| errors.SDKDefaultError                                 | 4XX, 5XX                                               | \*/\*                                                  |
+| Error Type                                         | Status Code                                        | Content Type                                       |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| v1.ErrorResponse                                   | 401, 404                                           | application/json                                   |
+| v1.BackendSrcNexusResponsesValidationErrorResponse | 422                                                | application/json                                   |
+| v1.ErrorResponse                                   | 500                                                | application/json                                   |
+| errors.SDKDefaultError                             | 4XX, 5XX                                           | \*/\*                                              |
 
 ## getNexusDetailsForIdV1NexusNexusIdGet
 
@@ -538,7 +562,9 @@ Get details for a specific nexus by its ID.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -564,7 +590,9 @@ import { nexusGetNexusDetailsForIdV1NexusNexusIdGet } from "@kintsugi-tax/tax-pl
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -594,11 +622,11 @@ run();
 
 ### Response
 
-**Promise\<[models.NexusResponse](../../models/nexusresponse.md)\>**
+**Promise\<[v1.NexusResponse](../../models/v1/nexusresponse.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |

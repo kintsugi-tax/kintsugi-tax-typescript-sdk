@@ -8,10 +8,10 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type GetExemptionsV1ExemptionsGetCountryCode =
-  | models.CountryCodeEnum
+  | v1.CountryCodeEnum
   | string;
 
 export type GetExemptionsV1ExemptionsGetRequest = {
@@ -26,7 +26,7 @@ export type GetExemptionsV1ExemptionsGetRequest = {
   /**
    * Country code in ISO 3166-1 alpha-2 format
    */
-  countryCode?: Array<models.CountryCodeEnum | string> | null | undefined;
+  countryCode?: Array<v1.CountryCodeEnum | string> | null | undefined;
   /**
    * Jurisdiction identifier
    */
@@ -75,7 +75,7 @@ export const GetExemptionsV1ExemptionsGetCountryCode$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$inboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$inboundSchema, z.string()])
 );
 /** @internal */
 export type GetExemptionsV1ExemptionsGetCountryCode$Outbound = string | string;
@@ -86,7 +86,7 @@ export const GetExemptionsV1ExemptionsGetCountryCode$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   GetExemptionsV1ExemptionsGetCountryCode
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$outboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$outboundSchema, z.string()])
 );
 
 export function getExemptionsV1ExemptionsGetCountryCodeToJSON(
@@ -125,7 +125,7 @@ export const GetExemptionsV1ExemptionsGetRequest$inboundSchema: z.ZodType<
     search_query: z.nullable(z.string()).optional(),
     status__in: z.nullable(z.string()).optional(),
     country_code: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$inboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$inboundSchema, z.string()])),
     ).optional(),
     jurisdiction: z.nullable(z.string()).optional(),
     start_date: z.nullable(z.string().transform(v => new RFCDate(v)))
@@ -180,7 +180,7 @@ export const GetExemptionsV1ExemptionsGetRequest$outboundSchema: z.ZodType<
     searchQuery: z.nullable(z.string()).optional(),
     statusIn: z.nullable(z.string()).optional(),
     countryCode: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$outboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$outboundSchema, z.string()])),
     ).optional(),
     jurisdiction: z.nullable(z.string()).optional(),
     startDate: z.nullable(z.instanceof(RFCDate).transform(v => v.toString()))

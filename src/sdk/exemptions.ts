@@ -9,8 +9,8 @@ import { exemptionsList } from "../funcs/exemptionsList.js";
 import { exemptionsListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet } from "../funcs/exemptionsListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet.js";
 import { exemptionsUploadCertificate } from "../funcs/exemptionsUploadCertificate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class Exemptions extends ClientSDK {
@@ -23,7 +23,7 @@ export class Exemptions extends ClientSDK {
   async list(
     request: operations.GetExemptionsV1ExemptionsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.FastapiPaginationDefaultPageExemptionRead2> {
+  ): Promise<v1.FastapiPaginationDefaultPageExemptionRead2> {
     return unwrapAsync(exemptionsList(
       this,
       request,
@@ -42,7 +42,7 @@ export class Exemptions extends ClientSDK {
   async create(
     request: operations.CreateExemptionV1ExemptionsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.BackendSrcExemptionsSerializersExemptionRead> {
+  ): Promise<v1.BackendSrcExemptionsSerializersExemptionRead> {
     return unwrapAsync(exemptionsCreate(
       this,
       request,
@@ -60,7 +60,7 @@ export class Exemptions extends ClientSDK {
     request:
       operations.ListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.PartialCertificateTypeRead>> {
+  ): Promise<Array<v1.PartialCertificateTypeRead>> {
     return unwrapAsync(
       exemptionsListPartialCertificateTypesV1ExemptionsPartialCertificateTypesGet(
         this,
@@ -82,7 +82,7 @@ export class Exemptions extends ClientSDK {
   async get(
     request: operations.GetExemptionByIdV1ExemptionsExemptionIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.BackendSrcExemptionsSchemasExemptionExemptionRead> {
+  ): Promise<v1.BackendSrcExemptionsSchemasExemptionExemptionRead> {
     return unwrapAsync(exemptionsGet(
       this,
       request,
@@ -103,7 +103,7 @@ export class Exemptions extends ClientSDK {
     request:
       operations.GetAttachmentsForExemptionV1ExemptionsExemptionIdAttachmentsGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.AttachmentRead>> {
+  ): Promise<Array<v1.AttachmentRead>> {
     return unwrapAsync(exemptionsGetAttachments(
       this,
       request,
@@ -124,7 +124,7 @@ export class Exemptions extends ClientSDK {
     request:
       operations.UploadExemptionCertificateV1ExemptionsExemptionIdAttachmentsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.AttachmentRead> {
+  ): Promise<v1.AttachmentRead> {
     return unwrapAsync(exemptionsUploadCertificate(
       this,
       request,

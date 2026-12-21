@@ -7,9 +7,9 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
-export type GetCustomersV1Country = models.CountryCodeEnum | string;
+export type GetCustomersV1Country = v1.CountryCodeEnum | string;
 
 export type GetCustomersV1Request = {
   /**
@@ -19,7 +19,7 @@ export type GetCustomersV1Request = {
   /**
    * Country code in ISO 3166-1 alpha-2 format (e.g., 'US')
    */
-  country?: Array<models.CountryCodeEnum | string> | null | undefined;
+  country?: Array<v1.CountryCodeEnum | string> | null | undefined;
   /**
    * State or province code to filter customers
    */
@@ -50,7 +50,7 @@ export const GetCustomersV1Country$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$inboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$inboundSchema, z.string()])
 );
 /** @internal */
 export type GetCustomersV1Country$Outbound = string | string;
@@ -61,7 +61,7 @@ export const GetCustomersV1Country$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   GetCustomersV1Country
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$outboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$outboundSchema, z.string()])
 );
 
 export function getCustomersV1CountryToJSON(
@@ -90,7 +90,7 @@ export const GetCustomersV1Request$inboundSchema: z.ZodType<
   z.object({
     search_query: z.nullable(z.string()).optional(),
     country: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$inboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$inboundSchema, z.string()])),
     ).optional(),
     state: z.nullable(z.string()).optional(),
     source__in: z.nullable(z.string()).optional(),
@@ -131,7 +131,7 @@ export const GetCustomersV1Request$outboundSchema: z.ZodType<
   z.object({
     searchQuery: z.nullable(z.string()).optional(),
     country: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$outboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$outboundSchema, z.string()])),
     ).optional(),
     state: z.nullable(z.string()).optional(),
     sourceIn: z.nullable(z.string()).optional(),

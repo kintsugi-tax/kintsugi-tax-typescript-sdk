@@ -7,14 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateExemptionV1ExemptionsPostRequest = {
   /**
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  exemptionCreate: models.ExemptionCreate;
+  exemptionCreate: v1.ExemptionCreate;
 };
 
 /** @internal */
@@ -25,7 +25,7 @@ export const CreateExemptionV1ExemptionsPostRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "x-organization-id": z.nullable(z.string()),
-    ExemptionCreate: models.ExemptionCreate$inboundSchema,
+    ExemptionCreate: v1.ExemptionCreate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "x-organization-id": "xOrganizationId",
@@ -36,7 +36,7 @@ export const CreateExemptionV1ExemptionsPostRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateExemptionV1ExemptionsPostRequest$Outbound = {
   "x-organization-id": string | null;
-  ExemptionCreate: models.ExemptionCreate$Outbound;
+  ExemptionCreate: v1.ExemptionCreate$Outbound;
 };
 
 /** @internal */
@@ -47,7 +47,7 @@ export const CreateExemptionV1ExemptionsPostRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOrganizationId: z.nullable(z.string()),
-    exemptionCreate: models.ExemptionCreate$outboundSchema,
+    exemptionCreate: v1.ExemptionCreate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOrganizationId: "x-organization-id",

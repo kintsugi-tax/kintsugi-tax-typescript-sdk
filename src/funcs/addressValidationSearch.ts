@@ -19,11 +19,10 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
-import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKError } from "../models/errors/sdkerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
-import * as models from "../models/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
@@ -35,16 +34,18 @@ import { Result } from "../types/fp.js";
  *     submitted by the user. It ensures that the address is standardized, accurate,
  *     and compliant with geographical and postal standards.
  *     The API also adds additional fields, such as county, when possible.
+ *
+ * If set, this operation will use {@link Security.v1APIKeyHeader} from the global security.
  */
 export function addressValidationSearch(
   client: SDKCore,
-  request: models.AddressBase,
+  request: v1.AddressBase,
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    Array<models.AddressSearchResponse>,
-    | errors.ErrorResponse
-    | errors.BackendSrcAddressValidationResponsesValidationErrorResponse
+    Array<v1.AddressSearchResponse>,
+    | v1.ErrorResponse
+    | v1.BackendSrcAddressValidationResponsesValidationErrorResponse
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -64,14 +65,14 @@ export function addressValidationSearch(
 
 async function $do(
   client: SDKCore,
-  request: models.AddressBase,
+  request: v1.AddressBase,
   options?: RequestOptions,
 ): Promise<
   [
     Result<
-      Array<models.AddressSearchResponse>,
-      | errors.ErrorResponse
-      | errors.BackendSrcAddressValidationResponsesValidationErrorResponse
+      Array<v1.AddressSearchResponse>,
+      | v1.ErrorResponse
+      | v1.BackendSrcAddressValidationResponsesValidationErrorResponse
       | SDKError
       | ResponseValidationError
       | ConnectionError
@@ -86,7 +87,7 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) => models.AddressBase$outboundSchema.parse(value),
+    (value) => v1.AddressBase$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -102,9 +103,8 @@ async function $do(
     Accept: "application/json",
   }));
 
-  const secConfig = await extractSecurity(client._options.apiKeyHeader);
-  const securityInput = secConfig == null ? {} : { apiKeyHeader: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const securityInput = await extractSecurity(client._options.security);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -114,7 +114,7 @@ async function $do(
 
     resolvedSecurity: requestSecurity,
 
-    securitySource: client._options.apiKeyHeader,
+    securitySource: client._options.security,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -153,9 +153,9 @@ async function $do(
   };
 
   const [result] = await M.match<
-    Array<models.AddressSearchResponse>,
-    | errors.ErrorResponse
-    | errors.BackendSrcAddressValidationResponsesValidationErrorResponse
+    Array<v1.AddressSearchResponse>,
+    | v1.ErrorResponse
+    | v1.BackendSrcAddressValidationResponsesValidationErrorResponse
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -165,14 +165,13 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, z.array(models.AddressSearchResponse$inboundSchema)),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.json(200, z.array(v1.AddressSearchResponse$inboundSchema)),
+    M.jsonErr(401, v1.ErrorResponse$inboundSchema),
     M.jsonErr(
       422,
-      errors
-        .BackendSrcAddressValidationResponsesValidationErrorResponse$inboundSchema,
+      v1.BackendSrcAddressValidationResponsesValidationErrorResponse$inboundSchema,
     ),
-    M.jsonErr(500, errors.ErrorResponse$inboundSchema),
+    M.jsonErr(500, v1.ErrorResponse$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

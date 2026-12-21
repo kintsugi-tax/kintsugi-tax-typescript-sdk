@@ -1,0 +1,34 @@
+# ApiKeyPage
+
+A page of API keys for ``GET /api-keys``.
+
+## Example Usage
+
+```typescript
+import { ApiKeyPage } from "@kintsugi-tax/tax-platform-sdk/models/tenanted";
+
+let value: ApiKeyPage = {
+  items: [
+    {
+      id: "<id>",
+      scope: "ORGANIZATION",
+      organizationId: "<id>",
+      clientOrganizationId: "<id>",
+      clientOrganizationName: "<value>",
+      publicApiKeyKindEnum: "SERVICE",
+      createdAt: new Date("2026-07-28T12:00:00Z"),
+      expiresAt: new Date("2026-07-28T12:00:00Z"),
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                                          | Type                                                                                                                                                                                                                           | Required                                                                                                                                                                                                                       | Description                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `items`                                                                                                                                                                                                                        | [tenanted.ApiKey](../../models/tenanted/apikey.md)[]                                                                                                                                                                           | :heavy_check_mark:                                                                                                                                                                                                             | API keys on this page.                                                                                                                                                                                                         |
+| `nextCursor`                                                                                                                                                                                                                   | *string*                                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                             | Opaque cursor for the next page, or null on the last page. Echo it as the request `cursor` to page forward. Pages are not a stable snapshot: if the key set changes while you walk it, a key can shift across a page boundary. |
+| `previousCursor`                                                                                                                                                                                                               | *string*                                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                             | Always null: this family pages forward only.                                                                                                                                                                                   |
+| `hasMore`                                                                                                                                                                                                                      | *boolean*                                                                                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                                                                             | Whether a next page exists. A page can hold fewer keys than `limit`, even none, while this is true; follow `nextCursor` until it is false.                                                                                     |
+| `hasPrevious`                                                                                                                                                                                                                  | *boolean*                                                                                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                                                                                             | Always false: this family pages forward only.                                                                                                                                                                                  |

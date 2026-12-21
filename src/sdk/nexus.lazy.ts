@@ -3,8 +3,8 @@
  */
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -167,7 +167,7 @@ export class Nexus extends ClientSDK {
   async listPhysical(
     request: operations.GetPhysicalNexusV1NexusPhysicalNexusGetRequest,
     options?: RequestOptions,
-  ): Promise<models.PagePhysicalNexusRead> {
+  ): Promise<v1.PagePhysicalNexusRead> {
     return unwrapAsync(nexusListPhysical(
       this,
       request,
@@ -186,7 +186,7 @@ export class Nexus extends ClientSDK {
   async createPhysical(
     request: operations.CreatePhysicalNexusV1NexusPhysicalNexusPostRequest,
     options?: RequestOptions,
-  ): Promise<models.PhysicalNexusRead> {
+  ): Promise<v1.PhysicalNexusRead> {
     return unwrapAsync(nexusCreatePhysical(
       this,
       request,
@@ -204,7 +204,7 @@ export class Nexus extends ClientSDK {
     request:
       operations.GetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.PhysicalNexusCategories>> {
+  ): Promise<Array<v1.PhysicalNexusCategories>> {
     return unwrapAsync(
       nexusGetPhysicalNexusCategoriesV1NexusPhysicalNexusCategoriesGet(
         this,
@@ -244,7 +244,7 @@ export class Nexus extends ClientSDK {
     request:
       operations.UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest,
     options?: RequestOptions,
-  ): Promise<models.PhysicalNexusRead> {
+  ): Promise<v1.PhysicalNexusRead> {
     return unwrapAsync(nexusUpdatePhysical(
       this,
       request,
@@ -261,7 +261,7 @@ export class Nexus extends ClientSDK {
   async getNexusDetailsForIdV1NexusNexusIdGet(
     request: operations.GetNexusDetailsForIdV1NexusNexusIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.NexusResponse> {
+  ): Promise<v1.NexusResponse> {
     return unwrapAsync(nexusGetNexusDetailsForIdV1NexusNexusIdGet(
       this,
       request,

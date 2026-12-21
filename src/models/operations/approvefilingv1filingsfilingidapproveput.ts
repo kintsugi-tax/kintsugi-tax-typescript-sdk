@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type ApproveFilingV1FilingsFilingIdApprovePutRequest = {
   filingId: string;
@@ -15,7 +15,7 @@ export type ApproveFilingV1FilingsFilingIdApprovePutRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  filingApproveRequest?: models.FilingApproveRequest | null | undefined;
+  filingApproveRequest?: v1.FilingApproveRequest | null | undefined;
 };
 
 /** @internal */
@@ -28,9 +28,8 @@ export const ApproveFilingV1FilingsFilingIdApprovePutRequest$inboundSchema:
     z.object({
       filing_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      FilingApproveRequest: z.nullable(
-        models.FilingApproveRequest$inboundSchema,
-      ).optional(),
+      FilingApproveRequest: z.nullable(v1.FilingApproveRequest$inboundSchema)
+        .optional(),
     }).transform((v) => {
       return remap$(v, {
         "filing_id": "filingId",
@@ -43,10 +42,7 @@ export const ApproveFilingV1FilingsFilingIdApprovePutRequest$inboundSchema:
 export type ApproveFilingV1FilingsFilingIdApprovePutRequest$Outbound = {
   filing_id: string;
   "x-organization-id": string | null;
-  FilingApproveRequest?:
-    | models.FilingApproveRequest$Outbound
-    | null
-    | undefined;
+  FilingApproveRequest?: v1.FilingApproveRequest$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -59,9 +55,8 @@ export const ApproveFilingV1FilingsFilingIdApprovePutRequest$outboundSchema:
     z.object({
       filingId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      filingApproveRequest: z.nullable(
-        models.FilingApproveRequest$outboundSchema,
-      ).optional(),
+      filingApproveRequest: z.nullable(v1.FilingApproveRequest$outboundSchema)
+        .optional(),
     }).transform((v) => {
       return remap$(v, {
         filingId: "filing_id",

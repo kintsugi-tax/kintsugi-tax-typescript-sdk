@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UpdateCustomerV1CustomersCustomerIdPutRequest = {
   /**
@@ -18,7 +18,7 @@ export type UpdateCustomerV1CustomersCustomerIdPutRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  customerUpdate: models.CustomerUpdate;
+  customerUpdate: v1.CustomerUpdate;
 };
 
 /** @internal */
@@ -31,7 +31,7 @@ export const UpdateCustomerV1CustomersCustomerIdPutRequest$inboundSchema:
     z.object({
       customer_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      CustomerUpdate: models.CustomerUpdate$inboundSchema,
+      CustomerUpdate: v1.CustomerUpdate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "customer_id": "customerId",
@@ -44,7 +44,7 @@ export const UpdateCustomerV1CustomersCustomerIdPutRequest$inboundSchema:
 export type UpdateCustomerV1CustomersCustomerIdPutRequest$Outbound = {
   customer_id: string;
   "x-organization-id": string | null;
-  CustomerUpdate: models.CustomerUpdate$Outbound;
+  CustomerUpdate: v1.CustomerUpdate$Outbound;
 };
 
 /** @internal */
@@ -57,7 +57,7 @@ export const UpdateCustomerV1CustomersCustomerIdPutRequest$outboundSchema:
     z.object({
       customerId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      customerUpdate: models.CustomerUpdate$outboundSchema,
+      customerUpdate: v1.CustomerUpdate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         customerId: "customer_id",

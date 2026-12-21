@@ -7,11 +7,11 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest = {
   xOrganizationId: string | null;
-  backFilingRequestCreate: models.BackFilingRequestCreate;
+  backFilingRequestCreate: v1.BackFilingRequestCreate;
 };
 
 /** @internal */
@@ -23,7 +23,7 @@ export const CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest$inboun
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       "x-organization-id": z.nullable(z.string()),
-      BackFilingRequestCreate: models.BackFilingRequestCreate$inboundSchema,
+      BackFilingRequestCreate: v1.BackFilingRequestCreate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "x-organization-id": "xOrganizationId",
@@ -35,7 +35,7 @@ export const CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest$inboun
 export type CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest$Outbound =
   {
     "x-organization-id": string | null;
-    BackFilingRequestCreate: models.BackFilingRequestCreate$Outbound;
+    BackFilingRequestCreate: v1.BackFilingRequestCreate$Outbound;
   };
 
 /** @internal */
@@ -47,7 +47,7 @@ export const CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest$outbou
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       xOrganizationId: z.nullable(z.string()),
-      backFilingRequestCreate: models.BackFilingRequestCreate$outboundSchema,
+      backFilingRequestCreate: v1.BackFilingRequestCreate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         xOrganizationId: "x-organization-id",

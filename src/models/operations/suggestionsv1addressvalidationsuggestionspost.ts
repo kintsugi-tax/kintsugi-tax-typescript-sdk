@@ -7,14 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type SuggestionsV1AddressValidationSuggestionsPostRequest = {
   /**
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  validationAddress: models.ValidationAddress;
+  validationAddress: v1.ValidationAddress;
 };
 
 /** @internal */
@@ -26,7 +26,7 @@ export const SuggestionsV1AddressValidationSuggestionsPostRequest$inboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       "x-organization-id": z.nullable(z.string()),
-      ValidationAddress: models.ValidationAddress$inboundSchema,
+      ValidationAddress: v1.ValidationAddress$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "x-organization-id": "xOrganizationId",
@@ -37,7 +37,7 @@ export const SuggestionsV1AddressValidationSuggestionsPostRequest$inboundSchema:
 /** @internal */
 export type SuggestionsV1AddressValidationSuggestionsPostRequest$Outbound = {
   "x-organization-id": string | null;
-  ValidationAddress: models.ValidationAddress$Outbound;
+  ValidationAddress: v1.ValidationAddress$Outbound;
 };
 
 /** @internal */
@@ -49,7 +49,7 @@ export const SuggestionsV1AddressValidationSuggestionsPostRequest$outboundSchema
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       xOrganizationId: z.nullable(z.string()),
-      validationAddress: models.ValidationAddress$outboundSchema,
+      validationAddress: v1.ValidationAddress$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         xOrganizationId: "x-organization-id",

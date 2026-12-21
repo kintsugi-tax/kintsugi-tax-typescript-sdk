@@ -8,9 +8,9 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
-export type GetFilingsV1FilingsGetCountryCode = models.CountryCodeEnum | string;
+export type GetFilingsV1FilingsGetCountryCode = v1.CountryCodeEnum | string;
 
 export type GetFilingsV1FilingsGetRequest = {
   /**
@@ -44,7 +44,7 @@ export type GetFilingsV1FilingsGetRequest = {
   /**
    * Filter filings by country code in ISO 3166-1 alpha-2 format (e.g., US).
    */
-  countryCode?: Array<models.CountryCodeEnum | string> | null | undefined;
+  countryCode?: Array<v1.CountryCodeEnum | string> | null | undefined;
   /**
    * Filter filings by category (e.g., REGULAR, BACK_FILING, AMENDMENT).
    */
@@ -76,7 +76,7 @@ export const GetFilingsV1FilingsGetCountryCode$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$inboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$inboundSchema, z.string()])
 );
 /** @internal */
 export type GetFilingsV1FilingsGetCountryCode$Outbound = string | string;
@@ -87,7 +87,7 @@ export const GetFilingsV1FilingsGetCountryCode$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   GetFilingsV1FilingsGetCountryCode
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$outboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$outboundSchema, z.string()])
 );
 
 export function getFilingsV1FilingsGetCountryCodeToJSON(
@@ -127,7 +127,7 @@ export const GetFilingsV1FilingsGetRequest$inboundSchema: z.ZodType<
     order_by: z.nullable(z.string()).optional(),
     state_code: z.nullable(z.string()).optional(),
     country_code: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$inboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$inboundSchema, z.string()])),
     ).optional(),
     filing_category__in: z.nullable(z.string()).optional(),
     tax_type__in: z.nullable(z.string()).optional(),
@@ -186,7 +186,7 @@ export const GetFilingsV1FilingsGetRequest$outboundSchema: z.ZodType<
     orderBy: z.nullable(z.string()).optional(),
     stateCode: z.nullable(z.string()).optional(),
     countryCode: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$outboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$outboundSchema, z.string()])),
     ).optional(),
     filingCategoryIn: z.nullable(z.string()).optional(),
     taxTypeIn: z.nullable(z.string()).optional(),

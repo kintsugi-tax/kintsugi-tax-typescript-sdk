@@ -10,7 +10,7 @@ let value: UpdateProductV1ProductsProductIdPutRequest = {
   xOrganizationId: "org_12345",
   requestBody: {
     name: "<value>",
-    status: "PARTIALLY_APPROVED",
+    productStatusEnum: "PARTIALLY_APPROVED",
     productCategory: "<value>",
     productSubcategory: "<value>",
     taxExempt: false,

@@ -7,10 +7,10 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type GetTransactionsV1TransactionsGetCountry =
-  | models.CountryCodeEnum
+  | v1.CountryCodeEnum
   | string;
 
 export type GetTransactionsV1TransactionsGetRequest = {
@@ -42,7 +42,7 @@ export type GetTransactionsV1TransactionsGetRequest = {
    * @remarks
    *         (ISO 3166-1 alpha-2 format, e.g., US).
    */
-  country?: Array<models.CountryCodeEnum | string> | null | undefined;
+  country?: Array<v1.CountryCodeEnum | string> | null | undefined;
   /**
    * Filter by full state name (e.g., California).
    */
@@ -60,14 +60,14 @@ export type GetTransactionsV1TransactionsGetRequest = {
    * @remarks
    *         CANCELLED, ARCHIVED). For refund filtering use the refund_status parameter.
    */
-  status?: models.TransactionStatusEnum | null | undefined;
+  status?: v1.TransactionStatusEnum | null | undefined;
   /**
    * Filter by refund status (e.g., FULLY_REFUNDED,
    *
    * @remarks
    *         PARTIALLY_REFUNDED).
    */
-  refundStatus?: models.TransactionRefundStatus | null | undefined;
+  refundStatus?: v1.TransactionRefundStatus | null | undefined;
   /**
    * Retrieve transactions linked to a specific filing ID.
    */
@@ -119,7 +119,7 @@ export type GetTransactionsV1TransactionsGetRequest = {
   /**
    * Filter by transaction direction (SALE or PURCHASE). When unset, the list includes both directions.
    */
-  direction?: models.TransactionDirectionEnum | null | undefined;
+  direction?: v1.TransactionDirectionEnum | null | undefined;
   /**
    * Optional upper bound for the pagination COUNT query.
    *
@@ -150,7 +150,7 @@ export const GetTransactionsV1TransactionsGetCountry$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$inboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$inboundSchema, z.string()])
 );
 /** @internal */
 export type GetTransactionsV1TransactionsGetCountry$Outbound = string | string;
@@ -161,7 +161,7 @@ export const GetTransactionsV1TransactionsGetCountry$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   GetTransactionsV1TransactionsGetCountry
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$outboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$outboundSchema, z.string()])
 );
 
 export function getTransactionsV1TransactionsGetCountryToJSON(
@@ -202,12 +202,12 @@ export const GetTransactionsV1TransactionsGetRequest$inboundSchema: z.ZodType<
     transaction_source: z.nullable(z.string()).optional(),
     search_query: z.nullable(z.string()).optional(),
     country: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$inboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$inboundSchema, z.string()])),
     ).optional(),
     state: z.nullable(z.string()).optional(),
     address_status__in: z.nullable(z.string()).optional(),
-    status: z.nullable(models.TransactionStatusEnum$inboundSchema).optional(),
-    refund_status: z.nullable(models.TransactionRefundStatus$inboundSchema)
+    status: z.nullable(v1.TransactionStatusEnum$inboundSchema).optional(),
+    refund_status: z.nullable(v1.TransactionRefundStatus$inboundSchema)
       .optional(),
     filing_id: z.nullable(z.string()).optional(),
     order_by: z.nullable(z.string()).optional(),
@@ -217,8 +217,7 @@ export const GetTransactionsV1TransactionsGetRequest$inboundSchema: z.ZodType<
     marketplace: z.nullable(z.boolean()).optional(),
     exempt__in: z.nullable(z.string()).optional(),
     connection_id__in: z.nullable(z.string()).optional(),
-    direction: z.nullable(models.TransactionDirectionEnum$inboundSchema)
-      .optional(),
+    direction: z.nullable(v1.TransactionDirectionEnum$inboundSchema).optional(),
     count_limit: z.nullable(z.number().int()).optional(),
     page: z.number().int().default(1),
     size: z.number().int().default(50),
@@ -281,12 +280,12 @@ export const GetTransactionsV1TransactionsGetRequest$outboundSchema: z.ZodType<
     transactionSource: z.nullable(z.string()).optional(),
     searchQuery: z.nullable(z.string()).optional(),
     country: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$outboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$outboundSchema, z.string()])),
     ).optional(),
     state: z.nullable(z.string()).optional(),
     addressStatusIn: z.nullable(z.string()).optional(),
-    status: z.nullable(models.TransactionStatusEnum$outboundSchema).optional(),
-    refundStatus: z.nullable(models.TransactionRefundStatus$outboundSchema)
+    status: z.nullable(v1.TransactionStatusEnum$outboundSchema).optional(),
+    refundStatus: z.nullable(v1.TransactionRefundStatus$outboundSchema)
       .optional(),
     filingId: z.nullable(z.string()).optional(),
     orderBy: z.nullable(z.string()).optional(),
@@ -296,7 +295,7 @@ export const GetTransactionsV1TransactionsGetRequest$outboundSchema: z.ZodType<
     marketplace: z.nullable(z.boolean()).optional(),
     exemptIn: z.nullable(z.string()).optional(),
     connectionIdIn: z.nullable(z.string()).optional(),
-    direction: z.nullable(models.TransactionDirectionEnum$outboundSchema)
+    direction: z.nullable(v1.TransactionDirectionEnum$outboundSchema)
       .optional(),
     countLimit: z.nullable(z.number().int()).optional(),
     page: z.number().int().default(1),

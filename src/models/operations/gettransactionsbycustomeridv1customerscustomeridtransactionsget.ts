@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type GetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGetRequest =
   {
@@ -24,8 +24,8 @@ export type GetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGetReque
  * Successful Response
  */
 export type ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGet =
-  | models.PageTransactionRead
-  | Array<models.TransactionRead>;
+  | v1.PageTransactionRead
+  | Array<v1.TransactionRead>;
 
 /** @internal */
 export const GetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGetRequest$inboundSchema:
@@ -109,14 +109,14 @@ export const ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransaction
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.union([
-      models.PageTransactionRead$inboundSchema,
-      z.array(models.TransactionRead$inboundSchema),
+      v1.PageTransactionRead$inboundSchema,
+      z.array(v1.TransactionRead$inboundSchema),
     ])
   );
 /** @internal */
 export type ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGet$Outbound =
-  | models.PageTransactionRead$Outbound
-  | Array<models.TransactionRead$Outbound>;
+  | v1.PageTransactionRead$Outbound
+  | Array<v1.TransactionRead$Outbound>;
 
 /** @internal */
 export const ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGet$outboundSchema:
@@ -126,8 +126,8 @@ export const ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransaction
     ResponseGetTransactionsByCustomerIdV1CustomersCustomerIdTransactionsGet
   > = /* @__PURE__ */ lazySchema$(() =>
     z.union([
-      models.PageTransactionRead$outboundSchema,
-      z.array(models.TransactionRead$outboundSchema),
+      v1.PageTransactionRead$outboundSchema,
+      z.array(v1.TransactionRead$outboundSchema),
     ])
   );
 

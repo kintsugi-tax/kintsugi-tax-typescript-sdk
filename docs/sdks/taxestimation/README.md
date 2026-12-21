@@ -19,7 +19,9 @@ The Estimate Tax API calculates the estimated tax for a specific
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -28,7 +30,7 @@ async function run() {
     transactionEstimatePublicRequest: {
       date: new Date("2025-01-23T13:01:29.949Z"),
       externalId: "txn_12345",
-      currency: "USD",
+      currencyEnum: "USD",
       transactionItems: [
         {
           externalId: "item_A",
@@ -75,7 +77,9 @@ import { taxEstimationEstimate } from "@kintsugi-tax/tax-platform-sdk/funcs/taxE
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -84,7 +88,7 @@ async function run() {
     transactionEstimatePublicRequest: {
       date: new Date("2025-01-23T13:01:29.949Z"),
       externalId: "txn_12345",
-      currency: "USD",
+      currencyEnum: "USD",
       transactionItems: [
         {
           externalId: "item_A",
@@ -135,13 +139,13 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionEstimateResponse](../../models/transactionestimateresponse.md)\>**
+**Promise\<[v1.TransactionEstimateResponse](../../models/v1/transactionestimateresponse.md)\>**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 400, 401                                                       | application/json                                               |
-| errors.BackendSrcTaxEstimationResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500, 503                                                       | application/json                                               |
-| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| v1.ErrorResponse                                           | 400, 401                                                   | application/json                                           |
+| v1.BackendSrcTaxEstimationResponsesValidationErrorResponse | 422                                                        | application/json                                           |
+| v1.ErrorResponse                                           | 500, 503                                                   | application/json                                           |
+| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
