@@ -3,13 +3,13 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 export type Security = {
-  apiKeyHeader: string;
+  v1APIKeyHeader?: string | undefined;
+  tenantedAPIKeyHeader?: string | undefined;
 };
 
 /** @internal */
@@ -19,16 +19,14 @@ export const Security$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    APIKeyHeader: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      "APIKeyHeader": "apiKeyHeader",
-    });
+    v1APIKeyHeader: z.string().optional(),
+    tenantedAPIKeyHeader: z.string().optional(),
   })
 );
 /** @internal */
 export type Security$Outbound = {
-  APIKeyHeader: string;
+  v1APIKeyHeader?: string | undefined;
+  tenantedAPIKeyHeader?: string | undefined;
 };
 
 /** @internal */
@@ -38,11 +36,8 @@ export const Security$outboundSchema: z.ZodType<
   Security
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    apiKeyHeader: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      apiKeyHeader: "APIKeyHeader",
-    });
+    v1APIKeyHeader: z.string().optional(),
+    tenantedAPIKeyHeader: z.string().optional(),
   })
 );
 

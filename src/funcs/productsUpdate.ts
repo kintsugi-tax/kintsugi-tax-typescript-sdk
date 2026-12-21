@@ -17,12 +17,11 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
-import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKError } from "../models/errors/sdkerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
@@ -36,6 +35,8 @@ import { Result } from "../types/fp.js";
  *     [GET /products/categories endpoint](/reference/api/products/get-product-categories),
  *     or browse the full catalog with descriptions and examples in the
  *     [Product Categories guide](/docs/guides/product-categories)
+ *
+ * If set, this operation will use {@link Security.v1APIKeyHeader} from the global security.
  */
 export function productsUpdate(
   client: SDKCore,
@@ -43,9 +44,9 @@ export function productsUpdate(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.ProductRead,
-    | errors.ErrorResponse
-    | errors.BackendSrcProductsSchemasResponsesValidationErrorResponse
+    v1.ProductRead,
+    | v1.ErrorResponse
+    | v1.BackendSrcProductsSchemasResponsesValidationErrorResponse
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -70,9 +71,9 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.ProductRead,
-      | errors.ErrorResponse
-      | errors.BackendSrcProductsSchemasResponsesValidationErrorResponse
+      v1.ProductRead,
+      | v1.ErrorResponse
+      | v1.BackendSrcProductsSchemasResponsesValidationErrorResponse
       | SDKError
       | ResponseValidationError
       | ConnectionError
@@ -120,9 +121,8 @@ async function $do(
     ),
   }));
 
-  const secConfig = await extractSecurity(client._options.apiKeyHeader);
-  const securityInput = secConfig == null ? {} : { apiKeyHeader: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const securityInput = await extractSecurity(client._options.security);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -132,7 +132,7 @@ async function $do(
 
     resolvedSecurity: requestSecurity,
 
-    securitySource: client._options.apiKeyHeader,
+    securitySource: client._options.security,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -171,9 +171,9 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.ProductRead,
-    | errors.ErrorResponse
-    | errors.BackendSrcProductsSchemasResponsesValidationErrorResponse
+    v1.ProductRead,
+    | v1.ErrorResponse
+    | v1.BackendSrcProductsSchemasResponsesValidationErrorResponse
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -183,14 +183,13 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.ProductRead$inboundSchema),
-    M.jsonErr(401, errors.ErrorResponse$inboundSchema),
+    M.json(200, v1.ProductRead$inboundSchema),
+    M.jsonErr(401, v1.ErrorResponse$inboundSchema),
     M.jsonErr(
       422,
-      errors
-        .BackendSrcProductsSchemasResponsesValidationErrorResponse$inboundSchema,
+      v1.BackendSrcProductsSchemasResponsesValidationErrorResponse$inboundSchema,
     ),
-    M.jsonErr(500, errors.ErrorResponse$inboundSchema),
+    M.jsonErr(500, v1.ErrorResponse$inboundSchema),
     M.fail([404, "4XX"]),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

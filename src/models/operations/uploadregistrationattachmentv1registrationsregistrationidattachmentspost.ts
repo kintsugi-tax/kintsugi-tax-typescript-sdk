@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest =
   {
@@ -17,7 +17,7 @@ export type UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachments
      */
     xOrganizationId: string | null;
     bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost:
-      models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
+      v1.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost;
   };
 
 /** @internal */
@@ -31,8 +31,7 @@ export const UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachment
       registration_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
       Body_upload_registration_attachment_v1_registrations__registration_id__attachments_post:
-        models
-          .BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$inboundSchema,
+        v1.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "registration_id": "registrationId",
@@ -48,7 +47,7 @@ export type UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachments
     registration_id: string;
     "x-organization-id": string | null;
     Body_upload_registration_attachment_v1_registrations__registration_id__attachments_post:
-      models.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$Outbound;
+      v1.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$Outbound;
   };
 
 /** @internal */
@@ -62,8 +61,7 @@ export const UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachment
       registrationId: z.string(),
       xOrganizationId: z.nullable(z.string()),
       bodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost:
-        models
-          .BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$outboundSchema,
+        v1.BodyUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         registrationId: "registration_id",

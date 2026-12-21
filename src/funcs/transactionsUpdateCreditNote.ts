@@ -18,11 +18,11 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
-import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKError } from "../models/errors/sdkerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
@@ -31,6 +31,8 @@ import { Result } from "../types/fp.js";
  *
  * @remarks
  * Update an existing credit note for a specific transaction.
+ *
+ * If set, this operation will use {@link Security.v1APIKeyHeader} from the global security.
  */
 export function transactionsUpdateCreditNote(
   client: SDKCore,
@@ -39,7 +41,7 @@ export function transactionsUpdateCreditNote(
 ): APIPromise<
   Result<
     any,
-    | errors.HTTPValidationError
+    | v1.HTTPValidationError
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -65,7 +67,7 @@ async function $do(
   [
     Result<
       any,
-      | errors.HTTPValidationError
+      | v1.HTTPValidationError
       | SDKError
       | ResponseValidationError
       | ConnectionError
@@ -122,9 +124,8 @@ async function $do(
     ),
   }));
 
-  const secConfig = await extractSecurity(client._options.apiKeyHeader);
-  const securityInput = secConfig == null ? {} : { apiKeyHeader: secConfig };
-  const requestSecurity = resolveGlobalSecurity(securityInput);
+  const securityInput = await extractSecurity(client._options.security);
+  const requestSecurity = resolveGlobalSecurity(securityInput, [0]);
 
   const context = {
     options: client._options,
@@ -134,7 +135,7 @@ async function $do(
 
     resolvedSecurity: requestSecurity,
 
-    securitySource: client._options.apiKeyHeader,
+    securitySource: client._options.security,
     retryConfig: options?.retries
       || client._options.retryConfig
       || { strategy: "none" },
@@ -174,7 +175,7 @@ async function $do(
 
   const [result] = await M.match<
     any,
-    | errors.HTTPValidationError
+    | v1.HTTPValidationError
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -185,7 +186,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, z.any()),
-    M.jsonErr(422, errors.HTTPValidationError$inboundSchema),
+    M.jsonErr(422, v1.HTTPValidationError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

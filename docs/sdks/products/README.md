@@ -21,7 +21,9 @@ Retrieve a paginated list of products based on filters and search query.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -46,7 +48,9 @@ import { productsGetProductsV1ProductsGet } from "@kintsugi-tax/tax-platform-sdk
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -75,16 +79,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PageProductRead](../../models/pageproductread.md)\>**
+**Promise\<[v1.PageProductRead](../../models/v1/pageproductread.md)\>**
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| errors.ErrorResponse                                             | 401, 404                                                         | application/json                                                 |
-| errors.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| errors.ErrorResponse                                             | 500                                                              | application/json                                                 |
-| errors.SDKDefaultError                                           | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                   | Status Code                                                  | Content Type                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| v1.ErrorResponse                                             | 401, 404                                                     | application/json                                             |
+| v1.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                          | application/json                                             |
+| v1.ErrorResponse                                             | 500                                                          | application/json                                             |
+| errors.SDKDefaultError                                       | 4XX, 5XX                                                     | \*/\*                                                        |
 
 ## createProductV1ProductsPost
 
@@ -108,7 +112,9 @@ The Create Product API allows users to manually create a new product
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -118,11 +124,11 @@ async function run() {
       externalId: "prod_001",
       name: "T-shirts",
       description: "Common items of everyday wearing apparel designed for human use, covering a wide variety of non-specialized garments.",
-      status: "APPROVED",
-      productCategory: "Physical",
+      productStatusEnum: "APPROVED",
+      publicProductCategoryEnum: "Physical",
       productSubcategory: "General Clothing",
       taxExempt: false,
-      source: "BIGCOMMERCE",
+      sourceEnum: "BIGCOMMERCE",
     },
   });
 
@@ -143,7 +149,9 @@ import { productsCreateProductV1ProductsPost } from "@kintsugi-tax/tax-platform-
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -153,11 +161,11 @@ async function run() {
       externalId: "prod_001",
       name: "T-shirts",
       description: "Common items of everyday wearing apparel designed for human use, covering a wide variety of non-specialized garments.",
-      status: "APPROVED",
-      productCategory: "Physical",
+      productStatusEnum: "APPROVED",
+      publicProductCategoryEnum: "Physical",
       productSubcategory: "General Clothing",
       taxExempt: false,
-      source: "BIGCOMMERCE",
+      sourceEnum: "BIGCOMMERCE",
     },
   });
   if (res.ok) {
@@ -182,16 +190,16 @@ run();
 
 ### Response
 
-**Promise\<[models.ProductRead](../../models/productread.md)\>**
+**Promise\<[v1.ProductRead](../../models/v1/productread.md)\>**
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| errors.ErrorResponse                                             | 401                                                              | application/json                                                 |
-| errors.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| errors.ErrorResponse                                             | 500                                                              | application/json                                                 |
-| errors.SDKDefaultError                                           | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                   | Status Code                                                  | Content Type                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| v1.ErrorResponse                                             | 401                                                          | application/json                                             |
+| v1.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                          | application/json                                             |
+| v1.ErrorResponse                                             | 500                                                          | application/json                                             |
+| errors.SDKDefaultError                                       | 4XX, 5XX                                                     | \*/\*                                                        |
 
 ## getProductCategoriesV1ProductsCategoriesGet
 
@@ -206,7 +214,9 @@ The Get Product Categories API retrieves all
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -231,7 +241,9 @@ import { productsGetProductCategoriesV1ProductsCategoriesGet } from "@kintsugi-t
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -260,16 +272,16 @@ run();
 
 ### Response
 
-**Promise\<[models.ProductCategoryRead[]](../../models/.md)\>**
+**Promise\<[v1.ProductCategoryRead[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| errors.ErrorResponse                                             | 401                                                              | application/json                                                 |
-| errors.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| errors.ErrorResponse                                             | 500                                                              | application/json                                                 |
-| errors.SDKDefaultError                                           | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                   | Status Code                                                  | Content Type                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| v1.ErrorResponse                                             | 401                                                          | application/json                                             |
+| v1.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                          | application/json                                             |
+| v1.ErrorResponse                                             | 500                                                          | application/json                                             |
+| errors.SDKDefaultError                                       | 4XX, 5XX                                                     | \*/\*                                                        |
 
 ## get
 
@@ -284,7 +296,9 @@ The Get Product By ID API retrieves detailed information about
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -310,7 +324,9 @@ import { productsGet } from "@kintsugi-tax/tax-platform-sdk/funcs/productsGet.js
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -340,16 +356,16 @@ run();
 
 ### Response
 
-**Promise\<[models.ProductRead](../../models/productread.md)\>**
+**Promise\<[v1.ProductRead](../../models/v1/productread.md)\>**
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| errors.ErrorResponse                                             | 401                                                              | application/json                                                 |
-| errors.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| errors.ErrorResponse                                             | 500                                                              | application/json                                                 |
-| errors.SDKDefaultError                                           | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                   | Status Code                                                  | Content Type                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| v1.ErrorResponse                                             | 401                                                          | application/json                                             |
+| v1.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                          | application/json                                             |
+| v1.ErrorResponse                                             | 500                                                          | application/json                                             |
+| errors.SDKDefaultError                                       | 4XX, 5XX                                                     | \*/\*                                                        |
 
 ## update
 
@@ -367,7 +383,9 @@ The Update Product API allows users to modify the details of
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -376,7 +394,7 @@ async function run() {
     xOrganizationId: "org_12345",
     requestBody: {
       name: "Updated T-Shirt",
-      status: "APPROVED",
+      productStatusEnum: "APPROVED",
       productCategory: "Physical",
       productSubcategory: "General Clothing",
       taxExempt: false,
@@ -403,7 +421,9 @@ import { productsUpdate } from "@kintsugi-tax/tax-platform-sdk/funcs/productsUpd
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -412,7 +432,7 @@ async function run() {
     xOrganizationId: "org_12345",
     requestBody: {
       name: "Updated T-Shirt",
-      status: "APPROVED",
+      productStatusEnum: "APPROVED",
       productCategory: "Physical",
       productSubcategory: "General Clothing",
       taxExempt: false,
@@ -443,13 +463,13 @@ run();
 
 ### Response
 
-**Promise\<[models.ProductRead](../../models/productread.md)\>**
+**Promise\<[v1.ProductRead](../../models/v1/productread.md)\>**
 
 ### Errors
 
-| Error Type                                                       | Status Code                                                      | Content Type                                                     |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| errors.ErrorResponse                                             | 401                                                              | application/json                                                 |
-| errors.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                              | application/json                                                 |
-| errors.ErrorResponse                                             | 500                                                              | application/json                                                 |
-| errors.SDKDefaultError                                           | 4XX, 5XX                                                         | \*/\*                                                            |
+| Error Type                                                   | Status Code                                                  | Content Type                                                 |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| v1.ErrorResponse                                             | 401                                                          | application/json                                             |
+| v1.BackendSrcProductsSchemasResponsesValidationErrorResponse | 422                                                          | application/json                                             |
+| v1.ErrorResponse                                             | 500                                                          | application/json                                             |
+| errors.SDKDefaultError                                       | 4XX, 5XX                                                     | \*/\*                                                        |

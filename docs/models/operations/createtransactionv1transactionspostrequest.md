@@ -13,7 +13,7 @@ let value: CreateTransactionV1TransactionsPostRequest = {
     date: new Date("2025-04-07T07:16:56.064Z"),
     addresses: [
       {
-        type: "SHIP_FROM",
+        addressType: "SHIP_FROM",
       },
     ],
     transactionItems: [
@@ -27,14 +27,14 @@ let value: CreateTransactionV1TransactionsPostRequest = {
       organizationId: "<id>",
       isTestData: false,
     },
-    type: "SALE",
+    transactionTypeEnum: "SALE",
   },
 };
 ```
 
 ## Fields
 
-| Field                                                                       | Type                                                                        | Required                                                                    | Description                                                                 | Example                                                                     |
-| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `xOrganizationId`                                                           | *string*                                                                    | :heavy_check_mark:                                                          | The unique identifier for the organization making the request               | org_12345                                                                   |
-| `transactionPublicRequest`                                                  | [models.TransactionPublicRequest](../../models/transactionpublicrequest.md) | :heavy_check_mark:                                                          | N/A                                                                         |                                                                             |
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                | Example                                                                    |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `xOrganizationId`                                                          | *string*                                                                   | :heavy_check_mark:                                                         | The unique identifier for the organization making the request              | org_12345                                                                  |
+| `transactionPublicRequest`                                                 | [v1.TransactionPublicRequest](../../models/v1/transactionpublicrequest.md) | :heavy_check_mark:                                                         | N/A                                                                        |                                                                            |

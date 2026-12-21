@@ -3,15 +3,15 @@
 
 ## Supported Types
 
-### `models.AlabamaRegistrationPayload`
+### `v1.AlabamaRegistrationPayload`
 
 ```typescript
-const value: models.AlabamaRegistrationPayload = {
-  countryCode: "BW",
+const value: v1.AlabamaRegistrationPayload = {
+  countryCodeEnum: "BW",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SELLERS_USE_LOCAL",
+  alabamaFields: {
+    alabamaRegistrationType: "SELLERS_USE_LOCAL",
     businessName: "<value>",
     signOnId: "<id>",
     accessCode: "<value>",
@@ -22,15 +22,15 @@ const value: models.AlabamaRegistrationPayload = {
 };
 ```
 
-### `models.ArizonaRegistrationPayload`
+### `v1.ArizonaRegistrationPayload`
 
 ```typescript
-const value: models.ArizonaRegistrationPayload = {
-  countryCode: "BZ",
+const value: v1.ArizonaRegistrationPayload = {
+  countryCodeEnum: "BZ",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "REMOTE_SELLER",
+  arizonaFields: {
+    arizonaRegistrationType: "REMOTE_SELLER",
     businessName: "<value>",
     salesTaxId: "<id>",
     locationId: "<id>",
@@ -39,15 +39,15 @@ const value: models.ArizonaRegistrationPayload = {
 };
 ```
 
-### `models.ArkansasRegistrationPayload`
+### `v1.ArkansasRegistrationPayload`
 
 ```typescript
-const value: models.ArkansasRegistrationPayload = {
-  countryCode: "BS",
+const value: v1.ArkansasRegistrationPayload = {
+  countryCodeEnum: "BS",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  arkansasFields: {
+    arkansasRegistrationType: "SALES_TAX",
     businessName: "<value>",
     arAccountId: "<id>",
     zipCode: "69994-0232",
@@ -57,15 +57,15 @@ const value: models.ArkansasRegistrationPayload = {
 };
 ```
 
-### `models.CaliforniaRegistrationPayload`
+### `v1.CaliforniaRegistrationPayload`
 
 ```typescript
-const value: models.CaliforniaRegistrationPayload = {
-  countryCode: "PA",
+const value: v1.CaliforniaRegistrationPayload = {
+  countryCodeEnum: "PA",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  californiaFields: {
+    californiaRegistrationType: "SALES_TAX",
     businessName: "<value>",
     salesTaxId: "<id>",
   },
@@ -73,15 +73,15 @@ const value: models.CaliforniaRegistrationPayload = {
 };
 ```
 
-### `models.ConnecticutRegistrationPayload`
+### `v1.ConnecticutRegistrationPayload`
 
 ```typescript
-const value: models.ConnecticutRegistrationPayload = {
-  countryCode: "SA",
+const value: v1.ConnecticutRegistrationPayload = {
+  countryCodeEnum: "SA",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  connecticutFields: {
+    connecticutRegistrationType: "SALES_TAX",
     businessName: "<value>",
     ctTaxRegistrationNumber: "<value>",
     lastPaymentToState: "<value>",
@@ -90,15 +90,15 @@ const value: models.ConnecticutRegistrationPayload = {
 };
 ```
 
-### `models.DistrictOfColumbiaRegistrationPayload`
+### `v1.DistrictOfColumbiaRegistrationPayload`
 
 ```typescript
-const value: models.DistrictOfColumbiaRegistrationPayload = {
-  countryCode: "TZ",
+const value: v1.DistrictOfColumbiaRegistrationPayload = {
+  countryCodeEnum: "TZ",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_AND_USE_TAX",
+  districtOfColumbiaFields: {
+    districtOfColumbiaRegistrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     dcStateTaxId: "<id>",
   },
@@ -106,15 +106,15 @@ const value: models.DistrictOfColumbiaRegistrationPayload = {
 };
 ```
 
-### `models.GeorgiaRegistrationPayload`
+### `v1.GeorgiaRegistrationPayload`
 
 ```typescript
-const value: models.GeorgiaRegistrationPayload = {
-  countryCode: "CV",
+const value: v1.GeorgiaRegistrationPayload = {
+  countryCodeEnum: "CV",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  georgiaFields: {
+    georgiaRegistrationType: "SALES_TAX",
     businessName: "<value>",
     salesTaxId: "<id>",
     zipCode: "50489-9014",
@@ -124,15 +124,15 @@ const value: models.GeorgiaRegistrationPayload = {
 };
 ```
 
-### `models.HawaiiRegistrationPayload`
+### `v1.HawaiiRegistrationPayload`
 
 ```typescript
-const value: models.HawaiiRegistrationPayload = {
-  countryCode: "PG",
+const value: v1.HawaiiRegistrationPayload = {
+  countryCodeEnum: "PG",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "GENERAL_EXCISE_TAX",
+  hawaiiFields: {
+    hawaiiRegistrationType: "GENERAL_EXCISE_TAX",
     businessName: "<value>",
     salesTaxId: "<id>",
     letterId: "<id>",
@@ -142,15 +142,15 @@ const value: models.HawaiiRegistrationPayload = {
 };
 ```
 
-### `models.IdahoRegistrationPayload`
+### `v1.IdahoRegistrationPayload`
 
 ```typescript
-const value: models.IdahoRegistrationPayload = {
-  countryCode: "CK",
+const value: v1.IdahoRegistrationPayload = {
+  countryCodeEnum: "CK",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  idahoFields: {
+    idahoRegistrationType: "SALES_TAX",
     businessName: "<value>",
     salesTaxId: "<id>",
   },
@@ -158,15 +158,15 @@ const value: models.IdahoRegistrationPayload = {
 };
 ```
 
-### `models.IllinoisRegistrationPayload`
+### `v1.IllinoisRegistrationPayload`
 
 ```typescript
-const value: models.IllinoisRegistrationPayload = {
-  countryCode: "PF",
+const value: v1.IllinoisRegistrationPayload = {
+  countryCodeEnum: "PF",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_AND_USE_TAX",
+  illinoisFields: {
+    illinoisRegistrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     illinoisAccountId: "<id>",
     lastPaymentToState: "<value>",
@@ -178,14 +178,14 @@ const value: models.IllinoisRegistrationPayload = {
 };
 ```
 
-### `models.IndianaRegistrationPayload`
+### `v1.IndianaRegistrationPayload`
 
 ```typescript
-const value: models.IndianaRegistrationPayload = {
-  countryCode: "CD",
+const value: v1.IndianaRegistrationPayload = {
+  countryCodeEnum: "CD",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  indianaFields: {
     registrationType: "SALES_TAX",
     businessName: "<value>",
     inStateTaxId: "<id>",
@@ -196,17 +196,17 @@ const value: models.IndianaRegistrationPayload = {
 };
 ```
 
-### `models.IowaRegistrationPayload`
+### `v1.IowaRegistrationPayload`
 
 ```typescript
-const value: models.IowaRegistrationPayload = {
-  countryCode: "BN",
+const value: v1.IowaRegistrationPayload = {
+  countryCodeEnum: "BN",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  iowaFields: {
+    iowaRegistrationType: "SALES_TAX",
     businessName: "<value>",
-    iaAccountType: "RETAIL_USE_TAX_LICENSE",
+    iowaAccountType: "RETAIL_USE_TAX_LICENSE",
     iaStateTaxPermitNumber: "<value>",
     idrNumber: "<value>",
   },
@@ -214,15 +214,15 @@ const value: models.IowaRegistrationPayload = {
 };
 ```
 
-### `models.KansasRegistrationPayload`
+### `v1.KansasRegistrationPayload`
 
 ```typescript
-const value: models.KansasRegistrationPayload = {
-  countryCode: "GW",
+const value: v1.KansasRegistrationPayload = {
+  countryCodeEnum: "GW",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "RETAILERS_COMPENSATING_USE_TAX",
+  kansasFields: {
+    kansasRegistrationType: "RETAILERS_COMPENSATING_USE_TAX",
     businessName: "<value>",
     ksStateTaxId: "<id>",
     accessCode: "<value>",
@@ -231,15 +231,15 @@ const value: models.KansasRegistrationPayload = {
 };
 ```
 
-### `models.MassachusettsRegistrationPayload`
+### `v1.MassachusettsRegistrationPayload`
 
 ```typescript
-const value: models.MassachusettsRegistrationPayload = {
-  countryCode: "SO",
+const value: v1.MassachusettsRegistrationPayload = {
+  countryCodeEnum: "SO",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  massachusettsFields: {
+    massachusettsRegistrationType: "SALES_TAX",
     businessName: "<value>",
     maStateAccountId: "<id>",
   },
@@ -247,33 +247,33 @@ const value: models.MassachusettsRegistrationPayload = {
 };
 ```
 
-### `models.MississippiRegistrationPayload`
+### `v1.MississippiRegistrationPayload`
 
 ```typescript
-const value: models.MississippiRegistrationPayload = {
-  countryCode: "DE",
+const value: v1.MississippiRegistrationPayload = {
+  countryCodeEnum: "DE",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_AND_USE_TAX",
+  mississippiFields: {
+    mississippiRegistrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     msStateTaxId: "<id>",
-    msAccountType: "SALES_TAX_LICENSE",
+    mississippiAccountType: "SALES_TAX_LICENSE",
     letterId: "<id>",
   },
   locality: "DELTA",
 };
 ```
 
-### `models.MichiganRegistrationPayload`
+### `v1.MichiganRegistrationPayload`
 
 ```typescript
-const value: models.MichiganRegistrationPayload = {
-  countryCode: "UY",
+const value: v1.MichiganRegistrationPayload = {
+  countryCodeEnum: "UY",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "USE_TAX",
+  michiganFields: {
+    michiganRegistrationType: "USE_TAX",
     businessName: "<value>",
     miStateTaxId: "<id>",
   },
@@ -281,15 +281,15 @@ const value: models.MichiganRegistrationPayload = {
 };
 ```
 
-### `models.MissouriRegistrationPayload`
+### `v1.MissouriRegistrationPayload`
 
 ```typescript
-const value: models.MissouriRegistrationPayload = {
-  countryCode: "PL",
+const value: v1.MissouriRegistrationPayload = {
+  countryCodeEnum: "PL",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  missouriFields: {
+    missouriRegistrationType: "SALES_TAX",
     businessName: "<value>",
     moStateTaxId: "<id>",
   },
@@ -297,15 +297,15 @@ const value: models.MissouriRegistrationPayload = {
 };
 ```
 
-### `models.TennesseeRegistrationPayload`
+### `v1.TennesseeRegistrationPayload`
 
 ```typescript
-const value: models.TennesseeRegistrationPayload = {
-  countryCode: "CX",
+const value: v1.TennesseeRegistrationPayload = {
+  countryCodeEnum: "CX",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "USE_TAX",
+  tennesseeFields: {
+    tennesseeRegistrationType: "USE_TAX",
     businessName: "<value>",
     tnStateTaxId: "<id>",
     zipCode: "47762",
@@ -315,15 +315,15 @@ const value: models.TennesseeRegistrationPayload = {
 };
 ```
 
-### `models.TexasRegistrationPayload`
+### `v1.TexasRegistrationPayload`
 
 ```typescript
-const value: models.TexasRegistrationPayload = {
-  countryCode: "GG",
+const value: v1.TexasRegistrationPayload = {
+  countryCodeEnum: "GG",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  texasFields: {
+    texasRegistrationType: "SALES_TAX",
     businessName: "<value>",
     texasTaxpayerNumber: "<value>",
     webfileNumber: "<value>",
@@ -332,15 +332,15 @@ const value: models.TexasRegistrationPayload = {
 };
 ```
 
-### `models.UtahRegistrationPayload`
+### `v1.UtahRegistrationPayload`
 
 ```typescript
-const value: models.UtahRegistrationPayload = {
-  countryCode: "GF",
+const value: v1.UtahRegistrationPayload = {
+  countryCodeEnum: "GF",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  utahFields: {
+    utahRegistrationType: "SALES_TAX",
     businessName: "<value>",
     utStateTaxId: "<id>",
   },
@@ -348,15 +348,15 @@ const value: models.UtahRegistrationPayload = {
 };
 ```
 
-### `models.VermontRegistrationPayload`
+### `v1.VermontRegistrationPayload`
 
 ```typescript
-const value: models.VermontRegistrationPayload = {
-  countryCode: "LA",
+const value: v1.VermontRegistrationPayload = {
+  countryCodeEnum: "LA",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  vermontFields: {
+    vermontRegistrationType: "SALES_TAX",
     businessName: "<value>",
     vtStateTaxId: "<id>",
   },
@@ -364,15 +364,15 @@ const value: models.VermontRegistrationPayload = {
 };
 ```
 
-### `models.VirginiaRegistrationPayload`
+### `v1.VirginiaRegistrationPayload`
 
 ```typescript
-const value: models.VirginiaRegistrationPayload = {
-  countryCode: "UY",
+const value: v1.VirginiaRegistrationPayload = {
+  countryCodeEnum: "UY",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "USE_TAX",
+  virginiaFields: {
+    virginiaRegistrationType: "USE_TAX",
     businessName: "<value>",
     vaStateTaxId: "<id>",
   },
@@ -380,14 +380,14 @@ const value: models.VirginiaRegistrationPayload = {
 };
 ```
 
-### `models.WashingtonRegistrationPayload`
+### `v1.WashingtonRegistrationPayload`
 
 ```typescript
-const value: models.WashingtonRegistrationPayload = {
-  countryCode: "YE",
+const value: v1.WashingtonRegistrationPayload = {
+  countryCodeEnum: "YE",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  washingtonFields: {
     registrationType: "EXCISE_TAX",
     businessName: "<value>",
     waStateTaxId: "<id>",
@@ -396,15 +396,15 @@ const value: models.WashingtonRegistrationPayload = {
 };
 ```
 
-### `models.WestVirginiaRegistrationPayload`
+### `v1.WestVirginiaRegistrationPayload`
 
 ```typescript
-const value: models.WestVirginiaRegistrationPayload = {
-  countryCode: "LV",
+const value: v1.WestVirginiaRegistrationPayload = {
+  countryCodeEnum: "LV",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_AND_USE_TAX",
+  westVirginiaFields: {
+    westVirginiaRegistrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     wvStateTaxId: "<id>",
   },
@@ -412,15 +412,15 @@ const value: models.WestVirginiaRegistrationPayload = {
 };
 ```
 
-### `models.WisconsinRegistrationPayload`
+### `v1.WisconsinRegistrationPayload`
 
 ```typescript
-const value: models.WisconsinRegistrationPayload = {
-  countryCode: "HR",
+const value: v1.WisconsinRegistrationPayload = {
+  countryCodeEnum: "HR",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_AND_USE_TAX",
+  wisconsinFields: {
+    wisconsinRegistrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     wiStateTaxId: "<id>",
   },
@@ -428,14 +428,14 @@ const value: models.WisconsinRegistrationPayload = {
 };
 ```
 
-### `models.MaineRegistrationPayload`
+### `v1.MaineRegistrationPayload`
 
 ```typescript
-const value: models.MaineRegistrationPayload = {
-  countryCode: "GR",
+const value: v1.MaineRegistrationPayload = {
+  countryCodeEnum: "GR",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  maineFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     meStateTaxId: "<id>",
@@ -444,14 +444,14 @@ const value: models.MaineRegistrationPayload = {
 };
 ```
 
-### `models.MinnesotaRegistrationPayload`
+### `v1.MinnesotaRegistrationPayload`
 
 ```typescript
-const value: models.MinnesotaRegistrationPayload = {
-  countryCode: "BV",
+const value: v1.MinnesotaRegistrationPayload = {
+  countryCodeEnum: "BV",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  minnesotaFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     mnStateTaxId: "<id>",
@@ -460,38 +460,38 @@ const value: models.MinnesotaRegistrationPayload = {
 };
 ```
 
-### `models.RegistrationCreatePayload`
+### `v1.RegistrationCreatePayload`
 
 ```typescript
-const value: models.RegistrationCreatePayload = {
-  countryCode: "SI",
+const value: v1.RegistrationCreatePayload = {
+  countryCodeEnum: "SI",
   stateCode: "<value>",
   stateName: "<value>",
   locality: "DELTA",
 };
 ```
 
-### `models.OSSRegistrationCreatePayload`
+### `v1.OSSRegistrationCreatePayload`
 
 ```typescript
-const value: models.OSSRegistrationCreatePayload = {};
+const value: v1.OSSRegistrationCreatePayload = {};
 ```
 
-### `models.SSTRegistrationCreatePayload`
+### `v1.SSTRegistrationCreatePayload`
 
 ```typescript
-const value: models.SSTRegistrationCreatePayload = {};
+const value: v1.SSTRegistrationCreatePayload = {};
 ```
 
-### `models.KentuckyRegistrationPayload`
+### `v1.KentuckyRegistrationPayload`
 
 ```typescript
-const value: models.KentuckyRegistrationPayload = {
-  countryCode: "QA",
+const value: v1.KentuckyRegistrationPayload = {
+  countryCodeEnum: "QA",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_AND_USE_TAX",
+  kentuckyFields: {
+    kentuckyRegistrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     kyStateTaxId: "<id>",
   },
@@ -499,14 +499,14 @@ const value: models.KentuckyRegistrationPayload = {
 };
 ```
 
-### `models.MarylandRegistrationPayload`
+### `v1.MarylandRegistrationPayload`
 
 ```typescript
-const value: models.MarylandRegistrationPayload = {
-  countryCode: "GW",
+const value: v1.MarylandRegistrationPayload = {
+  countryCodeEnum: "GW",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  marylandFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     mdStateTaxId: "<id>",
@@ -516,15 +516,15 @@ const value: models.MarylandRegistrationPayload = {
 };
 ```
 
-### `models.NebraskaRegistrationPayload`
+### `v1.NebraskaRegistrationPayload`
 
 ```typescript
-const value: models.NebraskaRegistrationPayload = {
-  countryCode: "RO",
+const value: v1.NebraskaRegistrationPayload = {
+  countryCodeEnum: "RO",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
-    registrationType: "SALES_TAX",
+  nebraskaFields: {
+    nebraskaRegistrationType: "SALES_TAX",
     businessName: "<value>",
     neUserId: "<id>",
   },
@@ -532,14 +532,14 @@ const value: models.NebraskaRegistrationPayload = {
 };
 ```
 
-### `models.NevadaRegistrationPayload`
+### `v1.NevadaRegistrationPayload`
 
 ```typescript
-const value: models.NevadaRegistrationPayload = {
-  countryCode: "FJ",
+const value: v1.NevadaRegistrationPayload = {
+  countryCodeEnum: "FJ",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  nevadaFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     nvStateTaxId: "<id>",
@@ -548,14 +548,14 @@ const value: models.NevadaRegistrationPayload = {
 };
 ```
 
-### `models.NewJerseyRegistrationPayload`
+### `v1.NewJerseyRegistrationPayload`
 
 ```typescript
-const value: models.NewJerseyRegistrationPayload = {
-  countryCode: "HU",
+const value: v1.NewJerseyRegistrationPayload = {
+  countryCodeEnum: "HU",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  newJerseyFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     njStateTaxId: "<id>",
@@ -564,14 +564,14 @@ const value: models.NewJerseyRegistrationPayload = {
 };
 ```
 
-### `models.NewMexicoRegistrationPayload`
+### `v1.NewMexicoRegistrationPayload`
 
 ```typescript
-const value: models.NewMexicoRegistrationPayload = {
-  countryCode: "SO",
+const value: v1.NewMexicoRegistrationPayload = {
+  countryCodeEnum: "SO",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  newMexicoFields: {
     registrationType: "GROSS_RECEIPTS_TAX",
     businessName: "<value>",
     nmStateTaxId: "<id>",
@@ -580,14 +580,14 @@ const value: models.NewMexicoRegistrationPayload = {
 };
 ```
 
-### `models.NewYorkRegistrationPayload`
+### `v1.NewYorkRegistrationPayload`
 
 ```typescript
-const value: models.NewYorkRegistrationPayload = {
-  countryCode: "SD",
+const value: v1.NewYorkRegistrationPayload = {
+  countryCodeEnum: "SD",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  newYorkFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     nyStateTaxId: "<id>",
@@ -596,14 +596,14 @@ const value: models.NewYorkRegistrationPayload = {
 };
 ```
 
-### `models.NorthDakotaRegistrationPayload`
+### `v1.NorthDakotaRegistrationPayload`
 
 ```typescript
-const value: models.NorthDakotaRegistrationPayload = {
-  countryCode: "IQ",
+const value: v1.NorthDakotaRegistrationPayload = {
+  countryCodeEnum: "IQ",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  northDakotaFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     ndStateTaxId: "<id>",
@@ -613,14 +613,14 @@ const value: models.NorthDakotaRegistrationPayload = {
 };
 ```
 
-### `models.SouthCarolinaRegistrationPayload`
+### `v1.SouthCarolinaRegistrationPayload`
 
 ```typescript
-const value: models.SouthCarolinaRegistrationPayload = {
-  countryCode: "KM",
+const value: v1.SouthCarolinaRegistrationPayload = {
+  countryCodeEnum: "KM",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  southCarolinaFields: {
     registrationType: "RETAIL_SALES_TAX",
     businessName: "<value>",
     scStateTaxId: "<id>",
@@ -631,14 +631,14 @@ const value: models.SouthCarolinaRegistrationPayload = {
 };
 ```
 
-### `models.OklahomaRegistrationPayload`
+### `v1.OklahomaRegistrationPayload`
 
 ```typescript
-const value: models.OklahomaRegistrationPayload = {
-  countryCode: "GY",
+const value: v1.OklahomaRegistrationPayload = {
+  countryCodeEnum: "GY",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  oklahomaFields: {
     registrationType: "REMOTE_SELLER",
     businessName: "<value>",
     okStateTaxId: "<id>",
@@ -648,14 +648,14 @@ const value: models.OklahomaRegistrationPayload = {
 };
 ```
 
-### `models.LouisianaRegistrationPayload`
+### `v1.LouisianaRegistrationPayload`
 
 ```typescript
-const value: models.LouisianaRegistrationPayload = {
-  countryCode: "AL",
+const value: v1.LouisianaRegistrationPayload = {
+  countryCodeEnum: "AL",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  louisianaFields: {
     registrationType: "REMOTE_SELLER",
     businessName: "<value>",
     laStateTaxId: "<id>",
@@ -667,14 +667,14 @@ const value: models.LouisianaRegistrationPayload = {
 };
 ```
 
-### `models.OhioRegistrationPayload`
+### `v1.OhioRegistrationPayload`
 
 ```typescript
-const value: models.OhioRegistrationPayload = {
-  countryCode: "HU",
+const value: v1.OhioRegistrationPayload = {
+  countryCodeEnum: "HU",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  ohioFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     ohStateTaxId: "<id>",
@@ -683,22 +683,22 @@ const value: models.OhioRegistrationPayload = {
 };
 ```
 
-### `models.PennsylvaniaRegistrationPayload`
+### `v1.PennsylvaniaRegistrationPayload`
 
 ```typescript
-const value: models.PennsylvaniaRegistrationPayload = {
-  countryCode: "MV",
+const value: v1.PennsylvaniaRegistrationPayload = {
+  countryCodeEnum: "MV",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  pennsylvaniaFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     paStateTaxId: "<id>",
-    accountType: "BUSINESS_USE_ID",
+    pennsylvaniaAccountType: "BUSINESS_USE_ID",
     accountId: "<id>",
-    identificationType: "REVENUE_ID",
+    pennsylvaniaIdentificationType: "REVENUE_ID",
     identificationNumber: "<value>",
-    accountValidationMethod: "LETTER_ID",
+    pennsylvaniaAccountValidationMethod: "LETTER_ID",
     accountValidationValue: "<value>",
     salesAndUseAccountId: "<id>",
   },
@@ -706,14 +706,14 @@ const value: models.PennsylvaniaRegistrationPayload = {
 };
 ```
 
-### `models.RhodeIslandRegistrationPayload`
+### `v1.RhodeIslandRegistrationPayload`
 
 ```typescript
-const value: models.RhodeIslandRegistrationPayload = {
-  countryCode: "AG",
+const value: v1.RhodeIslandRegistrationPayload = {
+  countryCodeEnum: "AG",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  rhodeIslandFields: {
     registrationType: "SALES_AND_USE_TAX",
     mfaCompleted: true,
     businessName: "<value>",
@@ -724,14 +724,14 @@ const value: models.RhodeIslandRegistrationPayload = {
 };
 ```
 
-### `models.SouthDakotaRegistrationPayload`
+### `v1.SouthDakotaRegistrationPayload`
 
 ```typescript
-const value: models.SouthDakotaRegistrationPayload = {
-  countryCode: "JM",
+const value: v1.SouthDakotaRegistrationPayload = {
+  countryCodeEnum: "JM",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  southDakotaFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     sdStateTaxId: "<id>",
@@ -740,14 +740,14 @@ const value: models.SouthDakotaRegistrationPayload = {
 };
 ```
 
-### `models.FloridaRegistrationPayload`
+### `v1.FloridaRegistrationPayload`
 
 ```typescript
-const value: models.FloridaRegistrationPayload = {
-  countryCode: "BQ",
+const value: v1.FloridaRegistrationPayload = {
+  countryCodeEnum: "BQ",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  floridaFields: {
     registrationType: "SALES_TAX",
     businessName: "<value>",
     flCertificateNumber: "<value>",
@@ -757,14 +757,14 @@ const value: models.FloridaRegistrationPayload = {
 };
 ```
 
-### `models.NorthCarolinaRegistrationPayload`
+### `v1.NorthCarolinaRegistrationPayload`
 
 ```typescript
-const value: models.NorthCarolinaRegistrationPayload = {
-  countryCode: "BH",
+const value: v1.NorthCarolinaRegistrationPayload = {
+  countryCodeEnum: "BH",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  northCarolinaFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     ncStateTaxId: "<id>",
@@ -776,14 +776,14 @@ const value: models.NorthCarolinaRegistrationPayload = {
 };
 ```
 
-### `models.WyomingRegistrationPayload`
+### `v1.WyomingRegistrationPayload`
 
 ```typescript
-const value: models.WyomingRegistrationPayload = {
-  countryCode: "DJ",
+const value: v1.WyomingRegistrationPayload = {
+  countryCodeEnum: "DJ",
   stateCode: "<value>",
   stateName: "<value>",
-  jurisdictionSpecificFields: {
+  wyomingFields: {
     registrationType: "SALES_AND_USE_TAX",
     businessName: "<value>",
     wyStateTaxId: "<id>",

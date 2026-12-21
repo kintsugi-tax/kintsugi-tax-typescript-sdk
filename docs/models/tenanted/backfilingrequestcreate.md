@@ -1,0 +1,20 @@
+# BackFilingRequestCreate
+
+Body for requesting back-filings across one or more registrations.
+
+## Example Usage
+
+```typescript
+import { BackFilingRequestCreate } from "@kintsugi-tax/tax-platform-sdk/models/tenanted";
+
+let value: BackFilingRequestCreate = {
+  requests: [],
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `requests`                                                                                                   | [tenanted.BackFilingRequestRegistrationInput](../../models/tenanted/backfilingrequestregistrationinput.md)[] | :heavy_check_mark:                                                                                           | The registrations and periods to request back-filings for.                                                   |
+| `notes`                                                                                                      | *string*                                                                                                     | :heavy_minus_sign:                                                                                           | Optional note recorded on each created filing.                                                               |

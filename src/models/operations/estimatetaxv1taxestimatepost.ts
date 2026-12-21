@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type EstimateTaxV1TaxEstimatePostRequest = {
   /**
@@ -20,7 +20,7 @@ export type EstimateTaxV1TaxEstimatePostRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  transactionEstimatePublicRequest: models.TransactionEstimatePublicRequest;
+  transactionEstimatePublicRequest: v1.TransactionEstimatePublicRequest;
 };
 
 /** @internal */
@@ -33,7 +33,7 @@ export const EstimateTaxV1TaxEstimatePostRequest$inboundSchema: z.ZodType<
     simulate_nexus_met: z.boolean().optional(),
     "x-organization-id": z.nullable(z.string()),
     TransactionEstimatePublicRequest:
-      models.TransactionEstimatePublicRequest$inboundSchema,
+      v1.TransactionEstimatePublicRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "simulate_nexus_met": "simulateNexusMet",
@@ -47,7 +47,7 @@ export type EstimateTaxV1TaxEstimatePostRequest$Outbound = {
   simulate_nexus_met?: boolean | undefined;
   "x-organization-id": string | null;
   TransactionEstimatePublicRequest:
-    models.TransactionEstimatePublicRequest$Outbound;
+    v1.TransactionEstimatePublicRequest$Outbound;
 };
 
 /** @internal */
@@ -60,7 +60,7 @@ export const EstimateTaxV1TaxEstimatePostRequest$outboundSchema: z.ZodType<
     simulateNexusMet: z.boolean().optional(),
     xOrganizationId: z.nullable(z.string()),
     transactionEstimatePublicRequest:
-      models.TransactionEstimatePublicRequest$outboundSchema,
+      v1.TransactionEstimatePublicRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       simulateNexusMet: "simulate_nexus_met",

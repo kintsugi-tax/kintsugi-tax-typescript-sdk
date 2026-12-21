@@ -14,7 +14,7 @@ let value: CreateExemptionV1ExemptionsPostRequest = {
     customerId: "<id>",
     fein: "<value>",
     salesTaxId: "<id>",
-    status: "EXPIRED",
+    exemptionStatus: "EXPIRED",
   },
 };
 ```
@@ -24,4 +24,4 @@ let value: CreateExemptionV1ExemptionsPostRequest = {
 | Field                                                         | Type                                                          | Required                                                      | Description                                                   | Example                                                       |
 | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
 | `xOrganizationId`                                             | *string*                                                      | :heavy_check_mark:                                            | The unique identifier for the organization making the request | org_12345                                                     |
-| `exemptionCreate`                                             | [models.ExemptionCreate](../../models/exemptioncreate.md)     | :heavy_check_mark:                                            | N/A                                                           |                                                               |
+| `exemptionCreate`                                             | [v1.ExemptionCreate](../../models/v1/exemptioncreate.md)      | :heavy_check_mark:                                            | N/A                                                           |                                                               |

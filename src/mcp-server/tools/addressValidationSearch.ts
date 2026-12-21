@@ -3,11 +3,11 @@
  */
 
 import { addressValidationSearch } from "../../funcs/addressValidationSearch.js";
-import * as models from "../../models/index.js";
+import * as v1 from "../../models/v1/index.js";
 import { formatResult, ToolDefinition } from "../tools.js";
 
 const args = {
-  request: models.AddressBase$inboundSchema,
+  request: v1.AddressBase$inboundSchema,
 };
 
 export const tool$addressValidationSearch: ToolDefinition<typeof args> = {

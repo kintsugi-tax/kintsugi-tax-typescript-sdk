@@ -66,6 +66,108 @@ import {
   tool$registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost,
 } from "./tools/registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost.js";
 import { tool$taxEstimationEstimate } from "./tools/taxEstimationEstimate.js";
+import { tool$tenantedAddressesSuggestAddressesAddressesSuggestionsPost } from "./tools/tenantedAddressesSuggestAddressesAddressesSuggestionsPost.js";
+import { tool$tenantedAddressesValidateAddressAddressesValidatePost } from "./tools/tenantedAddressesValidateAddressAddressesValidatePost.js";
+import { tool$tenantedAttachmentsListAttachmentsAttachmentsGet } from "./tools/tenantedAttachmentsListAttachmentsAttachmentsGet.js";
+import {
+  tool$tenantedConnectionsEnableTaxCollectionConnectionsConnIdEnableTaxCollectionPost,
+} from "./tools/tenantedConnectionsEnableTaxCollectionConnectionsConnIdEnableTaxCollectionPost.js";
+import { tool$tenantedConnectionsListConnectionsConnectionsGet } from "./tools/tenantedConnectionsListConnectionsConnectionsGet.js";
+import { tool$tenantedCreditsCreateCreditCreditsPost } from "./tools/tenantedCreditsCreateCreditCreditsPost.js";
+import { tool$tenantedCreditsListCreditsCreditsGet } from "./tools/tenantedCreditsListCreditsCreditsGet.js";
+import { tool$tenantedCustomersArchiveCustomerCustomersCustomerIdDelete } from "./tools/tenantedCustomersArchiveCustomerCustomersCustomerIdDelete.js";
+import { tool$tenantedCustomersCreateCustomerCustomersPost } from "./tools/tenantedCustomersCreateCustomerCustomersPost.js";
+import { tool$tenantedCustomersGetCustomerCustomersCustomerIdGet } from "./tools/tenantedCustomersGetCustomerCustomersCustomerIdGet.js";
+import { tool$tenantedCustomersListCustomersCustomersGet } from "./tools/tenantedCustomersListCustomersCustomersGet.js";
+import { tool$tenantedCustomersUpdateCustomerCustomersCustomerIdPatch } from "./tools/tenantedCustomersUpdateCustomerCustomersCustomerIdPatch.js";
+import {
+  tool$tenantedCustomersUpsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost,
+} from "./tools/tenantedCustomersUpsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost.js";
+import { tool$tenantedExemptionRequestsCreateExemptionRequestExemptionRequestsPost } from "./tools/tenantedExemptionRequestsCreateExemptionRequestExemptionRequestsPost.js";
+import {
+  tool$tenantedExemptionRequestsListExemptionRequestCertificatesExemptionRequestsRequestIdCertificatesGet,
+} from "./tools/tenantedExemptionRequestsListExemptionRequestCertificatesExemptionRequestsRequestIdCertificatesGet.js";
+import { tool$tenantedExemptionRequestsListExemptionRequestsExemptionRequestsGet } from "./tools/tenantedExemptionRequestsListExemptionRequestsExemptionRequestsGet.js";
+import {
+  tool$tenantedExemptionRequestsResendExemptionRequestExemptionRequestsRequestIdResendPost,
+} from "./tools/tenantedExemptionRequestsResendExemptionRequestExemptionRequestsRequestIdResendPost.js";
+import { tool$tenantedExemptionsArchiveExemptionExemptionsExemptionIdDelete } from "./tools/tenantedExemptionsArchiveExemptionExemptionsExemptionIdDelete.js";
+import { tool$tenantedExemptionsCreateExemptionExemptionsPost } from "./tools/tenantedExemptionsCreateExemptionExemptionsPost.js";
+import {
+  tool$tenantedExemptionsDownloadExemptionCertificateExemptionsExemptionIdCertificatesCertificateIdGet,
+} from "./tools/tenantedExemptionsDownloadExemptionCertificateExemptionsExemptionIdCertificatesCertificateIdGet.js";
+import { tool$tenantedExemptionsGetExemptionExemptionsExemptionIdGet } from "./tools/tenantedExemptionsGetExemptionExemptionsExemptionIdGet.js";
+import { tool$tenantedExemptionsListExemptionsExemptionsGet } from "./tools/tenantedExemptionsListExemptionsExemptionsGet.js";
+import { tool$tenantedExemptionsUpdateExemptionExemptionsExemptionIdPatch } from "./tools/tenantedExemptionsUpdateExemptionExemptionsExemptionIdPatch.js";
+import {
+  tool$tenantedExemptionsUploadExemptionCertificateExemptionsExemptionIdCertificatesPost,
+} from "./tools/tenantedExemptionsUploadExemptionCertificateExemptionsExemptionIdCertificatesPost.js";
+import { tool$tenantedFilingsApproveFilingFilingsFilingIdApprovePost } from "./tools/tenantedFilingsApproveFilingFilingsFilingIdApprovePost.js";
+import { tool$tenantedFilingsCreateBackFilingRequestFilingsBackFilingRequestPost } from "./tools/tenantedFilingsCreateBackFilingRequestFilingsBackFilingRequestPost.js";
+import {
+  tool$tenantedFilingsGetBackFilingRequestOptionsFilingsBackFilingRequestOptionsGet,
+} from "./tools/tenantedFilingsGetBackFilingRequestOptionsFilingsBackFilingRequestOptionsGet.js";
+import { tool$tenantedFilingsGetBackFilingTermsFilingsBackFilingTermsCurrentGet } from "./tools/tenantedFilingsGetBackFilingTermsFilingsBackFilingTermsCurrentGet.js";
+import { tool$tenantedFilingsGetFilingFilingsFilingIdGet } from "./tools/tenantedFilingsGetFilingFilingsFilingIdGet.js";
+import { tool$tenantedFilingsGetFilingsSummaryFilingsSummaryGet } from "./tools/tenantedFilingsGetFilingsSummaryFilingsSummaryGet.js";
+import { tool$tenantedFilingsGetPaymentInstructionsFilingsFilingIdPaymentInstructionsGet } from "./tools/tenantedFilingsGetPaymentInstructionsFilingsFilingIdPaymentInstructionsGet.js";
+import { tool$tenantedFilingsListFilingsFilingsGet } from "./tools/tenantedFilingsListFilingsFilingsGet.js";
+import { tool$tenantedImportsGetImportErrorFileImportsImportIdErrorFileGet } from "./tools/tenantedImportsGetImportErrorFileImportsImportIdErrorFileGet.js";
+import { tool$tenantedImportsGetImportImportsImportIdGet } from "./tools/tenantedImportsGetImportImportsImportIdGet.js";
+import { tool$tenantedImportsGetImportTemplateImportsTemplateGet } from "./tools/tenantedImportsGetImportTemplateImportsTemplateGet.js";
+import { tool$tenantedImportsIngestImportImportsImportIdIngestPost } from "./tools/tenantedImportsIngestImportImportsImportIdIngestPost.js";
+import { tool$tenantedImportsValidateImportImportsValidatePost } from "./tools/tenantedImportsValidateImportImportsValidatePost.js";
+import { tool$tenantedNexusGetNexusNexusNexusIdGet } from "./tools/tenantedNexusGetNexusNexusNexusIdGet.js";
+import { tool$tenantedNexusListNexus } from "./tools/tenantedNexusListNexus.js";
+import { tool$tenantedOrganizationsGetOrganizationDetails } from "./tools/tenantedOrganizationsGetOrganizationDetails.js";
+import { tool$tenantedOrganizationsListOrganizations } from "./tools/tenantedOrganizationsListOrganizations.js";
+import { tool$tenantedOrganizationsPatchOrganizationDetails } from "./tools/tenantedOrganizationsPatchOrganizationDetails.js";
+import { tool$tenantedPhysicalNexusCreatePhysicalNexus } from "./tools/tenantedPhysicalNexusCreatePhysicalNexus.js";
+import { tool$tenantedPhysicalNexusDeletePhysicalNexusPhysicalNexusPhysicalNexusIdDelete } from "./tools/tenantedPhysicalNexusDeletePhysicalNexusPhysicalNexusPhysicalNexusIdDelete.js";
+import { tool$tenantedPhysicalNexusGetPhysicalNexusPhysicalNexusPhysicalNexusIdGet } from "./tools/tenantedPhysicalNexusGetPhysicalNexusPhysicalNexusPhysicalNexusIdGet.js";
+import { tool$tenantedPhysicalNexusListPhysicalNexus } from "./tools/tenantedPhysicalNexusListPhysicalNexus.js";
+import { tool$tenantedPhysicalNexusListPhysicalNexusCategories } from "./tools/tenantedPhysicalNexusListPhysicalNexusCategories.js";
+import { tool$tenantedPhysicalNexusUpdatePhysicalNexusPhysicalNexusPhysicalNexusIdPatch } from "./tools/tenantedPhysicalNexusUpdatePhysicalNexusPhysicalNexusPhysicalNexusIdPatch.js";
+import { tool$tenantedProductsArchiveProductProductsProductIdDelete } from "./tools/tenantedProductsArchiveProductProductsProductIdDelete.js";
+import { tool$tenantedProductsBulkApproveProductsProductsBulkApprovePost } from "./tools/tenantedProductsBulkApproveProductsProductsBulkApprovePost.js";
+import { tool$tenantedProductsCreateProductProductsPost } from "./tools/tenantedProductsCreateProductProductsPost.js";
+import { tool$tenantedProductsGetProductProductsProductIdGet } from "./tools/tenantedProductsGetProductProductsProductIdGet.js";
+import { tool$tenantedProductsListProductCategoriesProductsCategoriesGet } from "./tools/tenantedProductsListProductCategoriesProductsCategoriesGet.js";
+import { tool$tenantedProductsListProductsProductsGet } from "./tools/tenantedProductsListProductsProductsGet.js";
+import { tool$tenantedProductsUpdateProductProductsProductIdPatch } from "./tools/tenantedProductsUpdateProductProductsProductIdPatch.js";
+import { tool$tenantedRegistrationsCreateRegistrationRegistrationsPost } from "./tools/tenantedRegistrationsCreateRegistrationRegistrationsPost.js";
+import {
+  tool$tenantedRegistrationsDeregisterRegistrationRegistrationsRegistrationIdDeregisterPost,
+} from "./tools/tenantedRegistrationsDeregisterRegistrationRegistrationsRegistrationIdDeregisterPost.js";
+import {
+  tool$tenantedRegistrationsGetRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGet,
+} from "./tools/tenantedRegistrationsGetRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGet.js";
+import { tool$tenantedRegistrationsGetRegistrationRegistrationsRegistrationIdGet } from "./tools/tenantedRegistrationsGetRegistrationRegistrationsRegistrationIdGet.js";
+import {
+  tool$tenantedRegistrationsListRegistrationJurisdictionsRegistrationJurisdictionsGet,
+} from "./tools/tenantedRegistrationsListRegistrationJurisdictionsRegistrationJurisdictionsGet.js";
+import {
+  tool$tenantedRegistrationsListRegistrationOssCountriesRegistrationsRegistrationIdOssCountriesGet,
+} from "./tools/tenantedRegistrationsListRegistrationOssCountriesRegistrationsRegistrationIdOssCountriesGet.js";
+import { tool$tenantedRegistrationsListRegistrationsRegistrationsGet } from "./tools/tenantedRegistrationsListRegistrationsRegistrationsGet.js";
+import { tool$tenantedRegistrationsUpdateRegistrationRegistrationsRegistrationIdPatch } from "./tools/tenantedRegistrationsUpdateRegistrationRegistrationsRegistrationIdPatch.js";
+import {
+  tool$tenantedRegistrationsUploadRegistrationAttachmentRegistrationsRegistrationIdAttachmentsPost,
+} from "./tools/tenantedRegistrationsUploadRegistrationAttachmentRegistrationsRegistrationIdAttachmentsPost.js";
+import { tool$tenantedTaxEstimationsCreateTaxEstimateTaxEstimationsPost } from "./tools/tenantedTaxEstimationsCreateTaxEstimateTaxEstimationsPost.js";
+import { tool$tenantedTransactionsArchiveTransactionTransactionsArchivePost } from "./tools/tenantedTransactionsArchiveTransactionTransactionsArchivePost.js";
+import { tool$tenantedTransactionsCreateTransactionTransactionsPost } from "./tools/tenantedTransactionsCreateTransactionTransactionsPost.js";
+import {
+  tool$tenantedTransactionsGetRelatedTransactionsTransactionsTransactionIdRelatedGet,
+} from "./tools/tenantedTransactionsGetRelatedTransactionsTransactionsTransactionIdRelatedGet.js";
+import { tool$tenantedTransactionsGetTransactionTransactionsTransactionIdGet } from "./tools/tenantedTransactionsGetTransactionTransactionsTransactionIdGet.js";
+import { tool$tenantedTransactionsListTransactionsByFilingTransactionsFilingsFilingIdGet } from "./tools/tenantedTransactionsListTransactionsByFilingTransactionsFilingsFilingIdGet.js";
+import { tool$tenantedTransactionsListTransactionsTransactionsGet } from "./tools/tenantedTransactionsListTransactionsTransactionsGet.js";
+import {
+  tool$tenantedTransactionsSetTransactionTaxOnlyTransactionsTransactionIdTaxOnlyPatch,
+} from "./tools/tenantedTransactionsSetTransactionTaxOnlyTransactionsTransactionIdTaxOnlyPatch.js";
+import { tool$tenantedTransactionsUpdateCreditNoteTransactionsTransactionIdPatch } from "./tools/tenantedTransactionsUpdateCreditNoteTransactionsTransactionIdPatch.js";
+import { tool$tenantedTransactionsUpdateTransactionTransactionsTransactionIdPut } from "./tools/tenantedTransactionsUpdateTransactionTransactionsTransactionIdPut.js";
 import { tool$transactionsArchiveTransactionByIdV1TransactionsArchivePost } from "./tools/transactionsArchiveTransactionByIdV1TransactionsArchivePost.js";
 import { tool$transactionsCreate } from "./tools/transactionsCreate.js";
 import { tool$transactionsCreateCreditNote } from "./tools/transactionsCreateCreditNote.js";
@@ -82,16 +184,16 @@ export function createMCPServer(deps: {
   allowedTools?: string[] | undefined;
   scopes?: MCPScope[] | undefined;
   serverURL?: string | undefined;
-  apiKeyHeader?: SDKOptions["apiKeyHeader"] | undefined;
+  security?: SDKOptions["security"] | undefined;
   serverIdx?: SDKOptions["serverIdx"] | undefined;
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.12.0",
+    version: "0.13.0",
   });
 
   const client = new SDKCore({
-    apiKeyHeader: deps.apiKeyHeader,
+    security: deps.security,
     serverURL: deps.serverURL,
     serverIdx: deps.serverIdx,
   });
@@ -187,6 +289,122 @@ export function createMCPServer(deps: {
   tool(tool$transactionsUpdate);
   tool(
     tool$transactionsSetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost,
+  );
+  tool(tool$tenantedAddressesSuggestAddressesAddressesSuggestionsPost);
+  tool(tool$tenantedAddressesValidateAddressAddressesValidatePost);
+  tool(tool$tenantedAttachmentsListAttachmentsAttachmentsGet);
+  tool(tool$tenantedConnectionsListConnectionsConnectionsGet);
+  tool(
+    tool$tenantedConnectionsEnableTaxCollectionConnectionsConnIdEnableTaxCollectionPost,
+  );
+  tool(tool$tenantedCreditsListCreditsCreditsGet);
+  tool(tool$tenantedCreditsCreateCreditCreditsPost);
+  tool(tool$tenantedCustomersCreateCustomerCustomersPost);
+  tool(tool$tenantedCustomersListCustomersCustomersGet);
+  tool(tool$tenantedCustomersGetCustomerCustomersCustomerIdGet);
+  tool(tool$tenantedCustomersUpdateCustomerCustomersCustomerIdPatch);
+  tool(tool$tenantedCustomersArchiveCustomerCustomersCustomerIdDelete);
+  tool(
+    tool$tenantedCustomersUpsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost,
+  );
+  tool(
+    tool$tenantedExemptionRequestsCreateExemptionRequestExemptionRequestsPost,
+  );
+  tool(tool$tenantedExemptionRequestsListExemptionRequestsExemptionRequestsGet);
+  tool(
+    tool$tenantedExemptionRequestsListExemptionRequestCertificatesExemptionRequestsRequestIdCertificatesGet,
+  );
+  tool(
+    tool$tenantedExemptionRequestsResendExemptionRequestExemptionRequestsRequestIdResendPost,
+  );
+  tool(tool$tenantedExemptionsCreateExemptionExemptionsPost);
+  tool(tool$tenantedExemptionsListExemptionsExemptionsGet);
+  tool(tool$tenantedExemptionsGetExemptionExemptionsExemptionIdGet);
+  tool(tool$tenantedExemptionsUpdateExemptionExemptionsExemptionIdPatch);
+  tool(tool$tenantedExemptionsArchiveExemptionExemptionsExemptionIdDelete);
+  tool(
+    tool$tenantedExemptionsUploadExemptionCertificateExemptionsExemptionIdCertificatesPost,
+  );
+  tool(
+    tool$tenantedExemptionsDownloadExemptionCertificateExemptionsExemptionIdCertificatesCertificateIdGet,
+  );
+  tool(tool$tenantedFilingsListFilingsFilingsGet);
+  tool(tool$tenantedFilingsCreateBackFilingRequestFilingsBackFilingRequestPost);
+  tool(
+    tool$tenantedFilingsGetBackFilingRequestOptionsFilingsBackFilingRequestOptionsGet,
+  );
+  tool(tool$tenantedFilingsGetBackFilingTermsFilingsBackFilingTermsCurrentGet);
+  tool(tool$tenantedFilingsGetFilingsSummaryFilingsSummaryGet);
+  tool(tool$tenantedFilingsGetFilingFilingsFilingIdGet);
+  tool(tool$tenantedFilingsApproveFilingFilingsFilingIdApprovePost);
+  tool(
+    tool$tenantedFilingsGetPaymentInstructionsFilingsFilingIdPaymentInstructionsGet,
+  );
+  tool(tool$tenantedImportsGetImportTemplateImportsTemplateGet);
+  tool(tool$tenantedImportsValidateImportImportsValidatePost);
+  tool(tool$tenantedImportsGetImportImportsImportIdGet);
+  tool(tool$tenantedImportsGetImportErrorFileImportsImportIdErrorFileGet);
+  tool(tool$tenantedImportsIngestImportImportsImportIdIngestPost);
+  tool(tool$tenantedNexusListNexus);
+  tool(tool$tenantedNexusGetNexusNexusNexusIdGet);
+  tool(tool$tenantedOrganizationsGetOrganizationDetails);
+  tool(tool$tenantedOrganizationsPatchOrganizationDetails);
+  tool(tool$tenantedOrganizationsListOrganizations);
+  tool(tool$tenantedPhysicalNexusListPhysicalNexus);
+  tool(tool$tenantedPhysicalNexusCreatePhysicalNexus);
+  tool(tool$tenantedPhysicalNexusListPhysicalNexusCategories);
+  tool(
+    tool$tenantedPhysicalNexusGetPhysicalNexusPhysicalNexusPhysicalNexusIdGet,
+  );
+  tool(
+    tool$tenantedPhysicalNexusUpdatePhysicalNexusPhysicalNexusPhysicalNexusIdPatch,
+  );
+  tool(
+    tool$tenantedPhysicalNexusDeletePhysicalNexusPhysicalNexusPhysicalNexusIdDelete,
+  );
+  tool(tool$tenantedProductsCreateProductProductsPost);
+  tool(tool$tenantedProductsListProductsProductsGet);
+  tool(tool$tenantedProductsBulkApproveProductsProductsBulkApprovePost);
+  tool(tool$tenantedProductsListProductCategoriesProductsCategoriesGet);
+  tool(tool$tenantedProductsGetProductProductsProductIdGet);
+  tool(tool$tenantedProductsUpdateProductProductsProductIdPatch);
+  tool(tool$tenantedProductsArchiveProductProductsProductIdDelete);
+  tool(
+    tool$tenantedRegistrationsGetRegistrationJurisdictionFieldsRegistrationJurisdictionFieldsGet,
+  );
+  tool(
+    tool$tenantedRegistrationsListRegistrationJurisdictionsRegistrationJurisdictionsGet,
+  );
+  tool(tool$tenantedRegistrationsListRegistrationsRegistrationsGet);
+  tool(tool$tenantedRegistrationsCreateRegistrationRegistrationsPost);
+  tool(tool$tenantedRegistrationsGetRegistrationRegistrationsRegistrationIdGet);
+  tool(
+    tool$tenantedRegistrationsUpdateRegistrationRegistrationsRegistrationIdPatch,
+  );
+  tool(
+    tool$tenantedRegistrationsUploadRegistrationAttachmentRegistrationsRegistrationIdAttachmentsPost,
+  );
+  tool(
+    tool$tenantedRegistrationsDeregisterRegistrationRegistrationsRegistrationIdDeregisterPost,
+  );
+  tool(
+    tool$tenantedRegistrationsListRegistrationOssCountriesRegistrationsRegistrationIdOssCountriesGet,
+  );
+  tool(tool$tenantedTaxEstimationsCreateTaxEstimateTaxEstimationsPost);
+  tool(tool$tenantedTransactionsCreateTransactionTransactionsPost);
+  tool(tool$tenantedTransactionsListTransactionsTransactionsGet);
+  tool(tool$tenantedTransactionsArchiveTransactionTransactionsArchivePost);
+  tool(
+    tool$tenantedTransactionsListTransactionsByFilingTransactionsFilingsFilingIdGet,
+  );
+  tool(tool$tenantedTransactionsGetTransactionTransactionsTransactionIdGet);
+  tool(tool$tenantedTransactionsUpdateTransactionTransactionsTransactionIdPut);
+  tool(tool$tenantedTransactionsUpdateCreditNoteTransactionsTransactionIdPatch);
+  tool(
+    tool$tenantedTransactionsGetRelatedTransactionsTransactionsTransactionIdRelatedGet,
+  );
+  tool(
+    tool$tenantedTransactionsSetTransactionTaxOnlyTransactionsTransactionIdTaxOnlyPatch,
   );
 
   return server;

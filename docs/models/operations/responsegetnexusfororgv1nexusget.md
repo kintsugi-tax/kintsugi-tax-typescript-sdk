@@ -5,10 +5,10 @@ Successful Response
 
 ## Supported Types
 
-### `models.PageNexusResponse`
+### `v1.PageNexusResponse`
 
 ```typescript
-const value: models.PageNexusResponse = {
+const value: v1.PageNexusResponse = {
   items: [],
   total: 715658,
   page: 218544,
@@ -17,9 +17,9 @@ const value: models.PageNexusResponse = {
 };
 ```
 
-### `models.NexusResponse[]`
+### `v1.NexusResponse[]`
 
 ```typescript
-const value: models.NexusResponse[] = [];
+const value: v1.NexusResponse[] = [];
 ```
 

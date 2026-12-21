@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequest =
   {
@@ -16,7 +16,7 @@ export type CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRe
      * The unique identifier for the organization making the request
      */
     xOrganizationId: string | null;
-    transactionCreate: models.TransactionCreate;
+    transactionCreate: v1.TransactionCreate;
   };
 
 /** @internal */
@@ -29,7 +29,7 @@ export const CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostR
     z.object({
       customer_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      TransactionCreate: models.TransactionCreate$inboundSchema,
+      TransactionCreate: v1.TransactionCreate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "customer_id": "customerId",
@@ -43,7 +43,7 @@ export type CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRe
   {
     customer_id: string;
     "x-organization-id": string | null;
-    TransactionCreate: models.TransactionCreate$Outbound;
+    TransactionCreate: v1.TransactionCreate$Outbound;
   };
 
 /** @internal */
@@ -56,7 +56,7 @@ export const CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostR
     z.object({
       customerId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      transactionCreate: models.TransactionCreate$outboundSchema,
+      transactionCreate: v1.TransactionCreate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         customerId: "customer_id",

@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### `models.ProductUpdate`
+### `v1.ProductUpdate`
 
 ```typescript
-const value: models.ProductUpdate = {
+const value: v1.ProductUpdate = {
   name: "<value>",
   productCategory: "<value>",
   productSubcategory: "<value>",
@@ -14,12 +14,12 @@ const value: models.ProductUpdate = {
 };
 ```
 
-### `models.ProductUpdateV2`
+### `v1.ProductUpdateV2`
 
 ```typescript
-const value: models.ProductUpdateV2 = {
+const value: v1.ProductUpdateV2 = {
   name: "<value>",
-  status: "ARCHIVED",
+  productStatusEnum: "ARCHIVED",
   productCategory: "<value>",
   productSubcategory: "<value>",
   taxExempt: false,

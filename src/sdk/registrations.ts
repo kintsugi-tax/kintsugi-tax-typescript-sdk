@@ -18,8 +18,8 @@ import {
   registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost,
 } from "../funcs/registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class Registrations extends ClientSDK {
@@ -36,7 +36,7 @@ export class Registrations extends ClientSDK {
   async get(
     request: operations.GetRegistrationsV1RegistrationsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.PageRegistrationReadWithPassword> {
+  ): Promise<v1.PageRegistrationReadWithPassword> {
     return unwrapAsync(registrationsGet(
       this,
       request,
@@ -54,7 +54,7 @@ export class Registrations extends ClientSDK {
   async create(
     request: operations.CreateRegistrationV1RegistrationsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.RegistrationRead> {
+  ): Promise<v1.RegistrationRead> {
     return unwrapAsync(registrationsCreate(
       this,
       request,
@@ -72,7 +72,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.GetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.CustomerJurisdictionSpecificFieldsResponse> {
+  ): Promise<v1.CustomerJurisdictionSpecificFieldsResponse> {
     return unwrapAsync(
       registrationsGetJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet(
         this,
@@ -92,7 +92,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.ListRegistrationJurisdictionsV1RegistrationsJurisdictionsGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.RegistrationJurisdictionOptionRead>> {
+  ): Promise<Array<v1.RegistrationJurisdictionOptionRead>> {
     return unwrapAsync(
       registrationsListRegistrationJurisdictionsV1RegistrationsJurisdictionsGet(
         this,
@@ -113,7 +113,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.GetRegistrationByIdV1RegistrationsRegistrationIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.RegistrationRead> {
+  ): Promise<v1.RegistrationRead> {
     return unwrapAsync(registrationsGetById(
       this,
       request,
@@ -142,7 +142,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.UpdateRegistrationV1RegistrationsRegistrationIdPutRequest,
     options?: RequestOptions,
-  ): Promise<models.RegistrationRead> {
+  ): Promise<v1.RegistrationRead> {
     return unwrapAsync(registrationsUpdate(
       this,
       request,
@@ -160,7 +160,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.UploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.Attachment> {
+  ): Promise<v1.Attachment> {
     return unwrapAsync(
       registrationsUploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost(
         this,
@@ -181,7 +181,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest,
     options?: RequestOptions,
-  ): Promise<models.RegistrationRead> {
+  ): Promise<v1.RegistrationRead> {
     return unwrapAsync(registrationsDeregister(
       this,
       request,
@@ -200,7 +200,7 @@ export class Registrations extends ClientSDK {
     request:
       operations.GetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGetRequest,
     options?: RequestOptions,
-  ): Promise<Array<models.OssRegistrationCountryRead>> {
+  ): Promise<Array<v1.OssRegistrationCountryRead>> {
     return unwrapAsync(
       registrationsGetOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet(
         this,
