@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type UpdateTransactionV1TransactionsTransactionIdPutRequest = {
   transactionId: string;
@@ -15,7 +15,7 @@ export type UpdateTransactionV1TransactionsTransactionIdPutRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  transactionUpdate: models.TransactionUpdate;
+  transactionUpdate: v1.TransactionUpdate;
 };
 
 /** @internal */
@@ -28,7 +28,7 @@ export const UpdateTransactionV1TransactionsTransactionIdPutRequest$inboundSchem
     z.object({
       transaction_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
-      TransactionUpdate: models.TransactionUpdate$inboundSchema,
+      TransactionUpdate: v1.TransactionUpdate$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "transaction_id": "transactionId",
@@ -41,7 +41,7 @@ export const UpdateTransactionV1TransactionsTransactionIdPutRequest$inboundSchem
 export type UpdateTransactionV1TransactionsTransactionIdPutRequest$Outbound = {
   transaction_id: string;
   "x-organization-id": string | null;
-  TransactionUpdate: models.TransactionUpdate$Outbound;
+  TransactionUpdate: v1.TransactionUpdate$Outbound;
 };
 
 /** @internal */
@@ -54,7 +54,7 @@ export const UpdateTransactionV1TransactionsTransactionIdPutRequest$outboundSche
     z.object({
       transactionId: z.string(),
       xOrganizationId: z.nullable(z.string()),
-      transactionUpdate: models.TransactionUpdate$outboundSchema,
+      transactionUpdate: v1.TransactionUpdate$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         transactionId: "transaction_id",

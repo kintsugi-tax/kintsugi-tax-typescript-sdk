@@ -3,10 +3,10 @@
 
 ## Supported Types
 
-### `models.CountryCodeEnum`
+### `v1.CountryCodeEnum`
 
 ```typescript
-const value: models.CountryCodeEnum = "BR";
+const value: v1.CountryCodeEnum = "GA";
 ```
 
 ### `string`

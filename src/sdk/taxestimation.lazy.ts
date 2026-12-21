@@ -3,8 +3,8 @@
  */
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -38,7 +38,7 @@ export class TaxEstimation extends ClientSDK {
   async estimate(
     request: operations.EstimateTaxV1TaxEstimatePostRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionEstimateResponse> {
+  ): Promise<v1.TransactionEstimateResponse> {
     return unwrapAsync(taxEstimationEstimate(
       this,
       request,

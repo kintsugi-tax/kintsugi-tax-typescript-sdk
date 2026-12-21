@@ -7,7 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRequest =
   {
@@ -19,7 +19,7 @@ export type DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostReq
      * The unique identifier for the organization making the request
      */
     xOrganizationId: string | null;
-    deregisterRegistrationRequest: models.DeregisterRegistrationRequest;
+    deregisterRegistrationRequest: v1.DeregisterRegistrationRequest;
   };
 
 /** @internal */
@@ -33,7 +33,7 @@ export const DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRe
       registration_id: z.string(),
       "x-organization-id": z.nullable(z.string()),
       DeregisterRegistrationRequest:
-        models.DeregisterRegistrationRequest$inboundSchema,
+        v1.DeregisterRegistrationRequest$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "registration_id": "registrationId",
@@ -47,8 +47,7 @@ export type DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostReq
   {
     registration_id: string;
     "x-organization-id": string | null;
-    DeregisterRegistrationRequest:
-      models.DeregisterRegistrationRequest$Outbound;
+    DeregisterRegistrationRequest: v1.DeregisterRegistrationRequest$Outbound;
   };
 
 /** @internal */
@@ -62,7 +61,7 @@ export const DeregisterRegistrationV1RegistrationsRegistrationIdDeregisterPostRe
       registrationId: z.string(),
       xOrganizationId: z.nullable(z.string()),
       deregisterRegistrationRequest:
-        models.DeregisterRegistrationRequest$outboundSchema,
+        v1.DeregisterRegistrationRequest$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         registrationId: "registration_id",

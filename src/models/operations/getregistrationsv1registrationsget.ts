@@ -7,9 +7,9 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
-export type CountryCodeIn = models.CountryCodeEnum | string;
+export type CountryCodeIn = v1.CountryCodeEnum | string;
 
 export type GetRegistrationsV1RegistrationsGetRequest = {
   /**
@@ -36,7 +36,7 @@ export type GetRegistrationsV1RegistrationsGetRequest = {
    * @remarks
    *         (e.g., US, CA).
    */
-  countryCodeIn?: Array<models.CountryCodeEnum | string> | null | undefined;
+  countryCodeIn?: Array<v1.CountryCodeEnum | string> | null | undefined;
   /**
    * Filter registrations by tax type. Multiple tax types can be
    *
@@ -68,7 +68,7 @@ export const CountryCodeIn$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$inboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$inboundSchema, z.string()])
 );
 /** @internal */
 export type CountryCodeIn$Outbound = string | string;
@@ -79,7 +79,7 @@ export const CountryCodeIn$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   CountryCodeIn
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([models.CountryCodeEnum$outboundSchema, z.string()])
+  z.union([v1.CountryCodeEnum$outboundSchema, z.string()])
 );
 
 export function countryCodeInToJSON(countryCodeIn: CountryCodeIn): string {
@@ -108,7 +108,7 @@ export const GetRegistrationsV1RegistrationsGetRequest$inboundSchema: z.ZodType<
     state_code: z.string().optional(),
     filing_frequency__in: z.string().optional(),
     country_code__in: z.nullable(
-      z.array(z.union([models.CountryCodeEnum$inboundSchema, z.string()])),
+      z.array(z.union([v1.CountryCodeEnum$inboundSchema, z.string()])),
     ).optional(),
     tax_type__in: z.nullable(z.string()).optional(),
     order_by: z.nullable(z.string()).optional(),
@@ -154,7 +154,7 @@ export const GetRegistrationsV1RegistrationsGetRequest$outboundSchema:
       stateCode: z.string().optional(),
       filingFrequencyIn: z.string().optional(),
       countryCodeIn: z.nullable(
-        z.array(z.union([models.CountryCodeEnum$outboundSchema, z.string()])),
+        z.array(z.union([v1.CountryCodeEnum$outboundSchema, z.string()])),
       ).optional(),
       taxTypeIn: z.nullable(z.string()).optional(),
       orderBy: z.nullable(z.string()).optional(),

@@ -27,7 +27,9 @@ The Get Transactions API retrieves a list of transactions with
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -55,7 +57,9 @@ import { transactionsGet } from "@kintsugi-tax/tax-platform-sdk/funcs/transactio
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -87,16 +91,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PageTransactionRead](../../models/pagetransactionread.md)\>**
+**Promise\<[v1.PageTransactionRead](../../models/v1/pagetransactionread.md)\>**
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| errors.ErrorResponse                                          | 401, 404                                                      | application/json                                              |
-| errors.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| errors.ErrorResponse                                          | 500                                                           | application/json                                              |
-| errors.SDKDefaultError                                        | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                | Status Code                                               | Content Type                                              |
+| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| v1.ErrorResponse                                          | 401, 404                                                  | application/json                                          |
+| v1.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                       | application/json                                          |
+| v1.ErrorResponse                                          | 500                                                       | application/json                                          |
+| errors.SDKDefaultError                                    | 4XX, 5XX                                                  | \*/\*                                                     |
 
 ## create
 
@@ -109,7 +113,9 @@ Create a transaction. Set `marketplace: true` for reseller or marketplace orders
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -125,7 +131,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -146,7 +152,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -162,7 +170,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -182,7 +190,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -198,7 +208,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -219,7 +229,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -235,7 +247,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -255,7 +267,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -271,7 +285,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -292,7 +306,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -308,7 +324,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -328,7 +344,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -344,7 +362,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -365,7 +383,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -381,7 +401,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -401,7 +421,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -417,7 +439,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -438,7 +460,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -454,7 +478,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -474,7 +498,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -490,7 +516,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -511,7 +537,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -527,7 +555,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -547,7 +575,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -563,7 +593,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -584,7 +614,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -600,7 +632,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -620,7 +652,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -636,7 +670,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
 
@@ -657,7 +691,9 @@ import { transactionsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -673,7 +709,7 @@ async function run() {
         organizationId: "<id>",
         isTestData: false,
       },
-      type: "ARCHIVE",
+      transactionTypeEnum: "ARCHIVE",
     },
   });
   if (res.ok) {
@@ -698,16 +734,16 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead](../../models/transactionread.md)\>**
+**Promise\<[v1.TransactionRead](../../models/v1/transactionread.md)\>**
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| errors.ErrorResponse                                          | 400, 401                                                      | application/json                                              |
-| errors.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| errors.ErrorResponse                                          | 500                                                           | application/json                                              |
-| errors.SDKDefaultError                                        | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                | Status Code                                               | Content Type                                              |
+| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| v1.ErrorResponse                                          | 400, 401                                                  | application/json                                          |
+| v1.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                       | application/json                                          |
+| v1.ErrorResponse                                          | 500                                                       | application/json                                          |
+| errors.SDKDefaultError                                    | 4XX, 5XX                                                  | \*/\*                                                     |
 
 ## archiveTransactionByIdV1TransactionsArchivePost
 
@@ -720,7 +756,9 @@ Archive transactions by transaction id
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -746,7 +784,9 @@ import { transactionsArchiveTransactionByIdV1TransactionsArchivePost } from "@ki
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -780,10 +820,10 @@ run();
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## getByExternalId
 
@@ -797,7 +837,9 @@ Retrieves a specific transaction based on its external ID.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -823,7 +865,9 @@ import { transactionsGetByExternalId } from "@kintsugi-tax/tax-platform-sdk/func
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -853,16 +897,16 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead](../../models/transactionread.md)\>**
+**Promise\<[v1.TransactionRead](../../models/v1/transactionread.md)\>**
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| errors.ErrorResponse                                          | 401, 404                                                      | application/json                                              |
-| errors.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| errors.ErrorResponse                                          | 500                                                           | application/json                                              |
-| errors.SDKDefaultError                                        | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                | Status Code                                               | Content Type                                              |
+| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| v1.ErrorResponse                                          | 401, 404                                                  | application/json                                          |
+| v1.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                       | application/json                                          |
+| v1.ErrorResponse                                          | 500                                                       | application/json                                          |
+| errors.SDKDefaultError                                    | 4XX, 5XX                                                  | \*/\*                                                     |
 
 ## getByFilingId
 
@@ -875,7 +919,9 @@ Retrieve transactions by filing ID.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -901,7 +947,9 @@ import { transactionsGetByFilingId } from "@kintsugi-tax/tax-platform-sdk/funcs/
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -931,16 +979,16 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead[]](../../models/.md)\>**
+**Promise\<[v1.TransactionRead[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| errors.ErrorResponse                                          | 401                                                           | application/json                                              |
-| errors.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| errors.ErrorResponse                                          | 500                                                           | application/json                                              |
-| errors.SDKDefaultError                                        | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                | Status Code                                               | Content Type                                              |
+| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| v1.ErrorResponse                                          | 401                                                       | application/json                                          |
+| v1.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                       | application/json                                          |
+| v1.ErrorResponse                                          | 500                                                       | application/json                                          |
+| errors.SDKDefaultError                                    | 4XX, 5XX                                                  | \*/\*                                                     |
 
 ## createCreditNote
 
@@ -953,7 +1001,9 @@ Create a new credit note for a specific transaction. Idempotent on ``(organizati
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -966,7 +1016,7 @@ async function run() {
       status: "PENDING",
       description: "Refund for damaged product",
       totalAmount: 50,
-      currency: "USD",
+      currencyEnum: "USD",
       transactionItems: [
         {
           externalId: "ITEM-1",
@@ -996,7 +1046,9 @@ import { transactionsCreateCreditNote } from "@kintsugi-tax/tax-platform-sdk/fun
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1009,7 +1061,7 @@ async function run() {
       status: "PENDING",
       description: "Refund for damaged product",
       totalAmount: 50,
-      currency: "USD",
+      currencyEnum: "USD",
       transactionItems: [
         {
           externalId: "ITEM-1",
@@ -1043,14 +1095,14 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead](../../models/transactionread.md)\>**
+**Promise\<[v1.TransactionRead](../../models/v1/transactionread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## updateCreditNote
 
@@ -1063,7 +1115,9 @@ Update an existing credit note for a specific transaction.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1076,7 +1130,7 @@ async function run() {
       date: new Date("2023-07-25T11:01:44.924Z"),
       status: "CANCELLED",
       totalAmount: 0,
-      currency: "SPL",
+      currencyEnum: "SPL",
       transactionItems: [
         {
           externalId: "<id>",
@@ -1106,7 +1160,9 @@ import { transactionsUpdateCreditNote } from "@kintsugi-tax/tax-platform-sdk/fun
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1119,7 +1175,7 @@ async function run() {
       date: new Date("2023-07-25T11:01:44.924Z"),
       status: "CANCELLED",
       totalAmount: 0,
-      currency: "SPL",
+      currencyEnum: "SPL",
       transactionItems: [
         {
           externalId: "<id>",
@@ -1157,10 +1213,10 @@ run();
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## getById
 
@@ -1174,7 +1230,9 @@ The Get Transaction By Id API retrieves detailed information
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1200,7 +1258,9 @@ import { transactionsGetById } from "@kintsugi-tax/tax-platform-sdk/funcs/transa
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1230,16 +1290,16 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead](../../models/transactionread.md)\>**
+**Promise\<[v1.TransactionRead](../../models/v1/transactionread.md)\>**
 
 ### Errors
 
-| Error Type                                                    | Status Code                                                   | Content Type                                                  |
-| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
-| errors.ErrorResponse                                          | 401, 404                                                      | application/json                                              |
-| errors.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                           | application/json                                              |
-| errors.ErrorResponse                                          | 500                                                           | application/json                                              |
-| errors.SDKDefaultError                                        | 4XX, 5XX                                                      | \*/\*                                                         |
+| Error Type                                                | Status Code                                               | Content Type                                              |
+| --------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| v1.ErrorResponse                                          | 401, 404                                                  | application/json                                          |
+| v1.BackendSrcTransactionsResponsesValidationErrorResponse | 422                                                       | application/json                                          |
+| v1.ErrorResponse                                          | 500                                                       | application/json                                          |
+| errors.SDKDefaultError                                    | 4XX, 5XX                                                  | \*/\*                                                     |
 
 ## update
 
@@ -1252,7 +1312,9 @@ Update a specific transaction by its ID.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1265,7 +1327,7 @@ async function run() {
       date: new Date("2025-04-02T17:36:59.814Z"),
       addresses: [
         {
-          type: "BILL_TO",
+          addressType: "BILL_TO",
         },
       ],
       transactionItems: [
@@ -1275,7 +1337,7 @@ async function run() {
           externalProductId: "1186DUMMYITEM",
         },
       ],
-      customer: {},
+      customerUpdate: {},
     },
   });
 
@@ -1296,7 +1358,9 @@ import { transactionsUpdate } from "@kintsugi-tax/tax-platform-sdk/funcs/transac
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1309,7 +1373,7 @@ async function run() {
       date: new Date("2025-04-02T17:36:59.814Z"),
       addresses: [
         {
-          type: "BILL_TO",
+          addressType: "BILL_TO",
         },
       ],
       transactionItems: [
@@ -1319,7 +1383,7 @@ async function run() {
           externalProductId: "1186DUMMYITEM",
         },
       ],
-      customer: {},
+      customerUpdate: {},
     },
   });
   if (res.ok) {
@@ -1344,14 +1408,14 @@ run();
 
 ### Response
 
-**Promise\<[models.TransactionRead](../../models/transactionread.md)\>**
+**Promise\<[v1.TransactionRead](../../models/v1/transactionread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## setTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost
 
@@ -1364,7 +1428,9 @@ Mark or unmark a transaction as tax-only. SALE becomes TAX_COLLECTION; credit no
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1393,7 +1459,9 @@ import { transactionsSetTransactionTaxOnlyV1TransactionsTransactionIdTaxOnlyPost
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1430,7 +1498,7 @@ run();
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |

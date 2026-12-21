@@ -251,7 +251,14 @@ export function resolveGlobalSecurity(
       {
         fieldName: "X-API-KEY",
         type: "apiKey:header",
-        value: security?.apiKeyHeader,
+        value: security?.v1APIKeyHeader,
+      },
+    ],
+    [
+      {
+        fieldName: "Api-Key",
+        type: "apiKey:header",
+        value: security?.tenantedAPIKeyHeader,
       },
     ],
   ];

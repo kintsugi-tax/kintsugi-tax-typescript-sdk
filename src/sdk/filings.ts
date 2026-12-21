@@ -10,8 +10,8 @@ import { filingsGetByRegistrationId } from "../funcs/filingsGetByRegistrationId.
 import { filingsGetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet } from "../funcs/filingsGetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet.js";
 import { filingsList } from "../funcs/filingsList.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class Filings extends ClientSDK {
@@ -26,7 +26,7 @@ export class Filings extends ClientSDK {
   async list(
     request: operations.GetFilingsV1FilingsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.PageFilingRead> {
+  ): Promise<v1.PageFilingRead> {
     return unwrapAsync(filingsList(
       this,
       request,
@@ -44,7 +44,7 @@ export class Filings extends ClientSDK {
     request:
       operations.CreateBackFilingRequestV1FilingsBackFilingRequestPostRequest,
     options?: RequestOptions,
-  ): Promise<models.BackFilingRequestCreateResponse> {
+  ): Promise<v1.BackFilingRequestCreateResponse> {
     return unwrapAsync(
       filingsCreateBackFilingRequestV1FilingsBackFilingRequestPost(
         this,
@@ -64,7 +64,7 @@ export class Filings extends ClientSDK {
     request:
       operations.GetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGetRequest,
     options?: RequestOptions,
-  ): Promise<models.BackFilingRequestOptionsResponse> {
+  ): Promise<v1.BackFilingRequestOptionsResponse> {
     return unwrapAsync(
       filingsGetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet(
         this,
@@ -84,7 +84,7 @@ export class Filings extends ClientSDK {
     request:
       operations.GetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGetRequest,
     options?: RequestOptions,
-  ): Promise<models.BackFilingTermsRead> {
+  ): Promise<v1.BackFilingTermsRead> {
     return unwrapAsync(
       filingsGetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet(
         this,
@@ -108,7 +108,7 @@ export class Filings extends ClientSDK {
     request:
       operations.GetFilingsByRegistrationIdV1FilingsRegistrationRegistrationIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.PageFilingRead> {
+  ): Promise<v1.PageFilingRead> {
     return unwrapAsync(filingsGetByRegistrationId(
       this,
       request,
@@ -126,7 +126,7 @@ export class Filings extends ClientSDK {
   async get(
     request: operations.GetFilingByIdV1FilingsFilingIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.FilingDetailsRead> {
+  ): Promise<v1.FilingDetailsRead> {
     return unwrapAsync(filingsGet(
       this,
       request,
@@ -143,7 +143,7 @@ export class Filings extends ClientSDK {
   async approveFilingV1FilingsFilingIdApprovePut(
     request: operations.ApproveFilingV1FilingsFilingIdApprovePutRequest,
     options?: RequestOptions,
-  ): Promise<models.FilingRead> {
+  ): Promise<v1.FilingRead> {
     return unwrapAsync(filingsApproveFilingV1FilingsFilingIdApprovePut(
       this,
       request,

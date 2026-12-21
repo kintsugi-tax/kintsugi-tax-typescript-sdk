@@ -11,7 +11,7 @@ let value: UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest = {
   xOrganizationId: "org_12345",
   physicalNexusUpdate: {
     startDate: new RFCDate("2024-10-03"),
-    category: "EMPLOYEES_AGENTS_CONTRACTORS",
+    physicalNexusCategory: "EMPLOYEES_AGENTS_CONTRACTORS",
   },
 };
 ```
@@ -22,4 +22,4 @@ let value: UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest = {
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `physicalNexusId`                                                                      | *string*                                                                               | :heavy_check_mark:                                                                     | The unique identifier of the physical<br/>                                nexus to update. |                                                                                        |
 | `xOrganizationId`                                                                      | *string*                                                                               | :heavy_check_mark:                                                                     | The unique identifier for the organization making the request                          | org_12345                                                                              |
-| `physicalNexusUpdate`                                                                  | [models.PhysicalNexusUpdate](../../models/physicalnexusupdate.md)                      | :heavy_check_mark:                                                                     | N/A                                                                                    |                                                                                        |
+| `physicalNexusUpdate`                                                                  | [v1.PhysicalNexusUpdate](../../models/v1/physicalnexusupdate.md)                       | :heavy_check_mark:                                                                     | N/A                                                                                    |                                                                                        |

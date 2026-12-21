@@ -7,14 +7,14 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
 export type CreateCustomerV1CustomersPostRequest = {
   /**
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  customerCreate: models.CustomerCreate;
+  customerCreate: v1.CustomerCreate;
 };
 
 /** @internal */
@@ -25,7 +25,7 @@ export const CreateCustomerV1CustomersPostRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "x-organization-id": z.nullable(z.string()),
-    CustomerCreate: models.CustomerCreate$inboundSchema,
+    CustomerCreate: v1.CustomerCreate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "x-organization-id": "xOrganizationId",
@@ -36,7 +36,7 @@ export const CreateCustomerV1CustomersPostRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateCustomerV1CustomersPostRequest$Outbound = {
   "x-organization-id": string | null;
-  CustomerCreate: models.CustomerCreate$Outbound;
+  CustomerCreate: v1.CustomerCreate$Outbound;
 };
 
 /** @internal */
@@ -47,7 +47,7 @@ export const CreateCustomerV1CustomersPostRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOrganizationId: z.nullable(z.string()),
-    customerCreate: models.CustomerCreate$outboundSchema,
+    customerCreate: v1.CustomerCreate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOrganizationId: "x-organization-id",

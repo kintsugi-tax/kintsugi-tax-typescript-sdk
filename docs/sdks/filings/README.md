@@ -26,7 +26,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -65,7 +67,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -107,16 +111,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PageFilingRead](../../models/pagefilingread.md)\>**
+**Promise\<[v1.PageFilingRead](../../models/v1/pagefilingread.md)\>**
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| errors.ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| errors.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| errors.ErrorResponse                                     | 500                                                      | application/json                                         |
-| errors.SDKDefaultError                                   | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                           | Status Code                                          | Content Type                                         |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| v1.ErrorResponse                                     | 401, 404                                             | application/json                                     |
+| v1.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                  | application/json                                     |
+| v1.ErrorResponse                                     | 500                                                  | application/json                                     |
+| errors.SDKDefaultError                               | 4XX, 5XX                                             | \*/\*                                                |
 
 ## createBackFilingRequestV1FilingsBackFilingRequestPost
 
@@ -130,7 +134,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -169,7 +175,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -211,14 +219,14 @@ run();
 
 ### Response
 
-**Promise\<[models.BackFilingRequestCreateResponse](../../models/backfilingrequestcreateresponse.md)\>**
+**Promise\<[v1.BackFilingRequestCreateResponse](../../models/v1/backfilingrequestcreateresponse.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## getBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet
 
@@ -231,7 +239,9 @@ Eligible US registrations and periods for a customer back-filing request.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -256,7 +266,9 @@ import { filingsGetBackFilingRequestOptionsV1FilingsBackFilingRequestOptionsGet 
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -285,14 +297,14 @@ run();
 
 ### Response
 
-**Promise\<[models.BackFilingRequestOptionsResponse](../../models/backfilingrequestoptionsresponse.md)\>**
+**Promise\<[v1.BackFilingRequestOptionsResponse](../../models/v1/backfilingrequestoptionsresponse.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## getCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet
 
@@ -305,7 +317,9 @@ Current back filing terms shown before BACK_FILING approval.
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -330,7 +344,9 @@ import { filingsGetCurrentBackFilingTermsV1FilingsBackFilingTermsCurrentGet } fr
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -359,14 +375,14 @@ run();
 
 ### Response
 
-**Promise\<[models.BackFilingTermsRead](../../models/backfilingtermsread.md)\>**
+**Promise\<[v1.BackFilingTermsRead](../../models/v1/backfilingtermsread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## getByRegistrationId
 
@@ -383,7 +399,9 @@ The Get Filings By Registration ID API
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -409,7 +427,9 @@ import { filingsGetByRegistrationId } from "@kintsugi-tax/tax-platform-sdk/funcs
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -439,16 +459,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PageFilingRead](../../models/pagefilingread.md)\>**
+**Promise\<[v1.PageFilingRead](../../models/v1/pagefilingread.md)\>**
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| errors.ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| errors.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| errors.ErrorResponse                                     | 500                                                      | application/json                                         |
-| errors.SDKDefaultError                                   | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                           | Status Code                                          | Content Type                                         |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| v1.ErrorResponse                                     | 401, 404                                             | application/json                                     |
+| v1.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                  | application/json                                     |
+| v1.ErrorResponse                                     | 500                                                  | application/json                                     |
+| errors.SDKDefaultError                               | 4XX, 5XX                                             | \*/\*                                                |
 
 ## get
 
@@ -462,7 +482,9 @@ This API retrieves detailed information about a specific
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -488,7 +510,9 @@ import { filingsGet } from "@kintsugi-tax/tax-platform-sdk/funcs/filingsGet.js";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -518,16 +542,16 @@ run();
 
 ### Response
 
-**Promise\<[models.FilingDetailsRead](../../models/filingdetailsread.md)\>**
+**Promise\<[v1.FilingDetailsRead](../../models/v1/filingdetailsread.md)\>**
 
 ### Errors
 
-| Error Type                                               | Status Code                                              | Content Type                                             |
-| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| errors.ErrorResponse                                     | 401, 404                                                 | application/json                                         |
-| errors.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                      | application/json                                         |
-| errors.ErrorResponse                                     | 500                                                      | application/json                                         |
-| errors.SDKDefaultError                                   | 4XX, 5XX                                                 | \*/\*                                                    |
+| Error Type                                           | Status Code                                          | Content Type                                         |
+| ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| v1.ErrorResponse                                     | 401, 404                                             | application/json                                     |
+| v1.BackendSrcFilingsResponsesValidationErrorResponse | 422                                                  | application/json                                     |
+| v1.ErrorResponse                                     | 500                                                  | application/json                                     |
+| errors.SDKDefaultError                               | 4XX, 5XX                                             | \*/\*                                                |
 
 ## approveFilingV1FilingsFilingIdApprovePut
 
@@ -540,7 +564,9 @@ Approve a specific filing by its ID. Returns 409 while the filing is being recal
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -566,7 +592,9 @@ import { filingsApproveFilingV1FilingsFilingIdApprovePut } from "@kintsugi-tax/t
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -596,12 +624,12 @@ run();
 
 ### Response
 
-**Promise\<[models.FilingRead](../../models/filingread.md)\>**
+**Promise\<[v1.FilingRead](../../models/v1/filingread.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.ErrorResponse       | 409                        | application/json           |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.ErrorResponse       | 409                    | application/json       |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |

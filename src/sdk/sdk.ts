@@ -12,6 +12,7 @@ import { Nexus } from "./nexus.js";
 import { Products } from "./products.js";
 import { Registrations } from "./registrations.js";
 import { TaxEstimation } from "./taxestimation.js";
+import { Tenanted } from "./tenanted.js";
 import { Transactions } from "./transactions.js";
 
 export class SDK extends ClientSDK {
@@ -65,5 +66,10 @@ export class SDK extends ClientSDK {
   private _transactions?: Transactions;
   get transactions(): Transactions {
     return (this._transactions ??= new Transactions(this._options));
+  }
+
+  private _tenanted?: Tenanted;
+  get tenanted(): Tenanted {
+    return (this._tenanted ??= new Tenanted(this._options));
   }
 }

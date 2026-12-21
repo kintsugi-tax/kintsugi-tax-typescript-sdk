@@ -7,9 +7,9 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
+import * as v1 from "../v1/index.js";
 
-export type Product = models.ProductUpdateV2 | models.ProductUpdate;
+export type Product = v1.ProductUpdateV2 | v1.ProductUpdate;
 
 export type UpdateProductV1ProductsProductIdPutRequest = {
   /**
@@ -20,21 +20,18 @@ export type UpdateProductV1ProductsProductIdPutRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  requestBody: models.ProductUpdateV2 | models.ProductUpdate;
+  requestBody: v1.ProductUpdateV2 | v1.ProductUpdate;
 };
 
 /** @internal */
 export const Product$inboundSchema: z.ZodType<Product, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
-    z.union([
-      models.ProductUpdateV2$inboundSchema,
-      models.ProductUpdate$inboundSchema,
-    ])
+    z.union([v1.ProductUpdateV2$inboundSchema, v1.ProductUpdate$inboundSchema])
   );
 /** @internal */
 export type Product$Outbound =
-  | models.ProductUpdateV2$Outbound
-  | models.ProductUpdate$Outbound;
+  | v1.ProductUpdateV2$Outbound
+  | v1.ProductUpdate$Outbound;
 
 /** @internal */
 export const Product$outboundSchema: z.ZodType<
@@ -42,10 +39,7 @@ export const Product$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   Product
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([
-    models.ProductUpdateV2$outboundSchema,
-    models.ProductUpdate$outboundSchema,
-  ])
+  z.union([v1.ProductUpdateV2$outboundSchema, v1.ProductUpdate$outboundSchema])
 );
 
 export function productToJSON(product: Product): string {
@@ -69,8 +63,8 @@ export const UpdateProductV1ProductsProductIdPutRequest$inboundSchema:
         product_id: z.string(),
         "x-organization-id": z.nullable(z.string()),
         RequestBody: z.union([
-          models.ProductUpdateV2$inboundSchema,
-          models.ProductUpdate$inboundSchema,
+          v1.ProductUpdateV2$inboundSchema,
+          v1.ProductUpdate$inboundSchema,
         ]),
       }).transform((v) => {
         return remap$(v, {
@@ -84,7 +78,7 @@ export const UpdateProductV1ProductsProductIdPutRequest$inboundSchema:
 export type UpdateProductV1ProductsProductIdPutRequest$Outbound = {
   product_id: string;
   "x-organization-id": string | null;
-  RequestBody: models.ProductUpdateV2$Outbound | models.ProductUpdate$Outbound;
+  RequestBody: v1.ProductUpdateV2$Outbound | v1.ProductUpdate$Outbound;
 };
 
 /** @internal */
@@ -98,8 +92,8 @@ export const UpdateProductV1ProductsProductIdPutRequest$outboundSchema:
       productId: z.string(),
       xOrganizationId: z.nullable(z.string()),
       requestBody: z.union([
-        models.ProductUpdateV2$outboundSchema,
-        models.ProductUpdate$outboundSchema,
+        v1.ProductUpdateV2$outboundSchema,
+        v1.ProductUpdate$outboundSchema,
       ]),
     }).transform((v) => {
       return remap$(v, {

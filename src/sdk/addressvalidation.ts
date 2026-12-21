@@ -5,8 +5,8 @@
 import { addressValidationSearch } from "../funcs/addressValidationSearch.js";
 import { addressValidationSuggest } from "../funcs/addressValidationSuggest.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class AddressValidation extends ClientSDK {
@@ -20,9 +20,9 @@ export class AddressValidation extends ClientSDK {
    *     The API also adds additional fields, such as county, when possible.
    */
   async search(
-    request: models.AddressBase,
+    request: v1.AddressBase,
     options?: RequestOptions,
-  ): Promise<Array<models.AddressSearchResponse>> {
+  ): Promise<Array<v1.AddressSearchResponse>> {
     return unwrapAsync(addressValidationSearch(
       this,
       request,

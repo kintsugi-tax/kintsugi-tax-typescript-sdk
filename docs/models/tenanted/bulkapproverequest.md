@@ -1,0 +1,27 @@
+# BulkApproveRequest
+
+Selects partially-approved products to approve, by id or by filter.
+
+## Example Usage
+
+```typescript
+import { BulkApproveRequest } from "@kintsugi-tax/tax-platform-sdk/models/tenanted";
+
+let value: BulkApproveRequest = {
+  productIds: [
+    "prod_1",
+    "prod_2",
+  ],
+  filters: {
+    productSubcategory: "General Clothing",
+    source: "SHOPIFY",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                                                                | Type                                                                                                                                                                                                                                                 | Required                                                                                                                                                                                                                                             | Description                                                                                                                                                                                                                                          | Example                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `productIds`                                                                                                                                                                                                                                         | *string*[]                                                                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                   | Explicit product ids to approve (at most 100). Mutually exclusive with filters; provide exactly one of the two. An id that is not partially-approved, not found, or in an organization you cannot access is counted in skippedCount, never approved. | [<br/>"prod_1",<br/>"prod_2"<br/>]                                                                                                                                                                                                                   |
+| `filters`                                                                                                                                                                                                                                            | [tenanted.BulkApproveFilters](../../models/tenanted/bulkapprovefilters.md)                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                   | Attribute filters selecting which partially-approved products to approve. Mutually exclusive with productIds; provide exactly one of the two.                                                                                                        |                                                                                                                                                                                                                                                      |

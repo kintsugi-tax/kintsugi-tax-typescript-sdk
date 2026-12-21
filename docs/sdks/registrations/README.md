@@ -29,7 +29,9 @@ The Get Registrations API retrieves a
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -54,7 +56,9 @@ import { registrationsGet } from "@kintsugi-tax/tax-platform-sdk/funcs/registrat
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -83,16 +87,16 @@ run();
 
 ### Response
 
-**Promise\<[models.PageRegistrationReadWithPassword](../../models/pageregistrationreadwithpassword.md)\>**
+**Promise\<[v1.PageRegistrationReadWithPassword](../../models/v1/pageregistrationreadwithpassword.md)\>**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 404                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| v1.ErrorResponse                                           | 401, 404                                                   | application/json                                           |
+| v1.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                        | application/json                                           |
+| v1.ErrorResponse                                           | 500                                                        | application/json                                           |
+| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
 
 ## create
 
@@ -106,7 +110,9 @@ The Create Registration API allows users to create a new registration
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -138,7 +144,9 @@ import { registrationsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/regist
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -170,7 +178,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -183,14 +193,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "AL",
       stateName: "Alabama",
       filingFrequency: "MONTHLY",
       username: "alabama_user",
       amountFees: 100,
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      alabamaFields: {
+        alabamaRegistrationType: "SALES_TAX",
         businessName: "Acme Corp",
         signOnId: "acme_sign_on",
         accessCode: "abc123",
@@ -219,7 +229,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -232,14 +244,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "AL",
       stateName: "Alabama",
       filingFrequency: "MONTHLY",
       username: "alabama_user",
       amountFees: 100,
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      alabamaFields: {
+        alabamaRegistrationType: "SALES_TAX",
         businessName: "Acme Corp",
         signOnId: "acme_sign_on",
         accessCode: "abc123",
@@ -266,7 +278,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -276,11 +290,11 @@ async function run() {
       registrationImportType: "REGULAR",
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "BT",
+      countryCodeEnum: "BT",
       stateCode: "<value>",
       stateName: "<value>",
-      jurisdictionSpecificFields: {
-        registrationType: "REMOTE_SELLER",
+      arkansasFields: {
+        arkansasRegistrationType: "REMOTE_SELLER",
         businessName: "<value>",
         arAccountId: "<id>",
         zipCode: "86037",
@@ -307,7 +321,9 @@ import { registrationsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/regist
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -317,11 +333,11 @@ async function run() {
       registrationImportType: "REGULAR",
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "BT",
+      countryCodeEnum: "BT",
       stateCode: "<value>",
       stateName: "<value>",
-      jurisdictionSpecificFields: {
-        registrationType: "REMOTE_SELLER",
+      arkansasFields: {
+        arkansasRegistrationType: "REMOTE_SELLER",
         businessName: "<value>",
         arAccountId: "<id>",
         zipCode: "86037",
@@ -348,7 +364,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -361,15 +379,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "AR",
       stateName: "Arkansas",
       filingFrequency: "MONTHLY",
       username: "atap_user",
       amountFees: 100,
       passwordPlainText: "atap_password",
-      jurisdictionSpecificFields: {
-        registrationType: "REMOTE_SELLER",
+      arkansasFields: {
+        arkansasRegistrationType: "REMOTE_SELLER",
         businessName: "Acme Corp",
         arAccountId: "AR-123456789",
         zipCode: "72201",
@@ -397,7 +415,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -410,15 +430,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "AR",
       stateName: "Arkansas",
       filingFrequency: "MONTHLY",
       username: "atap_user",
       amountFees: 100,
       passwordPlainText: "atap_password",
-      jurisdictionSpecificFields: {
-        registrationType: "REMOTE_SELLER",
+      arkansasFields: {
+        arkansasRegistrationType: "REMOTE_SELLER",
         businessName: "Acme Corp",
         arAccountId: "AR-123456789",
         zipCode: "72201",
@@ -445,7 +465,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -458,15 +480,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "CA",
       stateName: "California",
       filingFrequency: "MONTHLY",
       username: "cdtfa_user",
       amountFees: 100,
       passwordPlainText: "cdtfa_password",
-      jurisdictionSpecificFields: {
-        registrationType: "REMOTE_SELLER",
+      californiaFields: {
+        californiaRegistrationType: "REMOTE_SELLER",
         mfaCompleted: true,
         businessName: "Acme Corp",
         salesTaxId: "CA-1234567890",
@@ -493,7 +515,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -506,15 +530,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "CA",
       stateName: "California",
       filingFrequency: "MONTHLY",
       username: "cdtfa_user",
       amountFees: 100,
       passwordPlainText: "cdtfa_password",
-      jurisdictionSpecificFields: {
-        registrationType: "REMOTE_SELLER",
+      californiaFields: {
+        californiaRegistrationType: "REMOTE_SELLER",
         mfaCompleted: true,
         businessName: "Acme Corp",
         salesTaxId: "CA-1234567890",
@@ -540,7 +564,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -553,15 +579,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "CT",
       stateName: "Connecticut",
       filingFrequency: "MONTHLY",
       username: "ct_user",
       amountFees: 100,
       passwordPlainText: "ct_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      connecticutFields: {
+        connecticutRegistrationType: "SALES_TAX",
         businessName: "Test Connecticut Biz",
         ctTaxRegistrationNumber: "CT-REG-999",
         registrationId: "REG-123456",
@@ -589,7 +615,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -602,15 +630,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "CT",
       stateName: "Connecticut",
       filingFrequency: "MONTHLY",
       username: "ct_user",
       amountFees: 100,
       passwordPlainText: "ct_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      connecticutFields: {
+        connecticutRegistrationType: "SALES_TAX",
         businessName: "Test Connecticut Biz",
         ctTaxRegistrationNumber: "CT-REG-999",
         registrationId: "REG-123456",
@@ -637,7 +665,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -650,16 +680,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "DC",
       stateName: "District of Columbia",
       filingFrequency: "MONTHLY",
       username: "mytax_dc_user",
       amountFees: 100,
       passwordPlainText: "mytax_dc_password",
-      jurisdictionSpecificFields: {
+      districtOfColumbiaFields: {
         mfaCompleted: true,
-        registrationType: "SALES_AND_USE_TAX",
+        districtOfColumbiaRegistrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp District of Columbia",
         dcStateTaxId: "123456789012",
         thirdPartyAccessEnabled: true,
@@ -685,7 +715,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -698,16 +730,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "DC",
       stateName: "District of Columbia",
       filingFrequency: "MONTHLY",
       username: "mytax_dc_user",
       amountFees: 100,
       passwordPlainText: "mytax_dc_password",
-      jurisdictionSpecificFields: {
+      districtOfColumbiaFields: {
         mfaCompleted: true,
-        registrationType: "SALES_AND_USE_TAX",
+        districtOfColumbiaRegistrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp District of Columbia",
         dcStateTaxId: "123456789012",
         thirdPartyAccessEnabled: true,
@@ -732,7 +764,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -745,7 +779,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "FL",
       stateName: "Florida",
       filingFrequency: "MONTHLY",
@@ -779,7 +813,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -792,7 +828,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "FL",
       stateName: "Florida",
       filingFrequency: "MONTHLY",
@@ -825,7 +861,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -838,15 +876,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "GA",
       stateName: "Georgia",
       filingFrequency: "MONTHLY",
       username: "gtc_user",
       amountFees: 100,
       passwordPlainText: "gtc_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      georgiaFields: {
+        georgiaRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Georgia",
         salesTaxId: "GA-ST-12345",
@@ -874,7 +912,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -887,15 +927,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "GA",
       stateName: "Georgia",
       filingFrequency: "MONTHLY",
       username: "gtc_user",
       amountFees: 100,
       passwordPlainText: "gtc_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      georgiaFields: {
+        georgiaRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Georgia",
         salesTaxId: "GA-ST-12345",
@@ -922,7 +962,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -935,7 +977,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "HI",
       stateName: "Hawaii",
       filingFrequency: "MONTHLY",
@@ -972,7 +1014,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -985,7 +1029,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "HI",
       stateName: "Hawaii",
       filingFrequency: "MONTHLY",
@@ -1021,7 +1065,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1034,15 +1080,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "ID",
       stateName: "Idaho",
       filingFrequency: "MONTHLY",
       username: "idaho_user",
       amountFees: 100,
       passwordPlainText: "idaho_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      idahoFields: {
+        idahoRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Idaho",
         salesTaxId: "ID-ST-12345",
@@ -1069,7 +1115,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1082,15 +1130,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "ID",
       stateName: "Idaho",
       filingFrequency: "MONTHLY",
       username: "idaho_user",
       amountFees: 100,
       passwordPlainText: "idaho_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      idahoFields: {
+        idahoRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Idaho",
         salesTaxId: "ID-ST-12345",
@@ -1116,7 +1164,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1129,15 +1179,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "IL",
       stateName: "Illinois",
       filingFrequency: "MONTHLY",
       username: "illinois_user",
       amountFees: 100,
       passwordPlainText: "illinois_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_AND_USE_TAX",
+      illinoisFields: {
+        illinoisRegistrationType: "SALES_AND_USE_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Illinois",
         illinoisAccountId: "IL-9876543210",
@@ -1168,7 +1218,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1181,15 +1233,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "IL",
       stateName: "Illinois",
       filingFrequency: "MONTHLY",
       username: "illinois_user",
       amountFees: 100,
       passwordPlainText: "illinois_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_AND_USE_TAX",
+      illinoisFields: {
+        illinoisRegistrationType: "SALES_AND_USE_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Illinois",
         illinoisAccountId: "IL-9876543210",
@@ -1219,7 +1271,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1232,14 +1286,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "IN",
       stateName: "Indiana",
       filingFrequency: "MONTHLY",
       username: "indiana_user",
       amountFees: 100,
       passwordPlainText: "indiana_password",
-      jurisdictionSpecificFields: {
+      indianaFields: {
         mfaCompleted: true,
         registrationType: "SALES_TAX",
         businessName: "Acme Corp Indiana",
@@ -1269,7 +1323,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1282,14 +1338,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "IN",
       stateName: "Indiana",
       filingFrequency: "MONTHLY",
       username: "indiana_user",
       amountFees: 100,
       passwordPlainText: "indiana_password",
-      jurisdictionSpecificFields: {
+      indianaFields: {
         mfaCompleted: true,
         registrationType: "SALES_TAX",
         businessName: "Acme Corp Indiana",
@@ -1318,7 +1374,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1331,18 +1389,18 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "IA",
       stateName: "Iowa",
       filingFrequency: "MONTHLY",
       username: "iowa_user",
       amountFees: 100,
       passwordPlainText: "iowa_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      iowaFields: {
+        iowaRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Iowa",
-        iaAccountType: "SALES_TAX_LICENSE",
+        iowaAccountType: "SALES_TAX_LICENSE",
         iaStateTaxPermitNumber: "IA-PERMIT-123",
         idrNumber: "1234567890",
       },
@@ -1367,7 +1425,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1380,18 +1440,18 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "IA",
       stateName: "Iowa",
       filingFrequency: "MONTHLY",
       username: "iowa_user",
       amountFees: 100,
       passwordPlainText: "iowa_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      iowaFields: {
+        iowaRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Iowa",
-        iaAccountType: "SALES_TAX_LICENSE",
+        iowaAccountType: "SALES_TAX_LICENSE",
         iaStateTaxPermitNumber: "IA-PERMIT-123",
         idrNumber: "1234567890",
       },
@@ -1415,7 +1475,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1428,15 +1490,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "KS",
       stateName: "Kansas",
       filingFrequency: "MONTHLY",
       username: "kansas_user",
       amountFees: 100,
       passwordPlainText: "kansas_password",
-      jurisdictionSpecificFields: {
-        registrationType: "RETAILERS_SALES_TAX",
+      kansasFields: {
+        kansasRegistrationType: "RETAILERS_SALES_TAX",
         businessName: "Acme Corp Kansas",
         ksStateTaxId: "KS-TAX-001",
         accessCode: "ks-access-secret",
@@ -1463,7 +1525,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1476,15 +1540,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "KS",
       stateName: "Kansas",
       filingFrequency: "MONTHLY",
       username: "kansas_user",
       amountFees: 100,
       passwordPlainText: "kansas_password",
-      jurisdictionSpecificFields: {
-        registrationType: "RETAILERS_SALES_TAX",
+      kansasFields: {
+        kansasRegistrationType: "RETAILERS_SALES_TAX",
         businessName: "Acme Corp Kansas",
         ksStateTaxId: "KS-TAX-001",
         accessCode: "ks-access-secret",
@@ -1510,7 +1574,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1523,7 +1589,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "KY",
       stateName: "Kentucky",
       filingFrequency: "MONTHLY",
@@ -1559,7 +1625,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1572,7 +1640,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "KY",
       stateName: "Kentucky",
       filingFrequency: "MONTHLY",
@@ -1607,7 +1675,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1620,7 +1690,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TX",
       stateName: "Texas",
       filingFrequency: "MONTHLY",
@@ -1648,7 +1718,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1661,7 +1733,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TX",
       stateName: "Texas",
       filingFrequency: "MONTHLY",
@@ -1688,7 +1760,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1701,7 +1775,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "LA",
       stateName: "Louisiana",
       filingFrequency: "MONTHLY",
@@ -1740,7 +1814,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1753,7 +1829,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "LA",
       stateName: "Louisiana",
       filingFrequency: "MONTHLY",
@@ -1791,7 +1867,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1804,14 +1882,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "ME",
       stateName: "Maine",
       filingFrequency: "MONTHLY",
       username: "maine_user",
       amountFees: 100,
       passwordPlainText: "maine_password",
-      jurisdictionSpecificFields: {
+      maineFields: {
         mfaCompleted: true,
         registrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Maine",
@@ -1838,7 +1916,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1851,14 +1931,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "ME",
       stateName: "Maine",
       filingFrequency: "MONTHLY",
       username: "maine_user",
       amountFees: 100,
       passwordPlainText: "maine_password",
-      jurisdictionSpecificFields: {
+      maineFields: {
         mfaCompleted: true,
         registrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Maine",
@@ -1884,7 +1964,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1897,7 +1979,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MD",
       stateName: "Maryland",
       filingFrequency: "MONTHLY",
@@ -1932,7 +2014,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1945,7 +2029,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MD",
       stateName: "Maryland",
       filingFrequency: "MONTHLY",
@@ -1979,7 +2063,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -1992,15 +2078,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MA",
       stateName: "Massachusetts",
       filingFrequency: "MONTHLY",
       username: "massachusetts_user",
       amountFees: 100,
       passwordPlainText: "massachusetts_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      massachusettsFields: {
+        massachusettsRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Massachusetts",
         maStateAccountId: "MA-ACCT-001",
         mfaCompleted: true,
@@ -2027,7 +2113,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2040,15 +2128,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MA",
       stateName: "Massachusetts",
       filingFrequency: "MONTHLY",
       username: "massachusetts_user",
       amountFees: 100,
       passwordPlainText: "massachusetts_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      massachusettsFields: {
+        massachusettsRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Massachusetts",
         maStateAccountId: "MA-ACCT-001",
         mfaCompleted: true,
@@ -2074,7 +2162,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2087,15 +2177,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MI",
       stateName: "Michigan",
       filingFrequency: "MONTHLY",
       username: "michigan_user",
       amountFees: 100,
       passwordPlainText: "michigan_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      michiganFields: {
+        michiganRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Michigan",
         miStateTaxId: "MI-ACCT-001",
         thirdPartyAccessEnabled: true,
@@ -2121,7 +2211,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2134,15 +2226,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MI",
       stateName: "Michigan",
       filingFrequency: "MONTHLY",
       username: "michigan_user",
       amountFees: 100,
       passwordPlainText: "michigan_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      michiganFields: {
+        michiganRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Michigan",
         miStateTaxId: "MI-ACCT-001",
         thirdPartyAccessEnabled: true,
@@ -2167,7 +2259,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2180,14 +2274,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MN",
       stateName: "Minnesota",
       filingFrequency: "MONTHLY",
       username: "minnesota_user",
       amountFees: 100,
       passwordPlainText: "minnesota_password",
-      jurisdictionSpecificFields: {
+      minnesotaFields: {
         mfaCompleted: true,
         registrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Minnesota",
@@ -2214,7 +2308,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2227,14 +2323,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MN",
       stateName: "Minnesota",
       filingFrequency: "MONTHLY",
       username: "minnesota_user",
       amountFees: 100,
       passwordPlainText: "minnesota_password",
-      jurisdictionSpecificFields: {
+      minnesotaFields: {
         mfaCompleted: true,
         registrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Minnesota",
@@ -2260,7 +2356,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2273,19 +2371,19 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MS",
       stateName: "Mississippi",
       filingFrequency: "MONTHLY",
       username: "mississippi_user",
       amountFees: 100,
       passwordPlainText: "mississippi_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_AND_USE_TAX",
+      mississippiFields: {
+        mississippiRegistrationType: "SALES_AND_USE_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Mississippi",
         msStateTaxId: "12345678",
-        msAccountType: "SALES_TAX_LICENSE",
+        mississippiAccountType: "SALES_TAX_LICENSE",
         letterId: "LTR-MS-001",
         thirdPartyAccessEnabled: false,
       },
@@ -2310,7 +2408,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2323,19 +2423,19 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MS",
       stateName: "Mississippi",
       filingFrequency: "MONTHLY",
       username: "mississippi_user",
       amountFees: 100,
       passwordPlainText: "mississippi_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_AND_USE_TAX",
+      mississippiFields: {
+        mississippiRegistrationType: "SALES_AND_USE_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Mississippi",
         msStateTaxId: "12345678",
-        msAccountType: "SALES_TAX_LICENSE",
+        mississippiAccountType: "SALES_TAX_LICENSE",
         letterId: "LTR-MS-001",
         thirdPartyAccessEnabled: false,
       },
@@ -2359,7 +2459,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2372,15 +2474,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MO",
       stateName: "Missouri",
       filingFrequency: "MONTHLY",
       username: "missouri_user",
       amountFees: 100,
       passwordPlainText: "missouri_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      missouriFields: {
+        missouriRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Missouri",
         moStateTaxId: "MO-ACCT-001",
         thirdPartyAccessEnabled: true,
@@ -2406,7 +2508,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2419,15 +2523,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "MO",
       stateName: "Missouri",
       filingFrequency: "MONTHLY",
       username: "missouri_user",
       amountFees: 100,
       passwordPlainText: "missouri_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      missouriFields: {
+        missouriRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Missouri",
         moStateTaxId: "MO-ACCT-001",
         thirdPartyAccessEnabled: true,
@@ -2452,7 +2556,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2465,15 +2571,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NE",
       stateName: "Nebraska",
       filingFrequency: "MONTHLY",
       username: "nebraska_user",
       amountFees: 100,
       passwordPlainText: "nebraska_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      nebraskaFields: {
+        nebraskaRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Nebraska",
         neUserId: "12345678",
@@ -2500,7 +2606,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2513,15 +2621,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NE",
       stateName: "Nebraska",
       filingFrequency: "MONTHLY",
       username: "nebraska_user",
       amountFees: 100,
       passwordPlainText: "nebraska_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      nebraskaFields: {
+        nebraskaRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Nebraska",
         neUserId: "12345678",
@@ -2547,7 +2655,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2560,7 +2670,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NV",
       stateName: "Nevada",
       filingFrequency: "MONTHLY",
@@ -2594,7 +2704,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2607,7 +2719,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NV",
       stateName: "Nevada",
       filingFrequency: "MONTHLY",
@@ -2640,7 +2752,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2653,7 +2767,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TX",
       stateName: "Texas",
       filingFrequency: "MONTHLY",
@@ -2681,7 +2795,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2694,7 +2810,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TX",
       stateName: "Texas",
       filingFrequency: "MONTHLY",
@@ -2720,7 +2836,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2730,7 +2848,7 @@ async function run() {
       registrationImportType: "REGULAR",
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "<value>",
       stateName: "<value>",
       jurisdictionSpecificFields: {
@@ -2759,7 +2877,9 @@ import { registrationsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/regist
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2769,7 +2889,7 @@ async function run() {
       registrationImportType: "REGULAR",
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "<value>",
       stateName: "<value>",
       jurisdictionSpecificFields: {
@@ -2798,7 +2918,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2811,7 +2933,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NM",
       stateName: "New Mexico",
       filingFrequency: "MONTHLY",
@@ -2845,7 +2967,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2858,7 +2982,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NM",
       stateName: "New Mexico",
       filingFrequency: "MONTHLY",
@@ -2891,7 +3015,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2904,7 +3030,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NY",
       stateName: "New York",
       filingFrequency: "MONTHLY",
@@ -2937,7 +3063,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2950,7 +3078,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NY",
       stateName: "New York",
       filingFrequency: "MONTHLY",
@@ -2982,7 +3110,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -2995,7 +3125,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NC",
       stateName: "North Carolina",
       filingFrequency: "MONTHLY",
@@ -3031,7 +3161,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3044,7 +3176,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "NC",
       stateName: "North Carolina",
       filingFrequency: "MONTHLY",
@@ -3079,7 +3211,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3092,7 +3226,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "ND",
       stateName: "North Dakota",
       filingFrequency: "MONTHLY",
@@ -3127,7 +3261,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3140,7 +3276,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "ND",
       stateName: "North Dakota",
       filingFrequency: "MONTHLY",
@@ -3174,7 +3310,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3187,7 +3325,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "OH",
       stateName: "Ohio",
       filingFrequency: "MONTHLY",
@@ -3222,7 +3360,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3235,7 +3375,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "OH",
       stateName: "Ohio",
       filingFrequency: "MONTHLY",
@@ -3269,7 +3409,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3282,7 +3424,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "OK",
       stateName: "Oklahoma",
       filingFrequency: "MONTHLY",
@@ -3317,7 +3459,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3330,7 +3474,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "OK",
       stateName: "Oklahoma",
       filingFrequency: "MONTHLY",
@@ -3364,7 +3508,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3377,7 +3523,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "PA",
       stateName: "Pennsylvania",
       filingFrequency: "MONTHLY",
@@ -3418,7 +3564,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3431,7 +3579,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "PA",
       stateName: "Pennsylvania",
       filingFrequency: "MONTHLY",
@@ -3471,7 +3619,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3484,7 +3634,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "RI",
       stateName: "Rhode Island",
       filingFrequency: "MONTHLY",
@@ -3520,7 +3670,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3533,7 +3685,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "RI",
       stateName: "Rhode Island",
       filingFrequency: "MONTHLY",
@@ -3568,7 +3720,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3581,7 +3735,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "SC",
       stateName: "South Carolina",
       filingFrequency: "MONTHLY",
@@ -3617,7 +3771,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3630,7 +3786,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "SC",
       stateName: "South Carolina",
       filingFrequency: "MONTHLY",
@@ -3665,7 +3821,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3678,7 +3836,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "SD",
       stateName: "South Dakota",
       filingFrequency: "MONTHLY",
@@ -3711,7 +3869,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3724,7 +3884,7 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "SD",
       stateName: "South Dakota",
       filingFrequency: "MONTHLY",
@@ -3756,7 +3916,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3769,15 +3931,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TN",
       stateName: "Tennessee",
       filingFrequency: "MONTHLY",
       username: "tennessee_user",
       amountFees: 100,
       passwordPlainText: "tennessee_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      tennesseeFields: {
+        tennesseeRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Tennessee",
         tnStateTaxId: "TN-ACCT-001",
@@ -3805,7 +3967,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3818,15 +3982,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TN",
       stateName: "Tennessee",
       filingFrequency: "MONTHLY",
       username: "tennessee_user",
       amountFees: 100,
       passwordPlainText: "tennessee_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      tennesseeFields: {
+        tennesseeRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Tennessee",
         tnStateTaxId: "TN-ACCT-001",
@@ -3853,7 +4017,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3866,15 +4032,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TX",
       stateName: "Texas",
       filingFrequency: "MONTHLY",
       username: "texas_user",
       amountFees: 100,
       passwordPlainText: "texas_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      texasFields: {
+        texasRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Texas",
         texasTaxpayerNumber: "12345678901",
@@ -3903,7 +4069,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3916,15 +4084,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "TX",
       stateName: "Texas",
       filingFrequency: "MONTHLY",
       username: "texas_user",
       amountFees: 100,
       passwordPlainText: "texas_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      texasFields: {
+        texasRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Texas",
         texasTaxpayerNumber: "12345678901",
@@ -3952,7 +4120,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -3965,15 +4135,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "UT",
       stateName: "Utah",
       filingFrequency: "MONTHLY",
       username: "utah_user",
       amountFees: 100,
       passwordPlainText: "utah_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      utahFields: {
+        utahRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Utah",
         utStateTaxId: "UT-9876543210",
@@ -4000,7 +4170,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4013,15 +4185,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "UT",
       stateName: "Utah",
       filingFrequency: "MONTHLY",
       username: "utah_user",
       amountFees: 100,
       passwordPlainText: "utah_password",
-      jurisdictionSpecificFields: {
-        registrationType: "SALES_TAX",
+      utahFields: {
+        utahRegistrationType: "SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Utah",
         utStateTaxId: "UT-9876543210",
@@ -4047,7 +4219,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4060,16 +4234,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "VT",
       stateName: "Vermont",
       filingFrequency: "MONTHLY",
       username: "vermont_user",
       amountFees: 100,
       passwordPlainText: "vermont_password",
-      jurisdictionSpecificFields: {
+      vermontFields: {
         mfaCompleted: true,
-        registrationType: "SALES_TAX",
+        vermontRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Vermont",
         vtStateTaxId: "SUT-12345678",
         thirdPartyAccessEnabled: true,
@@ -4095,7 +4269,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4108,16 +4284,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "VT",
       stateName: "Vermont",
       filingFrequency: "MONTHLY",
       username: "vermont_user",
       amountFees: 100,
       passwordPlainText: "vermont_password",
-      jurisdictionSpecificFields: {
+      vermontFields: {
         mfaCompleted: true,
-        registrationType: "SALES_TAX",
+        vermontRegistrationType: "SALES_TAX",
         businessName: "Acme Corp Vermont",
         vtStateTaxId: "SUT-12345678",
         thirdPartyAccessEnabled: true,
@@ -4142,7 +4318,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4155,15 +4333,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "VA",
       stateName: "Virginia",
       filingFrequency: "MONTHLY",
       username: "virginia_user",
       amountFees: 100,
       passwordPlainText: "virginia_password",
-      jurisdictionSpecificFields: {
-        registrationType: "RETAIL_SALES_TAX",
+      virginiaFields: {
+        virginiaRegistrationType: "RETAIL_SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Virginia",
         vaStateTaxId: "54-9876543",
@@ -4190,7 +4368,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4203,15 +4383,15 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "VA",
       stateName: "Virginia",
       filingFrequency: "MONTHLY",
       username: "virginia_user",
       amountFees: 100,
       passwordPlainText: "virginia_password",
-      jurisdictionSpecificFields: {
-        registrationType: "RETAIL_SALES_TAX",
+      virginiaFields: {
+        virginiaRegistrationType: "RETAIL_SALES_TAX",
         mfaCompleted: true,
         businessName: "Acme Corp Virginia",
         vaStateTaxId: "54-9876543",
@@ -4237,7 +4417,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4250,14 +4432,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WA",
       stateName: "Washington",
       filingFrequency: "MONTHLY",
       username: "washington_user",
       amountFees: 100,
       passwordPlainText: "washington_password",
-      jurisdictionSpecificFields: {
+      washingtonFields: {
         mfaCompleted: true,
         registrationType: "EXCISE_TAX",
         businessName: "Acme Corp Washington",
@@ -4287,7 +4469,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4300,14 +4484,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WA",
       stateName: "Washington",
       filingFrequency: "MONTHLY",
       username: "washington_user",
       amountFees: 100,
       passwordPlainText: "washington_password",
-      jurisdictionSpecificFields: {
+      washingtonFields: {
         mfaCompleted: true,
         registrationType: "EXCISE_TAX",
         businessName: "Acme Corp Washington",
@@ -4336,7 +4520,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4349,16 +4535,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WV",
       stateName: "West Virginia",
       filingFrequency: "MONTHLY",
       username: "west_virginia_user",
       amountFees: 100,
       passwordPlainText: "west_virginia_password",
-      jurisdictionSpecificFields: {
+      westVirginiaFields: {
         mfaCompleted: true,
-        registrationType: "SALES_AND_USE_TAX",
+        westVirginiaRegistrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp West Virginia",
         wvStateTaxId: "WV-12345678",
         thirdPartyAccessEnabled: true,
@@ -4384,7 +4570,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4397,16 +4585,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WV",
       stateName: "West Virginia",
       filingFrequency: "MONTHLY",
       username: "west_virginia_user",
       amountFees: 100,
       passwordPlainText: "west_virginia_password",
-      jurisdictionSpecificFields: {
+      westVirginiaFields: {
         mfaCompleted: true,
-        registrationType: "SALES_AND_USE_TAX",
+        westVirginiaRegistrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp West Virginia",
         wvStateTaxId: "WV-12345678",
         thirdPartyAccessEnabled: true,
@@ -4431,7 +4619,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4444,16 +4634,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WI",
       stateName: "Wisconsin",
       filingFrequency: "MONTHLY",
       username: "wisconsin_user",
       amountFees: 100,
       passwordPlainText: "wisconsin_password",
-      jurisdictionSpecificFields: {
+      wisconsinFields: {
         mfaCompleted: true,
-        registrationType: "SALES_AND_USE_TAX",
+        wisconsinRegistrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Wisconsin",
         wiStateTaxId: "WI-12345678",
         thirdPartyAccessEnabled: true,
@@ -4479,7 +4669,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4492,16 +4684,16 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WI",
       stateName: "Wisconsin",
       filingFrequency: "MONTHLY",
       username: "wisconsin_user",
       amountFees: 100,
       passwordPlainText: "wisconsin_password",
-      jurisdictionSpecificFields: {
+      wisconsinFields: {
         mfaCompleted: true,
-        registrationType: "SALES_AND_USE_TAX",
+        wisconsinRegistrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Wisconsin",
         wiStateTaxId: "WI-12345678",
         thirdPartyAccessEnabled: true,
@@ -4526,7 +4718,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4539,14 +4733,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WY",
       stateName: "Wyoming",
       filingFrequency: "MONTHLY",
       username: "wyoming_user",
       amountFees: 100,
       passwordPlainText: "wyoming_password",
-      jurisdictionSpecificFields: {
+      wyomingFields: {
         registrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Wyoming",
         wyStateTaxId: "WY-ACCT-001",
@@ -4573,7 +4767,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4586,14 +4782,14 @@ async function run() {
       autoRegistered: true,
       doNotFile: false,
       isPreCollecting: false,
-      countryCode: "US",
+      countryCodeEnum: "US",
       stateCode: "WY",
       stateName: "Wyoming",
       filingFrequency: "MONTHLY",
       username: "wyoming_user",
       amountFees: 100,
       passwordPlainText: "wyoming_password",
-      jurisdictionSpecificFields: {
+      wyomingFields: {
         registrationType: "SALES_AND_USE_TAX",
         businessName: "Acme Corp Wyoming",
         wyStateTaxId: "WY-ACCT-001",
@@ -4618,7 +4814,9 @@ run();
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4649,7 +4847,9 @@ import { registrationsCreate } from "@kintsugi-tax/tax-platform-sdk/funcs/regist
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4684,16 +4884,16 @@ run();
 
 ### Response
 
-**Promise\<[models.RegistrationRead](../../models/registrationread.md)\>**
+**Promise\<[v1.RegistrationRead](../../models/v1/registrationread.md)\>**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 409                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| v1.ErrorResponse                                           | 401, 409                                                   | application/json                                           |
+| v1.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                        | application/json                                           |
+| v1.ErrorResponse                                           | 500                                                        | application/json                                           |
+| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
 
 ## getJurisdictionSpecificFieldsV1RegistrationsJurisdictionSpecificFieldsGet
 
@@ -4706,7 +4906,9 @@ Returns the JSON Schema and UI metadata for a state-specific registration form, 
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4735,7 +4937,9 @@ import {
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4766,14 +4970,14 @@ run();
 
 ### Response
 
-**Promise\<[models.CustomerJurisdictionSpecificFieldsResponse](../../models/customerjurisdictionspecificfieldsresponse.md)\>**
+**Promise\<[v1.CustomerJurisdictionSpecificFieldsResponse](../../models/v1/customerjurisdictionspecificfieldsresponse.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## listRegistrationJurisdictionsV1RegistrationsJurisdictionsGet
 
@@ -4786,7 +4990,9 @@ Distinct registration jurisdictions (country + state) for filter dropdowns. Non-
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4811,7 +5017,9 @@ import { registrationsListRegistrationJurisdictionsV1RegistrationsJurisdictionsG
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4840,14 +5048,14 @@ run();
 
 ### Response
 
-**Promise\<[models.RegistrationJurisdictionOptionRead[]](../../models/.md)\>**
+**Promise\<[v1.RegistrationJurisdictionOptionRead[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## getById
 
@@ -4861,7 +5069,9 @@ The Get Registration By ID API retrieves a single registration record
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4887,7 +5097,9 @@ import { registrationsGetById } from "@kintsugi-tax/tax-platform-sdk/funcs/regis
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4917,16 +5129,16 @@ run();
 
 ### Response
 
-**Promise\<[models.RegistrationRead](../../models/registrationread.md)\>**
+**Promise\<[v1.RegistrationRead](../../models/v1/registrationread.md)\>**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 403                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| v1.ErrorResponse                                           | 401, 403                                                   | application/json                                           |
+| v1.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                        | application/json                                           |
+| v1.ErrorResponse                                           | 500                                                        | application/json                                           |
+| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
 
 ## update
 
@@ -4951,7 +5163,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -4992,7 +5206,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5036,16 +5252,16 @@ run();
 
 ### Response
 
-**Promise\<[models.RegistrationRead](../../models/registrationread.md)\>**
+**Promise\<[v1.RegistrationRead](../../models/v1/registrationread.md)\>**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401, 403                                                       | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| v1.ErrorResponse                                           | 401, 403                                                   | application/json                                           |
+| v1.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                        | application/json                                           |
+| v1.ErrorResponse                                           | 500                                                        | application/json                                           |
+| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
 
 ## uploadRegistrationAttachmentV1RegistrationsRegistrationIdAttachmentsPost
 
@@ -5059,7 +5275,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { openAsBlob } from "node:fs";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5091,7 +5309,9 @@ import { openAsBlob } from "node:fs";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5124,14 +5344,14 @@ run();
 
 ### Response
 
-**Promise\<[models.Attachment](../../models/attachment.md)\>**
+**Promise\<[v1.Attachment](../../models/v1/attachment.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |
 
 ## deregister
 
@@ -5146,7 +5366,9 @@ import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5155,7 +5377,7 @@ async function run() {
     xOrganizationId: "org_12345",
     deregisterRegistrationRequest: {
       closureDate: new RFCDate("2026-01-04"),
-      reason: "CLOSING_NEXUS_IN_STATE",
+      deregistrationReasonEnum: "CLOSING_NEXUS_IN_STATE",
       finalReturnAcknowledged: true,
     },
   });
@@ -5178,7 +5400,9 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5187,7 +5411,7 @@ async function run() {
     xOrganizationId: "org_12345",
     deregisterRegistrationRequest: {
       closureDate: new RFCDate("2026-01-04"),
-      reason: "CLOSING_NEXUS_IN_STATE",
+      deregistrationReasonEnum: "CLOSING_NEXUS_IN_STATE",
       finalReturnAcknowledged: true,
     },
   });
@@ -5213,16 +5437,16 @@ run();
 
 ### Response
 
-**Promise\<[models.RegistrationRead](../../models/registrationread.md)\>**
+**Promise\<[v1.RegistrationRead](../../models/v1/registrationread.md)\>**
 
 ### Errors
 
-| Error Type                                                     | Status Code                                                    | Content Type                                                   |
-| -------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| errors.ErrorResponse                                           | 401                                                            | application/json                                               |
-| errors.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                            | application/json                                               |
-| errors.ErrorResponse                                           | 500                                                            | application/json                                               |
-| errors.SDKDefaultError                                         | 4XX, 5XX                                                       | \*/\*                                                          |
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| v1.ErrorResponse                                           | 401                                                        | application/json                                           |
+| v1.BackendSrcRegistrationsResponsesValidationErrorResponse | 422                                                        | application/json                                           |
+| v1.ErrorResponse                                           | 500                                                        | application/json                                           |
+| errors.SDKDefaultError                                     | 4XX, 5XX                                                   | \*/\*                                                      |
 
 ## getOssCountriesForRegistrationV1RegistrationsRegistrationIdOssCountriesGet
 
@@ -5236,7 +5460,9 @@ Get all OSS countries for a specific registration. This endpoint returns
 import { SDK } from "@kintsugi-tax/tax-platform-sdk";
 
 const sdk = new SDK({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5264,7 +5490,9 @@ import {
 // Use `SDKCore` for best tree-shaking performance.
 // You can create one instance of it to use across an application.
 const sdk = new SDKCore({
-  apiKeyHeader: "<YOUR_API_KEY_HERE>",
+  security: {
+    v1APIKeyHeader: "<YOUR_API_KEY_HERE>",
+  },
 });
 
 async function run() {
@@ -5294,11 +5522,11 @@ run();
 
 ### Response
 
-**Promise\<[models.OssRegistrationCountryRead[]](../../models/.md)\>**
+**Promise\<[v1.OssRegistrationCountryRead[]](../../models/.md)\>**
 
 ### Errors
 
-| Error Type                 | Status Code                | Content Type               |
-| -------------------------- | -------------------------- | -------------------------- |
-| errors.HTTPValidationError | 422                        | application/json           |
-| errors.SDKDefaultError     | 4XX, 5XX                   | \*/\*                      |
+| Error Type             | Status Code            | Content Type           |
+| ---------------------- | ---------------------- | ---------------------- |
+| v1.HTTPValidationError | 422                    | application/json       |
+| errors.SDKDefaultError | 4XX, 5XX               | \*/\*                  |

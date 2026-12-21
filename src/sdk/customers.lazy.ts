@@ -3,8 +3,8 @@
  */
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
+import * as v1 from "../models/v1/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -146,7 +146,7 @@ export class Customers extends ClientSDK {
   async list(
     request: operations.GetCustomersV1Request,
     options?: RequestOptions,
-  ): Promise<models.PageCustomerRead> {
+  ): Promise<v1.PageCustomerRead> {
     return unwrapAsync(customersList(
       this,
       request,
@@ -164,7 +164,7 @@ export class Customers extends ClientSDK {
   async create(
     request: operations.CreateCustomerV1CustomersPostRequest,
     options?: RequestOptions,
-  ): Promise<models.CustomerRead> {
+  ): Promise<v1.CustomerRead> {
     return unwrapAsync(customersCreate(
       this,
       request,
@@ -184,7 +184,7 @@ export class Customers extends ClientSDK {
     request:
       operations.GetCustomerByExternalIdV1CustomersExternalExternalIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.CustomerRead> {
+  ): Promise<v1.CustomerRead> {
     return unwrapAsync(customersGetByExternalId(
       this,
       request,
@@ -203,7 +203,7 @@ export class Customers extends ClientSDK {
   async get(
     request: operations.GetCustomerByIdV1CustomersCustomerIdGetRequest,
     options?: RequestOptions,
-  ): Promise<models.CustomerRead> {
+  ): Promise<v1.CustomerRead> {
     return unwrapAsync(customersGet(
       this,
       request,
@@ -222,7 +222,7 @@ export class Customers extends ClientSDK {
   async update(
     request: operations.UpdateCustomerV1CustomersCustomerIdPutRequest,
     options?: RequestOptions,
-  ): Promise<models.CustomerRead> {
+  ): Promise<v1.CustomerRead> {
     return unwrapAsync(customersUpdate(
       this,
       request,
@@ -260,7 +260,7 @@ export class Customers extends ClientSDK {
     request:
       operations.CreateTransactionByCustomerIdV1CustomersCustomerIdTransactionsPostRequest,
     options?: RequestOptions,
-  ): Promise<models.TransactionRead> {
+  ): Promise<v1.TransactionRead> {
     return unwrapAsync(customersCreateTransaction(
       this,
       request,
