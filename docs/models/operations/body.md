@@ -48,6 +48,7 @@ const value: tenanted.RegistrationRegisterRequest = {
   registrationImportType: "DIRECT_REQUEST",
   countryCode: "US",
   stateCode: "CA",
+  locality: "DELTA",
   registrationDate: new RFCDate("2026-01-01"),
   registrationEmail: "tax@example.com",
 };

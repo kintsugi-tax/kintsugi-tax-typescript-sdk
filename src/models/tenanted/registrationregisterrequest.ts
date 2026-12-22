@@ -40,6 +40,14 @@ export type RegistrationRegisterRequest = {
    */
   publicTaxTypeEnum?: PublicTaxTypeEnum | undefined;
   /**
+   * Code of the home rule city to register with, such as `DELTA`. Omit it to register statewide. With managed registrations, a city with no matching nexus is a 400 `invalid_request` and never falls back to the statewide registration.
+   */
+  locality?: string | null | undefined;
+  /**
+   * The organization's tax ID, such as a VAT number. `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. Blank is ignored. Not saved if the request joins an existing registration. A refused request may still have saved it.
+   */
+  taxId?: string | null | undefined;
+  /**
    * How often returns should be filed. Omit it and Kintsugi records UNKNOWN until the jurisdiction assigns one.
    */
   filingFrequency?: PublicFilingFrequencyEnum | null | undefined;
@@ -92,6 +100,8 @@ export const RegistrationRegisterRequest$inboundSchema: z.ZodType<
     countryCode: z.string(),
     stateCode: z.nullable(z.string()).optional(),
     taxType: PublicTaxTypeEnum$inboundSchema.optional(),
+    locality: z.nullable(z.string()).optional(),
+    taxId: z.nullable(z.string()).optional(),
     filingFrequency: z.nullable(PublicFilingFrequencyEnum$inboundSchema)
       .optional(),
     isApproaching: z.boolean().default(false),
@@ -116,6 +126,8 @@ export type RegistrationRegisterRequest$Outbound = {
   countryCode: string;
   stateCode?: string | null | undefined;
   taxType?: string | undefined;
+  locality?: string | null | undefined;
+  taxId?: string | null | undefined;
   filingFrequency?: string | null | undefined;
   isApproaching: boolean;
   vda: boolean;
@@ -139,6 +151,8 @@ export const RegistrationRegisterRequest$outboundSchema: z.ZodType<
     countryCode: z.string(),
     stateCode: z.nullable(z.string()).optional(),
     publicTaxTypeEnum: PublicTaxTypeEnum$outboundSchema.optional(),
+    locality: z.nullable(z.string()).optional(),
+    taxId: z.nullable(z.string()).optional(),
     filingFrequency: z.nullable(PublicFilingFrequencyEnum$outboundSchema)
       .optional(),
     isApproaching: z.boolean().default(false),
