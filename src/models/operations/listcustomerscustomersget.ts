@@ -40,6 +40,10 @@ export type ListCustomersCustomersGetRequest = {
    */
   connectionIdQueryParameter?: string | null | undefined;
   /**
+   * Comma-separated tax id validation statuses (`processing`, `valid`, `invalid`, `unverified`, `unable_to_check`). Returns customers with a tax registration in any of them.
+   */
+  taxIdValidationStatus?: string | null | undefined;
+  /**
    * Maximum number of items to return.
    */
   limit?: number | undefined;
@@ -80,6 +84,7 @@ export const ListCustomersCustomersGetRequest$inboundSchema: z.ZodType<
     state: z.nullable(z.string()).optional(),
     source: z.nullable(z.string()).optional(),
     connectionIdQueryParameter: z.nullable(z.string()).optional(),
+    taxIdValidationStatus: z.nullable(z.string()).optional(),
     limit: z.number().int().default(50),
     cursor: z.nullable(z.string()).optional(),
     "Api-Version": z.string().default("2026-12-12").transform(v =>
@@ -108,6 +113,7 @@ export type ListCustomersCustomersGetRequest$Outbound = {
   state?: string | null | undefined;
   source?: string | null | undefined;
   connectionIdQueryParameter?: string | null | undefined;
+  taxIdValidationStatus?: string | null | undefined;
   limit: number;
   cursor?: string | null | undefined;
   "Api-Version": string;
@@ -131,6 +137,7 @@ export const ListCustomersCustomersGetRequest$outboundSchema: z.ZodType<
     state: z.nullable(z.string()).optional(),
     source: z.nullable(z.string()).optional(),
     connectionIdQueryParameter: z.nullable(z.string()).optional(),
+    taxIdValidationStatus: z.nullable(z.string()).optional(),
     limit: z.number().int().default(50),
     cursor: z.nullable(z.string()).optional(),
     apiVersion: z.instanceof(RFCDate).default(() => new RFCDate("2026-12-12"))

@@ -12,6 +12,11 @@ import {
   PublicCustomerTaxTypeEnum$inboundSchema,
   PublicCustomerTaxTypeEnum$outboundSchema,
 } from "./publiccustomertaxtypeenum.js";
+import {
+  PublicTaxIdValidationStatusEnum,
+  PublicTaxIdValidationStatusEnum$inboundSchema,
+  PublicTaxIdValidationStatusEnum$outboundSchema,
+} from "./publictaxidvalidationstatusenum.js";
 
 /**
  * A customer's tax registration.
@@ -37,6 +42,10 @@ export type CustomerTaxRegistration = {
    * Whether the tax id passed validation for its country and type. Derived by Kintsugi; not accepted on write.
    */
   isValid: boolean;
+  /**
+   * Where the tax id is in its check with the tax authority. `unable_to_check` means the authority could not answer. `null` when Kintsugi does not check this organization's tax ids, or has not started. It does not change tax.
+   */
+  validationStatus: PublicTaxIdValidationStatusEnum | null;
 };
 
 /** @internal */
@@ -51,6 +60,7 @@ export const CustomerTaxRegistration$inboundSchema: z.ZodType<
     taxType: PublicCustomerTaxTypeEnum$inboundSchema,
     taxId: z.string(),
     isValid: z.boolean(),
+    validationStatus: z.nullable(PublicTaxIdValidationStatusEnum$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "taxType": "publicCustomerTaxTypeEnum",
@@ -64,6 +74,7 @@ export type CustomerTaxRegistration$Outbound = {
   taxType: string;
   taxId: string;
   isValid: boolean;
+  validationStatus: string | null;
 };
 
 /** @internal */
@@ -78,6 +89,9 @@ export const CustomerTaxRegistration$outboundSchema: z.ZodType<
     publicCustomerTaxTypeEnum: PublicCustomerTaxTypeEnum$outboundSchema,
     taxId: z.string(),
     isValid: z.boolean(),
+    validationStatus: z.nullable(
+      PublicTaxIdValidationStatusEnum$outboundSchema,
+    ),
   }).transform((v) => {
     return remap$(v, {
       publicCustomerTaxTypeEnum: "taxType",

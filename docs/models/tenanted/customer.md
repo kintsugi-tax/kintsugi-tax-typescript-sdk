@@ -23,6 +23,7 @@ let value: Customer = {
       publicCustomerTaxTypeEnum: "rst",
       taxId: "<id>",
       isValid: false,
+      validationStatus: "valid",
     },
   ],
 };
