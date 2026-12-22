@@ -105,6 +105,7 @@ async function $do(
     "sort": payload?.sort,
     "source": payload?.source,
     "state": payload?.state,
+    "taxIdValidationStatus": payload?.taxIdValidationStatus,
   });
 
   const headers = new Headers(compactMap({

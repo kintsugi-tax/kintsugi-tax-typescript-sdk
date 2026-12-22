@@ -98,7 +98,7 @@ let value: BackFilingRequestResult = {
           },
           ossDestinations: [
             {
-              countryCode: "US",
+              countryCode: "DE",
               countryName: "<value>",
               taxableAmount: "10.00",
               vatRate: "0.082500000",
@@ -127,7 +127,7 @@ let value: BackFilingRequestResult = {
           },
           ossDestinations: [
             {
-              countryCode: "US",
+              countryCode: "DE",
               countryName: "<value>",
               taxableAmount: "10.00",
               vatRate: "0.082500000",

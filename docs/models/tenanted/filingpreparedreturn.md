@@ -34,7 +34,7 @@ let value: FilingPreparedReturn = {
     },
     ossDestinations: [
       {
-        countryCode: "US",
+        countryCode: "DE",
         countryName: "<value>",
         taxableAmount: "10.00",
         vatRate: "0.082500000",
@@ -63,7 +63,7 @@ let value: FilingPreparedReturn = {
     },
     ossDestinations: [
       {
-        countryCode: "US",
+        countryCode: "DE",
         countryName: "<value>",
         taxableAmount: "10.00",
         vatRate: "0.082500000",

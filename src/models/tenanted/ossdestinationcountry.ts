@@ -8,11 +8,11 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * VAT owed to one EU destination country.
+ * VAT owed to one EU destination country, or to one rate line of it on an IOSS return.
  */
 export type OssDestinationCountry = {
   /**
-   * ISO 3166-1 alpha-2 country code of the destination country, such as `US`, `CA` or `GB`.
+   * ISO 3166-1 alpha-2 country code of the EU destination country, such as `DE` or `FR`.
    */
   countryCode: string;
   /**

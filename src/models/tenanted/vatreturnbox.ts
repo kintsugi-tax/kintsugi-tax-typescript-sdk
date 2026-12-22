@@ -6,6 +6,11 @@ import * as z from "zod/v3";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  VatReturnBoxColumn,
+  VatReturnBoxColumn$inboundSchema,
+  VatReturnBoxColumn$outboundSchema,
+} from "./vatreturnboxcolumn.js";
 
 /**
  * One box on the VAT return form.
@@ -39,6 +44,14 @@ export type VatReturnBox = {
    * False when Kintsugi does not calculate this box. The box then shows 0.00; enter its value in the tax authority's portal.
    */
   calculated?: boolean | undefined;
+  /**
+   * Line of the return form this box sits on, so the amounts of one line can be shown together. Set only for the German return. Null for every other return.
+   */
+  lineNumber?: string | null | undefined;
+  /**
+   * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.
+   */
+  column?: VatReturnBoxColumn | null | undefined;
 };
 
 /** @internal */
@@ -55,6 +68,8 @@ export const VatReturnBox$inboundSchema: z.ZodType<
     sourceTransactionCount: z.number().int(),
     tooltip: z.nullable(z.string()).optional(),
     calculated: z.boolean().default(true),
+    lineNumber: z.nullable(z.string()).optional(),
+    column: z.nullable(VatReturnBoxColumn$inboundSchema).optional(),
   })
 );
 /** @internal */
@@ -66,6 +81,8 @@ export type VatReturnBox$Outbound = {
   sourceTransactionCount: number;
   tooltip?: string | null | undefined;
   calculated: boolean;
+  lineNumber?: string | null | undefined;
+  column?: string | null | undefined;
 };
 
 /** @internal */
@@ -82,6 +99,8 @@ export const VatReturnBox$outboundSchema: z.ZodType<
     sourceTransactionCount: z.number().int(),
     tooltip: z.nullable(z.string()).optional(),
     calculated: z.boolean().default(true),
+    lineNumber: z.nullable(z.string()).optional(),
+    column: z.nullable(VatReturnBoxColumn$outboundSchema).optional(),
   })
 );
 
