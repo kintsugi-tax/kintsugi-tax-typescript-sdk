@@ -33,7 +33,7 @@ export type ExemptionUpdate = {
    */
   endDate?: RFCDate | null | undefined;
   /**
-   * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace.
+   * Whether the exemption is claimed on the basis of resale. Omit to leave unchanged; send `true` or `false` to replace. Sending `true` on an ACTIVE exemption also marks the customer a reseller and makes their other active exemptions `wholesale`.
    */
   reseller?: boolean | undefined;
   /**

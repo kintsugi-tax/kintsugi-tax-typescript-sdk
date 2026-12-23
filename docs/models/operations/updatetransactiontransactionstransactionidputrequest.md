@@ -35,7 +35,7 @@ let value: UpdateTransactionTransactionsTransactionIdPutRequest = {
     ],
     source: "API",
     requiresExemption: {
-      publicExemptionTypeEnum: "partial",
+      publicExemptionTypeEnum: "mpu_blanket",
       startDate: new RFCDate("2026-01-01"),
       endDate: new RFCDate("2026-12-31"),
       countryCode: "US",
