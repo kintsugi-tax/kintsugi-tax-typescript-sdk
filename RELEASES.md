@@ -323,3 +323,13 @@ Based on:
 - [typescript v0.13.1] .
 ### Releases
 - [NPM v0.13.1] https://www.npmjs.com/package/@kintsugi-tax/tax-platform-sdk/v/0.13.1 - .
+
+## 2026-12-23 00:23:10
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.812.0 (2.968.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v0.13.2] .
+### Releases
+- [NPM v0.13.2] https://www.npmjs.com/package/@kintsugi-tax/tax-platform-sdk/v/0.13.2 - .

@@ -9,7 +9,7 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 let value: CreateExemptionV1ExemptionsPostRequest = {
   xOrganizationId: "org_12345",
   exemptionCreate: {
-    exemptionType: "reverse_charge",
+    exemptionType: "mpu_regular_long_term_purchase",
     startDate: new RFCDate("2025-08-31"),
     customerId: "<id>",
     fein: "<value>",

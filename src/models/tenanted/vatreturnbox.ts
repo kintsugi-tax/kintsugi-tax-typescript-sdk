@@ -52,6 +52,10 @@ export type VatReturnBox = {
    * Column of the line this box fills: `NET` for the net amount, or `VAT` for the right-hand column. That holds the VAT amount on a calculated line, or the entered value, such as a tick box, on a line the filer fills in. Set only for the German return, null for every other one.
    */
   column?: VatReturnBoxColumn | null | undefined;
+  /**
+   * Text this box holds instead of an amount, such as the year or month of a correction line on an IOSS return. The amount is then 0.00. Null for every other box.
+   */
+  valueText?: string | null | undefined;
 };
 
 /** @internal */
@@ -70,6 +74,7 @@ export const VatReturnBox$inboundSchema: z.ZodType<
     calculated: z.boolean().default(true),
     lineNumber: z.nullable(z.string()).optional(),
     column: z.nullable(VatReturnBoxColumn$inboundSchema).optional(),
+    valueText: z.nullable(z.string()).optional(),
   })
 );
 /** @internal */
@@ -83,6 +88,7 @@ export type VatReturnBox$Outbound = {
   calculated: boolean;
   lineNumber?: string | null | undefined;
   column?: string | null | undefined;
+  valueText?: string | null | undefined;
 };
 
 /** @internal */
@@ -101,6 +107,7 @@ export const VatReturnBox$outboundSchema: z.ZodType<
     calculated: z.boolean().default(true),
     lineNumber: z.nullable(z.string()).optional(),
     column: z.nullable(VatReturnBoxColumn$outboundSchema).optional(),
+    valueText: z.nullable(z.string()).optional(),
   })
 );
 
