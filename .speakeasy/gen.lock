@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: c3850712-337b-4121-95cc-c2e17a4391b9
 management:
-  docChecksum: 4916a58f447921442c045959c098f72c
+  docChecksum: 8384cc865e3a262d078731824bf25233
   docVersion: "2026-12-12"
   speakeasyVersion: 1.812.0
   generationVersion: 2.968.1
-  releaseVersion: 0.13.1
-  configChecksum: 7d47ff9f4498b213d5d20dfd266e6259
+  releaseVersion: 0.13.2
+  configChecksum: 932b6bb3619f0d7a4cfe446ec3ca477e
   repoURL: https://github.com/kintsugi-tax/kintsugi-tax-typescript-sdk.git
   repoSubDirectory: ./
   installationURL: https://github.com/kintsugi-tax/kintsugi-tax-typescript-sdk
   published: true
 persistentEdits:
-  generation_id: e3e7fad5-c331-4567-b8c4-94c282b49c26
-  pristine_commit_hash: ab495756d12c268097603c79814891fa7e11c277
-  pristine_tree_hash: 89b98a7e836c6e29fe3d4a9eeb756a5992fdaa98
+  generation_id: 3c454750-aa39-46ba-9a69-b750db9066f5
+  pristine_commit_hash: 925f81a90ad2efd87337dcca8e9062a2c6105c1c
+  pristine_tree_hash: dd08de3cae8c6ed7e9b1b0e58d70fc45d298484e
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -133,16 +133,16 @@ trackedFiles:
     pristine_git_object: 5a8a01ab5d27f746bf13de6c78510bfa57ad9fa0
   docs/models/operations/createexemptionexemptionspostrequest.md:
     id: 93e5ca49c373
-    last_write_checksum: sha1:a4fc7e16365397bd67693077768004a9405ccebb
-    pristine_git_object: ee7e14da23a239fb7da477ed3643639858d69413
+    last_write_checksum: sha1:325cff3e894dc6bd04f4ac3fc8728ef278c626d1
+    pristine_git_object: fd9c6b998f2bbdfba5112d426b4d517e2e07f456
   docs/models/operations/createexemptionrequestexemptionrequestspostrequest.md:
     id: 8e7bf5349291
     last_write_checksum: sha1:b281bcef0a88eb77f42b8645bdcb11e0c9c2593f
     pristine_git_object: 3036b3f50f4fb933f3f7b0ca3009a51a9e8864ae
   docs/models/operations/createexemptionv1exemptionspostrequest.md:
     id: b52845c9225a
-    last_write_checksum: sha1:7cf1d052995fefa0d51121c29cf498b0a29f9dc4
-    pristine_git_object: 377983b06ce6c01fc01b5cb8d5e01a90a4804f2a
+    last_write_checksum: sha1:cf4da1aed4c17fa0c5c25e34db2242e30c89a0e3
+    pristine_git_object: 3ec4088d7cd7200bf480fd12eb5a43be6bf46b0b
   docs/models/operations/createphysicalnexusrequest.md:
     id: b8c8e54f2f26
     last_write_checksum: sha1:2e7422a3797ccb040d5b74d138645738928db7c2
@@ -625,8 +625,8 @@ trackedFiles:
     pristine_git_object: f8c45bb379c168e986406d92c9a7d2ed9813f3e8
   docs/models/operations/updatetransactiontransactionstransactionidputrequest.md:
     id: 74b094dcd5df
-    last_write_checksum: sha1:f78a12a167d8312c2c670b991296407f94b5f641
-    pristine_git_object: 97bd0d041e3601406f6198005374cf11ae3b579b
+    last_write_checksum: sha1:fcafd8cb1c42869c5c1ba6782a00f917bc0c46db
+    pristine_git_object: 3a45b579d74b460a42a7c66556da95d91a725950
   docs/models/operations/updatetransactionv1transactionstransactionidputrequest.md:
     id: b16e88940f98
     last_write_checksum: sha1:f019201a0ef747c76cc2589fe9b46f34d6c8fbb3
@@ -885,8 +885,8 @@ trackedFiles:
     pristine_git_object: 3ef01031b0095c9f79981596b6f56a657a05bed7
   docs/models/tenanted/exemption.md:
     id: 5203fef9a1ab
-    last_write_checksum: sha1:55e91dd7e5eaaaf84d0b9663d9a601043b5d02e1
-    pristine_git_object: b9f94516a4c458baee51c36faa4badbfe22f2907
+    last_write_checksum: sha1:9b1f0d41f4a328ee36339f6646add0e04b6560ee
+    pristine_git_object: 453cedd641a025dc24a654f91d30d0c83d0e92e5
   docs/models/tenanted/exemptioncertificate.md:
     id: 634e208e7bca
     last_write_checksum: sha1:d6b1a914aed11379d3f7608eab6ae8b47e00400a
@@ -897,8 +897,8 @@ trackedFiles:
     pristine_git_object: cf78fc5f5437e3a8f8d5ac4add9b41194c065bfc
   docs/models/tenanted/exemptioncreate.md:
     id: 1772241d7644
-    last_write_checksum: sha1:cef7e3ba77661a88426004f6ad1211cca39748c1
-    pristine_git_object: 1dfa2d84e218fbced701fdba6c2843fc9b549abc
+    last_write_checksum: sha1:b6705f77779938d91f57b067f69a322ca46e890d
+    pristine_git_object: 0970c87f4be343245a3be20a366750eb68498774
   docs/models/tenanted/exemptioncustomer.md:
     id: ffcf40bffac9
     last_write_checksum: sha1:53d58aa72dab74dd761dd500b055c44df31164bd
@@ -933,12 +933,12 @@ trackedFiles:
     pristine_git_object: 805e656cfc5606e0f0650c262516dda6e3969045
   docs/models/tenanted/exemptionspec.md:
     id: e6c7ffabfe2d
-    last_write_checksum: sha1:27981152c4cc841d97fef48365a72530336433c8
-    pristine_git_object: 0bbb4f47acff3bdad85027777e5a37d24e462a5f
+    last_write_checksum: sha1:7c3852608d014ba35fca10a6a60a423b58c75b04
+    pristine_git_object: 019032bdabd15e9c2398df8a5dff21ebc4ccbf77
   docs/models/tenanted/exemptionupdate.md:
     id: fc66cc12730f
-    last_write_checksum: sha1:69c69d7e99d6ad8ada97105bdb9da4833c0cc77c
-    pristine_git_object: 3f438ea156fe43f5ad4708e6e8173b2fc85576df
+    last_write_checksum: sha1:3a3341b978334a0a9f189ba01df380b6035a5b94
+    pristine_git_object: e9e850bf40a69eb78018e7949b0a63bdb96a56bc
   docs/models/tenanted/fielderror.md:
     id: 0e28c050b6e6
     last_write_checksum: sha1:d5efcc7caad180f78effcadf689a8908a963aa02
@@ -1069,8 +1069,8 @@ trackedFiles:
     pristine_git_object: fd0838b26658c6957e76e4a5f89c5d848e305315
   docs/models/tenanted/jurisdictionformmetadata.md:
     id: 71b04350d0f4
-    last_write_checksum: sha1:f1ffc6701897d07992be67ee9c22b2f8b7913dd7
-    pristine_git_object: 3f4a65a29b7fcda918e08e7567db96d15dc95bbc
+    last_write_checksum: sha1:cd2a1865884fcf21c55754e524a9cb5d072ce16a
+    pristine_git_object: 98acd788c378cc645be6863a4599a016b2152ba0
   docs/models/tenanted/jurisdictionspecificfields.md:
     id: c0b6f8172efa
     last_write_checksum: sha1:8521d51f1a11e09ded851ebc02172c04d8dea00d
@@ -1337,8 +1337,8 @@ trackedFiles:
     pristine_git_object: 16e8d6ec70193261ca425e7bf3e7ce779bd9fa2f
   docs/models/tenanted/publicestimateexemptionreasonenum.md:
     id: 993c54f7dc36
-    last_write_checksum: sha1:991c42444bf71d9705609f9b2656d968a2579c5b
-    pristine_git_object: 10ef9ca1314c574a3c8a02e89591a6ebab8e2638
+    last_write_checksum: sha1:74ea4f610caad1258be64cf6ec8e5b2ab697b674
+    pristine_git_object: 543bc5dddff9869b4b35a4128f9a3e21680c5368
   docs/models/tenanted/publicestimatetaxoutcomeenum.md:
     id: 47c7eac46879
     last_write_checksum: sha1:3bb0ed720b90ca2a117679f7b8237e9aec016ec9
@@ -1369,8 +1369,8 @@ trackedFiles:
     pristine_git_object: db72bb9f8cc098d41ef9343b9629ad12a456a10e
   docs/models/tenanted/publicexemptiontypeenum.md:
     id: 36bb7812b2a4
-    last_write_checksum: sha1:6a9dfd01cc353e5f2b49bbc39f370dfdd0ef06bf
-    pristine_git_object: fc6a37168bb71c384b7129ca168339554f6d1c2c
+    last_write_checksum: sha1:e5f43b2efdfffd55bcfa529a30871933a8b5f3d2
+    pristine_git_object: f8a60116a3fd0da46e023a3e07384717fdf140a1
   docs/models/tenanted/publicexemptionwritestatusenum.md:
     id: 123d3880ee91
     last_write_checksum: sha1:fc7bf4bfa2db0fbca9a06f6b5bfc5418ffec8b90
@@ -1649,8 +1649,8 @@ trackedFiles:
     pristine_git_object: 47f3d69297f4868aa3ad144c3531eac7a9a7f9bb
   docs/models/tenanted/taxestimateitem.md:
     id: ea684ccda7d4
-    last_write_checksum: sha1:c894397744d18b0cf05b850502df9f802aad05ca
-    pristine_git_object: 6dff3624871efdd4c24adb5c3b7e69bb331881c0
+    last_write_checksum: sha1:3d4263b2e5a2de11473ecc29e4ecfab231d388cb
+    pristine_git_object: 7ec1d08e21b08a485d48d8152260f17e4b5f5812
   docs/models/tenanted/taxestimateitemcreate.md:
     id: 76d689ba6902
     last_write_checksum: sha1:a3a89e254413274d77c8e684d5a333158a989057
@@ -1729,8 +1729,8 @@ trackedFiles:
     pristine_git_object: de9ed574f5a46805c9f78cdfe08774f88490b236
   docs/models/tenanted/transactionupdate.md:
     id: 6d57b857c1ec
-    last_write_checksum: sha1:2b71ce558567d7f35633105e3b1e45faf78f1fa8
-    pristine_git_object: 88d8db48bd78f87b11c1aff1910fb0b7fdab95ea
+    last_write_checksum: sha1:4e4e6c5b92e7f4575640133119bd7d7d0b7cb67a
+    pristine_git_object: 0872ba188aac6d88f9c0db6429a09ad417ae29be
   docs/models/tenanted/transactionupdatesource.md:
     id: 524ca7be175b
     last_write_checksum: sha1:bb2b95f2eec3d1c8248ab45170fb76b80d8065a6
@@ -1745,8 +1745,8 @@ trackedFiles:
     pristine_git_object: 1103d6380529e08605ae03603f26d2712a2891f2
   docs/models/tenanted/vatreturnbox.md:
     id: 32c51a96c4db
-    last_write_checksum: sha1:65e09a47f5b5d4086e8be691e7e0a3a262161a25
-    pristine_git_object: e125e2e4079803599492ee649f625447c22a0b1d
+    last_write_checksum: sha1:7f8a0bae4a9d93428c9f1d02642eecd94a02aab7
+    pristine_git_object: 896d1f85448f15c76ce6989fc108e09467396fc9
   docs/models/tenanted/vatreturnboxcolumn.md:
     id: d5db10c7e502
     last_write_checksum: sha1:2b65635c28b31ce115027cd2bc0f598370d4f01b
@@ -1873,12 +1873,12 @@ trackedFiles:
     pristine_git_object: af3081da600993aa7cacfa2371a340a50648c054
   docs/models/v1/backendsrcexemptionsschemasexemptionexemptionread.md:
     id: a7a5e99ebe83
-    last_write_checksum: sha1:932f5a96f2f4742b3f589fe27e5a76bc5b5ef5c0
-    pristine_git_object: 06ef89bc3a8a353c011b09faf4e154435f5ce88c
+    last_write_checksum: sha1:569e5d7bf2116156871302b3016e894bc710e678
+    pristine_git_object: b1ac533dfaa52ce097f333fccd0463d95d897428
   docs/models/v1/backendsrcexemptionsserializersexemptionread.md:
     id: 868896eb78ca
-    last_write_checksum: sha1:edabb0a22e4628548fcdd881a5c4d1f9cad59ac0
-    pristine_git_object: 4154cc434e532278184281379187592c02bcf732
+    last_write_checksum: sha1:2f0c076db53ab38dec64a8bfe0881770886472d9
+    pristine_git_object: 26a4713bfbaec2fd38cfb7e3de0bf834d162cde0
   docs/models/v1/backendsrcfilingsresponsesvalidationerroritem.md:
     id: d8bf693f8f60
     last_write_checksum: sha1:19063691f7d05a11086a0daba0550b61271866b7
@@ -2181,12 +2181,12 @@ trackedFiles:
     pristine_git_object: 233f4e5f2835af4a7eeab2e6b865119ae2aa636b
   docs/models/v1/exemptioncreate.md:
     id: e5f9cabdd960
-    last_write_checksum: sha1:4d7e0a4ae6983d7ca16b51e138782eb07751b407
-    pristine_git_object: a78e450bf5e15f5c7f2b67e8560c1dff3b42725c
+    last_write_checksum: sha1:3200ee69fc12a12e41075ec8e6197fc9d538f248
+    pristine_git_object: 8c4ea9aa1ab04f0d4c504ae50a8d828f73f01fe9
   docs/models/v1/exemptionrequired.md:
     id: 2ff8353df13a
-    last_write_checksum: sha1:d5d6d15604684e83a41bf26a7e698df18a10b550
-    pristine_git_object: 968ebf6694a016d937dcf300e155d397569a8cd2
+    last_write_checksum: sha1:1fc9a548af5429f13664da0e05829757c1ecef75
+    pristine_git_object: 82b77263c0a7a2289d3adf7321377d259c31ea41
   docs/models/v1/exemptionsourceenum.md:
     id: 2b197beec76b
     last_write_checksum: sha1:53c2f259084f0b1de7c08efa787b3ad3d67e7ece
@@ -2197,8 +2197,8 @@ trackedFiles:
     pristine_git_object: ac858277fb2f8bd03f8dc07e83570b5a770e01f4
   docs/models/v1/exemptiontype.md:
     id: e7e87400096c
-    last_write_checksum: sha1:f50b6623350d4af4ed372ee94407f74e4dc8895e
-    pristine_git_object: 1958c8f66727420d9738c04a3203f582a702eea4
+    last_write_checksum: sha1:9118eae5c3000ce379efbd390933c92e14d6636b
+    pristine_git_object: 985366c1e77bc73425ca6171a1c2b7bb7d2a2e7a
   docs/models/v1/fastapipaginationdefaultpageexemptionread2.md:
     id: 333f28aa8ab6
     last_write_checksum: sha1:b2cde9c57da62a1c1f2c42f81e219b7b3fe30b78
@@ -2897,8 +2897,8 @@ trackedFiles:
     pristine_git_object: 42e115f322754cb60730179ab931dee2ece43953
   docs/models/v1/taxexemptionenum.md:
     id: 43241822142c
-    last_write_checksum: sha1:c63f8e8b1424c17312d58a8836c12821fd51d907
-    pristine_git_object: 93a33147fc5b44e3a3607d0aaa5eb2ad060f2a41
+    last_write_checksum: sha1:5a9c0e9151163cf9b57630fe4742f99b08fc4bfd
+    pristine_git_object: f3b4d3b6f1ca5ae86c0180ab223d1cb4dee01bd3
   docs/models/v1/taxitembuilder.md:
     id: 99b597c735cd
     last_write_checksum: sha1:86d69220135bdc37c8ba4c549e30680be15bc992
@@ -3449,8 +3449,8 @@ trackedFiles:
     pristine_git_object: 2653e3beb274906d1c99edc01c3c480f08726822
   docs/sdks/filings/README.md:
     id: 3bc48cac3954
-    last_write_checksum: sha1:da56ec25917c78206d414d30170efd8168a80295
-    pristine_git_object: 0054eb4381b734040aeb4d9b503a4642834a89d2
+    last_write_checksum: sha1:f58b320b9bbf9a41502fe092aa9b3a314cb0cb48
+    pristine_git_object: 5faf1f4783d2e1dbb671cd553b189b99595e093a
   docs/sdks/imports/README.md:
     id: eb2179e2b360
     last_write_checksum: sha1:5286b441e6264e67b31a78491b021d1cfb1276e9
@@ -3489,12 +3489,12 @@ trackedFiles:
     pristine_git_object: bd04d3c2d6451efcccd18d231b6a03edd6a28912
   docs/sdks/tenantedexemptions/README.md:
     id: eac64480eff9
-    last_write_checksum: sha1:fcde55ca25ee0df98418c6b855610a08f60ffe85
-    pristine_git_object: 03c8dd694a849322df248cffe475f463557d6e74
+    last_write_checksum: sha1:b5bcf88fc4f0b81ceec41dba86551ae4d7bca304
+    pristine_git_object: c2e868c91e803205ea57c21ecec1d3c46e8ee586
   docs/sdks/tenantedfilings/README.md:
     id: abc126e22b2a
-    last_write_checksum: sha1:a211c07f59e5fbbbe567db0bc98fad8c299a8078
-    pristine_git_object: 8c72e9d26b3d5d2ddd09cb02755aa03ed7e17f50
+    last_write_checksum: sha1:3b76e79c2f988130bb22615b4ba9384a81e66381
+    pristine_git_object: 0772651a70749b14d6ef08f89d14c7cea92a2838
   docs/sdks/tenantednexus/README.md:
     id: 749e32b85a2c
     last_write_checksum: sha1:d53f48285bbeffc79cadfac0f4b81e8b74748938
@@ -3545,12 +3545,12 @@ trackedFiles:
     pristine_git_object: 5a11b03ed83a6f77915e84d2ebeb6006c05ffb33
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:a12d3e1e7cedc67390f350eff96a7cb2b242a513
-    pristine_git_object: bb93dadb5e8156ddf0556ac64d7b126bd73efcf0
+    last_write_checksum: sha1:7a3c8a90fa7842a279c8cf07c797576e8c2c608b
+    pristine_git_object: ea1f755ca080d21e4659aa08e293798233c48839
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:14302a52778e7e6945a3ab80446fe50ca6554d07
-    pristine_git_object: 5638738a949321b92f256ef117e7de32fc22fd04
+    last_write_checksum: sha1:f7c170e1d162eadb82e6ad070f7ff9794a1a88b4
+    pristine_git_object: a8347eff54724cb131fe70d734ef8cb6fcb9ddb7
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -3621,8 +3621,8 @@ trackedFiles:
     pristine_git_object: ea1ac3c5b90bc92ba74f50118c56d6ffe621c26e
   src/funcs/filingsApproveFilingV1FilingsFilingIdApprovePut.ts:
     id: 33a175ead5a2
-    last_write_checksum: sha1:f1b6c9d9c64bf76d03db504fe00719d0c7a55eb3
-    pristine_git_object: 5141977b9591c77340b4121e5442281b29f4a9fd
+    last_write_checksum: sha1:1552ad613810769585411aaaca4c643410813b1c
+    pristine_git_object: 8185cfdd7d07723657378fb12b9541366cbb374e
   src/funcs/filingsCreateBackFilingRequestV1FilingsBackFilingRequestPost.ts:
     id: 4da4e2d52e6f
     last_write_checksum: sha1:297921d1c3cf814451e43b469ebd7b8d74d49971
@@ -3841,16 +3841,16 @@ trackedFiles:
     pristine_git_object: 691b9571785acb5326c07760524ae40750f7d140
   src/funcs/tenantedExemptionsUpdateExemptionExemptionsExemptionIdPatch.ts:
     id: 2277c9838de7
-    last_write_checksum: sha1:4c884e91ab01038bbda569cbe0ffc6d745886d14
-    pristine_git_object: c724739e4286384a73e2250debd6e0ec1e43b8c7
+    last_write_checksum: sha1:a55347369266b1af1b342a692ca8e73d13ee36af
+    pristine_git_object: ced1f2ef5bb9262c2752e8d8bccd6301838ea63e
   src/funcs/tenantedExemptionsUploadExemptionCertificateExemptionsExemptionIdCertificatesPost.ts:
     id: 319d07e55317
     last_write_checksum: sha1:d59d068e4b5a85aa9ed71f15a65b6a610b071a87
     pristine_git_object: cb6e3e67ac9a9bc3391912b7a105a9aa68e279ae
   src/funcs/tenantedFilingsApproveFilingFilingsFilingIdApprovePost.ts:
     id: fa37651bafe8
-    last_write_checksum: sha1:03aa962e01fe6c9e8e50f3c64b1b0e647c4226b5
-    pristine_git_object: 910fd26833b6d16f0bb71119df0e4f07e72a9d3d
+    last_write_checksum: sha1:2f692067389cac1dd567b2a8e780e8fba055bc48
+    pristine_git_object: 3c76c07a59104a119af0b4410fc9655bd3ce4092
   src/funcs/tenantedFilingsCreateBackFilingRequestFilingsBackFilingRequestPost.ts:
     id: 2527b0bd458c
     last_write_checksum: sha1:fb7cd8d7547b0bc5fdb0fe5b7a629cae64d8d715
@@ -4113,8 +4113,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:8e13509a7959dcde1fdeb30bdfa3e0111cfaf783
-    pristine_git_object: 66159f301ba182fcc742f2352749956bba56dba3
+    last_write_checksum: sha1:ae09fb97121c182591d4e5eaeac9acacedfe01e6
+    pristine_git_object: 05b0873cc45f6e884c092f24b0077cf42dabfb02
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -4185,8 +4185,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:39c35f9e76ade77a3c5312d505075ac6350b126f
-    pristine_git_object: ec44a2871e974a05f1db0e32c95044c2e25e65c5
+    last_write_checksum: sha1:6412f93cd08eb4415f6d5eb68f0c3e9b8f2eeb86
+    pristine_git_object: d11993c7220c1d6317223cdf04f70f89bb149c46
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -4201,8 +4201,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:7c7c9ef699196cdcc39a13abb6f81e10666a1c31
-    pristine_git_object: 76ef4f75c1fe23d44d796b45f4acb5b362d4eebc
+    last_write_checksum: sha1:0c3244031e83c3e7e08be90b499e24d717439383
+    pristine_git_object: 36eb0814a864bbd7260add7ced0b92eff2802617
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -4277,8 +4277,8 @@ trackedFiles:
     pristine_git_object: 19e7ee7d2cc868386e75bcd97d2b55b098eab475
   src/mcp-server/tools/filingsApproveFilingV1FilingsFilingIdApprovePut.ts:
     id: bc244810f1a9
-    last_write_checksum: sha1:8ec4f4a865f67afb6b495c30fd42706f48130ce7
-    pristine_git_object: 4ed11d230f62d7b50b9da8b1d30ec3fad7b8d417
+    last_write_checksum: sha1:6e1ffe9c3e1ee7666929df6f8c85f5b524441d70
+    pristine_git_object: 0577f697fd62b83f4122ccb9145e31eb91f9f4f5
   src/mcp-server/tools/filingsCreateBackFilingRequestV1FilingsBackFilingRequestPost.ts:
     id: b8b4fbce39d0
     last_write_checksum: sha1:f5a0a6ccc879283f9d1d5fc2daec20019e3bdf06
@@ -4481,16 +4481,16 @@ trackedFiles:
     pristine_git_object: 8c4b4b753c4c5c71ef689a8e0a620560766e3070
   src/mcp-server/tools/tenantedExemptionsUpdateExemptionExemptionsExemptionIdPatch.ts:
     id: 0b0e8e9356c5
-    last_write_checksum: sha1:684d43696bbad68c6610438ebc510bab8fd20603
-    pristine_git_object: 8dab19f9e4afc0e0fff855fb5575f83c05510547
+    last_write_checksum: sha1:f0a28120978a7355b616e309f3b644dda6e4c68f
+    pristine_git_object: 9d5f182d5c2e7e246ee1c417d72f89050dc016fb
   src/mcp-server/tools/tenantedExemptionsUploadExemptionCertificateExemptionsExemptionIdCertificatesPost.ts:
     id: d2e0b666c7be
     last_write_checksum: sha1:39200c4a24686ee375ec7e3d8ffee9c0e3b8a2d6
     pristine_git_object: ab16a019c94aaba3fae211fc6fb67b453d5bff3a
   src/mcp-server/tools/tenantedFilingsApproveFilingFilingsFilingIdApprovePost.ts:
     id: 9d9ec4aef16e
-    last_write_checksum: sha1:847ea6a099cdb781ed0e9834e8e759e2e57f38bf
-    pristine_git_object: bebc3d02c7dc5b49f71e29fb6b448c71eab5ea4e
+    last_write_checksum: sha1:721b39da9eb372dc3975731a55ea677afc7ad8f5
+    pristine_git_object: 758072433db37d76aad9962a1329c9b366167190
   src/mcp-server/tools/tenantedFilingsCreateBackFilingRequestFilingsBackFilingRequestPost.ts:
     id: 118079bea1b7
     last_write_checksum: sha1:feb4602605e29c66b334c65af419f9b4d1e12d91
@@ -5485,8 +5485,8 @@ trackedFiles:
     pristine_git_object: a9843dad375dcad6ad3f19bc2e6cb171a28b7571
   src/models/tenanted/exemption.ts:
     id: 39acb7801562
-    last_write_checksum: sha1:16514c7f121a8f569e90fd3f44ab9d9bcf0d17b0
-    pristine_git_object: 8de5d51ae0d900f3ab26321ca6b5b8bd9918805f
+    last_write_checksum: sha1:e983cf3834c200b09b2642a566b84807a9d4a920
+    pristine_git_object: 9ce0f858a03428aeff723e658b404984fdbb12b5
   src/models/tenanted/exemptioncertificate.ts:
     id: c30de2ff6727
     last_write_checksum: sha1:11b7ee6005e59715683828c558be3d38253e2743
@@ -5497,8 +5497,8 @@ trackedFiles:
     pristine_git_object: fc542edcbf2fe50fb67ed5be5250163a783d45c8
   src/models/tenanted/exemptioncreate.ts:
     id: 2756febf6dec
-    last_write_checksum: sha1:2958a0c5ae50ffae2bb2bdc25f21dc48f51c7c62
-    pristine_git_object: 90433dfbe979fdde5dd7aa5b1a1f9f90e45e8118
+    last_write_checksum: sha1:9e8835fc1927cf29945a642a15ad5b45a72cab1b
+    pristine_git_object: f47c3d611a5b5f4278b68f26f7e22573e7d2d376
   src/models/tenanted/exemptioncustomer.ts:
     id: 697719bf406e
     last_write_checksum: sha1:0df7d0fa68391a0cbe5bf5dc620e57de50524324
@@ -5533,12 +5533,12 @@ trackedFiles:
     pristine_git_object: c8884145fcad1b294f618378e06ed807ec13b836
   src/models/tenanted/exemptionspec.ts:
     id: d37264b507aa
-    last_write_checksum: sha1:f7b7939d2cebf06a6c688505e630c11fc96c5a8f
-    pristine_git_object: 64a31fff19ea5fd6515a9d716fa41c2e2a6de65e
+    last_write_checksum: sha1:36ba7ae8a4363e6959bb0f0f9caf3f155c9d4c27
+    pristine_git_object: a29980d09909f08181b7131f07321f24a75d1283
   src/models/tenanted/exemptionupdate.ts:
     id: 0c04df3fbfbe
-    last_write_checksum: sha1:43705931628d1ed16ae7a82a963eb2af814f0abf
-    pristine_git_object: 46a2be73b657674d580e03737ad3ffcd36fe9e9b
+    last_write_checksum: sha1:dec562a3a97dde03e09ac9c1f0440f875c854b9d
+    pristine_git_object: 70d2b64feca250cab6cd13f22403b27a29bf272b
   src/models/tenanted/fielderror.ts:
     id: 0f758b50c47c
     last_write_checksum: sha1:23b92265b2739c7437d628509c051a16eb050c9f
@@ -5669,8 +5669,8 @@ trackedFiles:
     pristine_git_object: 1a263aca5726a74baffc13d36b19128b4ba225cf
   src/models/tenanted/jurisdictionformmetadata.ts:
     id: d1bc5ce6d721
-    last_write_checksum: sha1:b4be7fa707f58bb45c51471d264233b43a907fcf
-    pristine_git_object: 2b48821781daec6eaceb6167a59943becb349ad8
+    last_write_checksum: sha1:dde8331361e164b05fb49259734ae3d06e510f97
+    pristine_git_object: 73635a022d7f8ef26ae4dbaeb35bb217758bab08
   src/models/tenanted/nexus.ts:
     id: 0c65e31152e3
     last_write_checksum: sha1:58de9e83730ac4891faaf844196abb45fe952d84
@@ -5913,8 +5913,8 @@ trackedFiles:
     pristine_git_object: a4ec62eb3e1244ee10388059f27b502f7fd520e5
   src/models/tenanted/publicestimateexemptionreasonenum.ts:
     id: d95de209cb13
-    last_write_checksum: sha1:099e984674573ca045a46f58ab8d6d7176a8e737
-    pristine_git_object: 066668b28205fbd9285accb89dc84a3e480ab393
+    last_write_checksum: sha1:3769e6dc979097aa04792996e4d5e51458e041d2
+    pristine_git_object: d4cf9cea4c66e8e1a92c389e60ffa54050175750
   src/models/tenanted/publicestimatetaxoutcomeenum.ts:
     id: 41d865f8536b
     last_write_checksum: sha1:ef58dff9d4bc2150f6d5bca60dff9ab0b7d306a5
@@ -5945,8 +5945,8 @@ trackedFiles:
     pristine_git_object: 134917312302a8e7e554449ccdeb7fdecdf66224
   src/models/tenanted/publicexemptiontypeenum.ts:
     id: bf42b7f7321b
-    last_write_checksum: sha1:b62809ad9cbe236e87ffc6141ad943466f652f7f
-    pristine_git_object: be47d4b3681d7573e1dd3cb04a1ee0c34a87703e
+    last_write_checksum: sha1:c315cb750405536f87ef252013130190722b9bb7
+    pristine_git_object: 84bcd2232950a96140c08899a19d8322cae0ede6
   src/models/tenanted/publicexemptionwritestatusenum.ts:
     id: 185399728f27
     last_write_checksum: sha1:cb7b4d26460fd1899f452818753fe004b1a1d572
@@ -6297,8 +6297,8 @@ trackedFiles:
     pristine_git_object: d5be2097a503ae9bf2aa0552853596978fdbfb96
   src/models/tenanted/vatreturnbox.ts:
     id: c54785c2fe38
-    last_write_checksum: sha1:70aee1f5e358f6df08311216f01a995b16d42e36
-    pristine_git_object: 507959d3c61655e73ff0bde62117f39df0dbd3b6
+    last_write_checksum: sha1:46440eb212a41f37f821e27743767dd960aa80b6
+    pristine_git_object: 8318a62edebc1dfedb6106e7be1a04502f393246
   src/models/tenanted/vatreturnboxcolumn.ts:
     id: fbd9645c5be1
     last_write_checksum: sha1:432d4252fa75f9f666e989acdd9e0b1f373e144d
@@ -6649,8 +6649,8 @@ trackedFiles:
     pristine_git_object: 2ca08a54813ad32ae5b23e780b4c16697ef4c9f5
   src/models/v1/exemptiontype.ts:
     id: d38c438bdfe0
-    last_write_checksum: sha1:c7e30e80a5554714454764a4faf94aa6aa13942c
-    pristine_git_object: 5a91cd4b8ab60a4f228fae45a9881341bedf1615
+    last_write_checksum: sha1:aa43ddac946c79cc2671ee63117b9b623ea2039f
+    pristine_git_object: 97c731af876de130952ea1c851e1e1306314e193
   src/models/v1/fastapipaginationdefaultpageexemptionread2.ts:
     id: c65d5123d7e1
     last_write_checksum: sha1:2470c5618b5af7ebec6be68561d84cc7eb41e880
@@ -7201,8 +7201,8 @@ trackedFiles:
     pristine_git_object: f5f74cd3429df997b0ef811cae4eb48b6cc3a802
   src/models/v1/taxexemptionenum.ts:
     id: b2967f93c06c
-    last_write_checksum: sha1:4217be1a5ea5eaea12342644925c41520c9fde24
-    pristine_git_object: 63ea1cb08948d100eff98164587175aef3c213e0
+    last_write_checksum: sha1:a4166a12b980ca912becf92a39223a54e4a20986
+    pristine_git_object: 7724146133732f12ab2cb7acb7ebbeec53b10b83
   src/models/v1/taxitembuilder.ts:
     id: 0c6b3816a438
     last_write_checksum: sha1:8b3107e6cbe02008c3ca058dcdbf653643511273
@@ -7525,12 +7525,12 @@ trackedFiles:
     pristine_git_object: a9bc2e27cf0c6e3b3de7c5a9a82a0d7b5e030659
   src/sdk/filings.lazy.ts:
     id: 677f9719eb7a
-    last_write_checksum: sha1:c06ef39f9a4c51572ddd92b5acd2020768ac884a
-    pristine_git_object: d86656191f894ce72f718c7151c04303b444d95a
+    last_write_checksum: sha1:3f0606ce336ae84a07cb0d417a8d551579247433
+    pristine_git_object: 6f8143818e456be65fe16719a78f1de5280330e9
   src/sdk/filings.ts:
     id: c5bb1807de6d
-    last_write_checksum: sha1:c235a2d017e618e960fc063cef40db6d9c1f7c16
-    pristine_git_object: 3d7bf3734742c6f635630be2a3d01dc0ce1aa567
+    last_write_checksum: sha1:a7e4949fc28b4eb324b8df78b4e3c547fe61d4d2
+    pristine_git_object: dc0d8e19575785bc3a69e014c2af9ace58d3dfd8
   src/sdk/imports.lazy.ts:
     id: 2f759559eb0f
     last_write_checksum: sha1:a2b5d09d2bc755447b256cfaf3c41815bf3d356a
@@ -7625,20 +7625,20 @@ trackedFiles:
     pristine_git_object: debe563cf5cd73479a4c6cbe5cf9d91bb8c3ea09
   src/sdk/tenantedexemptions.lazy.ts:
     id: 1d9e05a59820
-    last_write_checksum: sha1:9773c46f67667d3539c4f7012651db3311ba422a
-    pristine_git_object: 8114533bbcb64af184ca46f9b163ad9e3d573eb3
+    last_write_checksum: sha1:243bfdb12cd8c3eea4f5b54ce1aebae2e882e134
+    pristine_git_object: 37001179f372220c06fb50437f826c69577d67c6
   src/sdk/tenantedexemptions.ts:
     id: 40b211d5f7fb
-    last_write_checksum: sha1:984483dc559ed97a8fc371c2de1e8be8199d73fd
-    pristine_git_object: 621985e8beabd21d7f36dc1c41141fb44b932fbf
+    last_write_checksum: sha1:28624236be0408075ae69836e435ec8752e1b156
+    pristine_git_object: edbbffa283d147169b32369cb47a7bc4a2eae8bc
   src/sdk/tenantedfilings.lazy.ts:
     id: 0df3e23e4e16
-    last_write_checksum: sha1:a529a0a3cab9bdc44833fd69100771db8983e796
-    pristine_git_object: ffb9a416c7c1129a508b98325d3439d3b74946c0
+    last_write_checksum: sha1:64ed672572cd44e3506d7a0bc6c8b3d02465647a
+    pristine_git_object: 7cf153f2ad8ba6e859755156798098e77dbf9026
   src/sdk/tenantedfilings.ts:
     id: f9d9cf152adf
-    last_write_checksum: sha1:41e3c41548b3d99947f84ed66e0cf96e7cc39113
-    pristine_git_object: d8e621cd81f219766f72bb402af79af8b1937dec
+    last_write_checksum: sha1:3af2ee61c51b7824cae2506b31346da0635aa86a
+    pristine_git_object: f922c9a1f5bda3d6369e008b0be07eaf67e6cd3c
   src/sdk/tenantednexus.lazy.ts:
     id: 729da22a4044
     last_write_checksum: sha1:c967d577be9fcfdae4a8b38eeaa81247f26f26bd
@@ -14484,7 +14484,7 @@ examples:
         "503":
           application/json: {"code": "multiple_credentials", "message": "The requested resource was not found.", "requestId": "req_8f3k2mNpQr7Ls", "errors": []}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `sdk.tenanted.customers.createCustomerCustomersPost()`:  `response.taxRegistrations[].validationStatus` **Added**\n* `sdk.tenanted.customers.listCustomersCustomersGet()`: \n  *  `request.taxIdValidationStatus` **Added**\n  *  `response.items[].taxRegistrations[].validationStatus` **Added**\n* `sdk.tenanted.customers.getCustomerCustomersCustomerIdGet()`:  `response.taxRegistrations[].validationStatus` **Added**\n* `sdk.tenanted.customers.updateCustomerCustomersCustomerIdPatch()`:  `response.taxRegistrations[].validationStatus` **Added**\n* `sdk.tenanted.customers.upsertCustomerTaxRegistrationCustomersCustomerIdTaxRegistrationsPost()`:  `response.validationStatus` **Added**\n* `sdk.tenanted.filings.listFilingsFilingsGet()`:  `response.items[].preparedReturn.vatReport.sections[].boxes[]` **Changed**\n* `sdk.tenanted.filings.createBackFilingRequestFilingsBackFilingRequestPost()`:  `response.created[].preparedReturn.vatReport.sections[].boxes[]` **Changed**\n* `sdk.tenanted.filings.getFilingFilingsFilingIdGet()`:  `response.preparedReturn.vatReport.sections[].boxes[]` **Changed**\n* `sdk.tenanted.filings.approveFilingFilingsFilingIdApprovePost()`:  `response.preparedReturn.vatReport.sections[].boxes[]` **Changed**\n* `sdk.tenanted.registrations.createRegistrationRegistrationsPost()`: \n  *  `request.requestBody.union(RegistrationRegisterRequest)` **Changed**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.transactions.getById()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.customers.getTransactions()`:  `response.union(Array<TransactionRead>)[]` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.list()`:  `response.items[].exemptionType` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.create()`: \n  *  `request.exemptionCreate.exemptionType` **Changed**\n  *  `response.exemptionType` **Changed** (Breaking ⚠️)\n* `sdk.exemptions.get()`:  `response.exemptionType` **Changed** (Breaking ⚠️)\n* `sdk.taxEstimation.estimate()`:  `response.transactionItems[].exemptReason` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.taxEstimations.createTaxEstimateTaxEstimationsPost()`:  `response.transactionItems[].exemptReason` **Changed** (Breaking ⚠️)\n* `sdk.transactions.create()`: \n  *  `request.transactionPublicRequest` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getByExternalId()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.getByFilingId()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `sdk.customers.createTransaction()`: \n  *  `request.transactionCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.transactions.get()`:  `response.items[]` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.getExemptionExemptionsExemptionIdGet()`:  `response.publicExemptionTypeEnum` **Changed** (Breaking ⚠️)\n* `sdk.transactions.update()`: \n  *  `request.transactionUpdate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.createExemptionExemptionsPost()`: \n  *  `request.exemptionCreate.publicExemptionTypeEnum` **Changed**\n  *  `response.publicExemptionTypeEnum` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.listExemptionsExemptionsGet()`:  `response.items[].publicExemptionTypeEnum` **Changed** (Breaking ⚠️)\n* `sdk.transactions.createCreditNote()`: \n  *  `request.creditNoteCreate.transactionItems[].taxExemption` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.exemptions.updateExemptionExemptionsExemptionIdPatch()`:  `response.publicExemptionTypeEnum` **Changed** (Breaking ⚠️)\n* `sdk.tenanted.filings.listFilingsFilingsGet()`:  `response.items[].preparedReturn.vatReport.sections[].boxes[].valueText` **Added**\n* `sdk.tenanted.filings.createBackFilingRequestFilingsBackFilingRequestPost()`:  `response.created[].preparedReturn.vatReport.sections[].boxes[].valueText` **Added**\n* `sdk.tenanted.filings.getFilingFilingsFilingIdGet()`:  `response.preparedReturn.vatReport.sections[].boxes[].valueText` **Added**\n* `sdk.tenanted.filings.approveFilingFilingsFilingIdApprovePost()`:  `response.preparedReturn.vatReport.sections[].boxes[].valueText` **Added**\n* `sdk.transactions.updateCreditNote()`: \n  *  `request.creditNoteCreate.transactionItems[].taxExemption` **Changed**\n* `sdk.tenanted.transactions.updateTransactionTransactionsTransactionIdPut()`: \n  *  `request.transactionUpdate.requiresExemption.publicExemptionTypeEnum` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

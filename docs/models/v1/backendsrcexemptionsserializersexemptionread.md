@@ -9,7 +9,7 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 let value: BackendSrcExemptionsSerializersExemptionRead = {
   startDate: new RFCDate("2025-08-29"),
   id: "<id>",
-  exemptionType: "partial",
+  exemptionType: "mpu_regular_one_time_purchase",
   exemptionStatus: "DEACTIVATED",
 };
 ```

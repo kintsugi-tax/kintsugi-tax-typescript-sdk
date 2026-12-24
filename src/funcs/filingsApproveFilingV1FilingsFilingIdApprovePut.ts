@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Approve filing
  *
  * @remarks
- * Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+ * Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
  *
  * If set, this operation will use {@link Security.v1APIKeyHeader} from the global security.
  */

@@ -12,7 +12,7 @@ let value: CreateExemptionExemptionsPostRequest = {
   entityId: "realm_12345",
   entitySource: "QUICKBOOKS",
   exemptionCreate: {
-    publicExemptionTypeEnum: "reverse_charge",
+    publicExemptionTypeEnum: "partial",
     startDate: new RFCDate("2026-01-01"),
     endDate: new RFCDate("2026-12-31"),
     countryCode: "US",

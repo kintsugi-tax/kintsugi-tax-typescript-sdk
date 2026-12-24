@@ -28,10 +28,9 @@ export type ExemptionCreate = {
    *
    * @remarks
    *
-   * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-   * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-   * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-   * that reduces tax rather than removing it.
+   * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+   * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+   * tax from a named form. California MPU types are Regular or Blanket.
    */
   publicExemptionTypeEnum: PublicExemptionTypeEnum;
   /**
@@ -55,7 +54,7 @@ export type ExemptionCreate = {
    */
   jurisdiction?: string | null | undefined;
   /**
-   * Whether the exemption is claimed on the basis of resale.
+   * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
    */
   reseller?: boolean | undefined;
   /**

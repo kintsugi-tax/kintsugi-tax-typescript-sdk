@@ -138,7 +138,7 @@ export class Filings extends ClientSDK {
    * Approve filing
    *
    * @remarks
-   * Approve a specific filing by its ID. Returns 409 while the filing is being recalculated; retry the request.
+   * Approve a specific filing by its ID. Returns 409 while the filing is being recalculated or updated; retry the request.
    */
   async approveFilingV1FilingsFilingIdApprovePut(
     request: operations.ApproveFilingV1FilingsFilingIdApprovePutRequest,
