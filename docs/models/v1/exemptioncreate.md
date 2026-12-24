@@ -7,7 +7,7 @@ import { ExemptionCreate } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: ExemptionCreate = {
-  exemptionType: "transaction",
+  exemptionType: "partial",
   startDate: new RFCDate("2025-04-05"),
   customerId: "<id>",
   fein: "<value>",

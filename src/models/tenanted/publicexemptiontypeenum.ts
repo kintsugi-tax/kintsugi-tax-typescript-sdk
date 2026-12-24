@@ -11,10 +11,9 @@ import { ClosedEnum } from "../../types/enums.js";
  *
  * @remarks
  *
- * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
- * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
- * rules. ``PARTIAL`` is a customer exemption for a named certificate form
- * that reduces tax rather than removing it.
+ * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+ * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+ * tax from a named form. California MPU types are Regular or Blanket.
  */
 export const PublicExemptionTypeEnum = {
   Customer: "customer",
@@ -22,16 +21,18 @@ export const PublicExemptionTypeEnum = {
   Transaction: "transaction",
   ReverseCharge: "reverse_charge",
   Partial: "partial",
+  MpuRegularLongTermPurchase: "mpu_regular_long_term_purchase",
+  MpuRegularOneTimePurchase: "mpu_regular_one_time_purchase",
+  MpuBlanket: "mpu_blanket",
 } as const;
 /**
  * Scope of the exemption certificate.
  *
  * @remarks
  *
- * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
- * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
- * rules. ``PARTIAL`` is a customer exemption for a named certificate form
- * that reduces tax rather than removing it.
+ * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+ * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+ * tax from a named form. California MPU types are Regular or Blanket.
  */
 export type PublicExemptionTypeEnum = ClosedEnum<
   typeof PublicExemptionTypeEnum
