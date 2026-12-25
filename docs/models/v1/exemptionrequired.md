@@ -7,7 +7,7 @@ import { ExemptionRequired } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 
 let value: ExemptionRequired = {
   organizationId: "<id>",
-  exemptionType: "partial",
+  exemptionType: "mpu_blanket",
   startDate: new Date("2024-09-17T18:47:48.196Z"),
   exemptionStatus: "ARCHIVED",
   reseller: false,

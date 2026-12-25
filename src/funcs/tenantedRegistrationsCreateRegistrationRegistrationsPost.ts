@@ -38,6 +38,8 @@ import { Result } from "../types/fp.js";
  *
  * Use `POST /registration-preflights` first to see whether an existing registration would cover it
  *
+ * A REGULAR or OSS create can carry the portal sign-in you already hold: `username`, `password`, `securityQuestions`, and on REGULAR a `pin`. They are write-only. Sending a value in any of them needs the access that `PATCH /registrations/{registrationId}/credentials` needs, else 403 FORBIDDEN. A `null`, or an empty `securityQuestions` list, stores nothing and needs no extra access
+ *
  * An SST registration is write-only on this surface. It records the organization's Streamlined Sales Tax enrollment and sign-in, and unlike a REGULAR or OSS registration it is not returned by `GET /registrations/{registrationId}` or the list
  *
  * If set, this operation will use {@link Security.tenantedAPIKeyHeader} from the global security.
@@ -48,7 +50,7 @@ export function tenantedRegistrationsCreateRegistrationRegistrationsPost(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    tenanted.Registration,
+    operations.CreateRegistrationRegistrationsPostResponse,
     | tenanted.ErrorEnvelope
     | SDKError
     | ResponseValidationError
@@ -74,7 +76,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      tenanted.Registration,
+      operations.CreateRegistrationRegistrationsPostResponse,
       | tenanted.ErrorEnvelope
       | SDKError
       | ResponseValidationError
@@ -179,7 +181,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    tenanted.Registration,
+    operations.CreateRegistrationRegistrationsPostResponse,
     | tenanted.ErrorEnvelope
     | SDKError
     | ResponseValidationError
@@ -190,11 +192,16 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(201, tenanted.Registration$inboundSchema),
+    M.json(
+      201,
+      operations.CreateRegistrationRegistrationsPostResponse$inboundSchema,
+      { key: "Result" },
+    ),
     M.jsonErr(
       [400, 401, 403, 404, 409, 422],
       tenanted.ErrorEnvelope$inboundSchema,
     ),
+    M.jsonErr(503, tenanted.ErrorEnvelope$inboundSchema, { hdrs: true }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
