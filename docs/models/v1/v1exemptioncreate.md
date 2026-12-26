@@ -1,18 +1,20 @@
-# ExemptionCreate
+# V1ExemptionCreate
+
+``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
 
 ## Example Usage
 
 ```typescript
-import { ExemptionCreate } from "@kintsugi-tax/tax-platform-sdk/models/v1";
+import { V1ExemptionCreate } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
-let value: ExemptionCreate = {
-  exemptionType: "transaction",
-  startDate: new RFCDate("2025-04-05"),
+let value: V1ExemptionCreate = {
+  exemptionType: "mpu_blanket",
+  startDate: new RFCDate("2025-11-24"),
   customerId: "<id>",
   fein: "<value>",
   salesTaxId: "<id>",
-  exemptionStatus: "INACTIVE",
+  exemptionStatus: "EXPIRED",
 };
 ```
 

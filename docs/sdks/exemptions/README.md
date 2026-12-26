@@ -141,7 +141,7 @@ const sdk = new SDK({
 async function run() {
   const result = await sdk.exemptions.create({
     xOrganizationId: "org_12345",
-    exemptionCreate: {
+    v1ExemptionCreate: {
       exemptionType: "wholesale",
       jurisdiction: "CA",
       countryCode: "US",
@@ -182,7 +182,7 @@ const sdk = new SDKCore({
 async function run() {
   const res = await exemptionsCreate(sdk, {
     xOrganizationId: "org_12345",
-    exemptionCreate: {
+    v1ExemptionCreate: {
       exemptionType: "wholesale",
       jurisdiction: "CA",
       countryCode: "US",
