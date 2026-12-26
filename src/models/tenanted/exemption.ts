@@ -57,7 +57,7 @@ export type Exemption = {
    */
   customerName?: string | null | undefined;
   /**
-   * Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them.
+   * Transaction the exemption applies to. `null` when it applies to the customer's transactions generally rather than to one of them. For `mpu_regular_one_time_purchase`, `null` means the customer's first committed California digital sale that no other one-time certificate names.
    */
   transactionId?: string | null | undefined;
   /**
@@ -65,16 +65,19 @@ export type Exemption = {
    *
    * @remarks
    *
-   * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-   * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-   * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-   * that reduces tax rather than removing it.
+   * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+   * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+   * tax from a named form. California MPU types are Regular or Blanket.
    */
   publicExemptionTypeEnum: PublicExemptionTypeEnum;
   /**
    * Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Null for every other exemption type.
    */
   certificateType?: string | null | undefined;
+  /**
+   * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Null for Blanket and non-MPU.
+   */
+  jurisdictionUsePercent?: string | null | undefined;
   /**
    * Whether an exemption currently removes tax on matching sales.
    *
@@ -144,6 +147,7 @@ export const Exemption$inboundSchema: z.ZodType<
     transactionId: z.nullable(z.string()).optional(),
     exemptionType: PublicExemptionTypeEnum$inboundSchema,
     certificateType: z.nullable(z.string()).optional(),
+    jurisdictionUsePercent: z.nullable(z.string()).optional(),
     status: PublicExemptionStatusEnum$inboundSchema,
     countryCode: z.nullable(z.string()).optional(),
     jurisdiction: z.nullable(z.string()).optional(),
@@ -172,6 +176,7 @@ export type Exemption$Outbound = {
   transactionId?: string | null | undefined;
   exemptionType: string;
   certificateType?: string | null | undefined;
+  jurisdictionUsePercent?: string | null | undefined;
   status: string;
   countryCode?: string | null | undefined;
   jurisdiction?: string | null | undefined;
@@ -200,6 +205,7 @@ export const Exemption$outboundSchema: z.ZodType<
     transactionId: z.nullable(z.string()).optional(),
     publicExemptionTypeEnum: PublicExemptionTypeEnum$outboundSchema,
     certificateType: z.nullable(z.string()).optional(),
+    jurisdictionUsePercent: z.nullable(z.string()).optional(),
     publicExemptionStatusEnum: PublicExemptionStatusEnum$outboundSchema,
     countryCode: z.nullable(z.string()).optional(),
     jurisdiction: z.nullable(z.string()).optional(),

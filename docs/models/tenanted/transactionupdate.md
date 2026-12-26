@@ -31,7 +31,8 @@ let value: TransactionUpdate = {
   ],
   source: "API",
   requiresExemption: {
-    publicExemptionTypeEnum: "partial",
+    publicExemptionTypeEnum: "mpu_blanket",
+    jurisdictionUsePercent: "25.00",
     startDate: new RFCDate("2026-01-01"),
     endDate: new RFCDate("2026-12-31"),
     countryCode: "US",

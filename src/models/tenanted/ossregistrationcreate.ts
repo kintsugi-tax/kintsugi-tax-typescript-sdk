@@ -12,6 +12,12 @@ import {
   PublicOssTypeEnum$inboundSchema,
   PublicOssTypeEnum$outboundSchema,
 } from "./publicosstypeenum.js";
+import {
+  PublicSecurityQuestion,
+  PublicSecurityQuestion$inboundSchema,
+  PublicSecurityQuestion$Outbound,
+  PublicSecurityQuestion$outboundSchema,
+} from "./publicsecurityquestion.js";
 
 /**
  * An EU One Stop Shop registration covering the member states.
@@ -34,6 +40,18 @@ export type OssRegistrationCreate = {
    */
   imported?: boolean | undefined;
   /**
+   * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.
+   */
+  username?: string | null | undefined;
+  /**
+   * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.
+   */
+  password?: string | null | undefined;
+  /**
+   * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.
+   */
+  securityQuestions?: Array<PublicSecurityQuestion> | null | undefined;
+  /**
    * Optional client-minted id for this confirm attempt. When present, duplicate submits of the same gesture can be grouped.
    */
   requestId?: string | null | undefined;
@@ -50,6 +68,10 @@ export const OssRegistrationCreate$inboundSchema: z.ZodType<
     ossMemberStateOfIdentificationCode: z.string(),
     ossType: PublicOssTypeEnum$inboundSchema.optional(),
     imported: z.boolean().default(false),
+    username: z.nullable(z.string()).optional(),
+    password: z.nullable(z.string()).optional(),
+    securityQuestions: z.nullable(z.array(PublicSecurityQuestion$inboundSchema))
+      .optional(),
     requestId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -63,6 +85,9 @@ export type OssRegistrationCreate$Outbound = {
   ossMemberStateOfIdentificationCode: string;
   ossType?: string | undefined;
   imported: boolean;
+  username?: string | null | undefined;
+  password?: string | null | undefined;
+  securityQuestions?: Array<PublicSecurityQuestion$Outbound> | null | undefined;
   requestId?: string | null | undefined;
 };
 
@@ -77,6 +102,11 @@ export const OssRegistrationCreate$outboundSchema: z.ZodType<
     ossMemberStateOfIdentificationCode: z.string(),
     publicOssTypeEnum: PublicOssTypeEnum$outboundSchema.optional(),
     imported: z.boolean().default(false),
+    username: z.nullable(z.string()).optional(),
+    password: z.nullable(z.string()).optional(),
+    securityQuestions: z.nullable(
+      z.array(PublicSecurityQuestion$outboundSchema),
+    ).optional(),
     requestId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

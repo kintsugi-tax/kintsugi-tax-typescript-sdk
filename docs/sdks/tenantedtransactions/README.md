@@ -571,6 +571,7 @@ async function run() {
       source: "API",
       requiresExemption: {
         publicExemptionTypeEnum: "reverse_charge",
+        jurisdictionUsePercent: "25.00",
         startDate: new RFCDate("2026-01-01"),
         endDate: new RFCDate("2026-12-31"),
         countryCode: "US",
@@ -635,6 +636,7 @@ async function run() {
       source: "API",
       requiresExemption: {
         publicExemptionTypeEnum: "reverse_charge",
+        jurisdictionUsePercent: "25.00",
         startDate: new RFCDate("2026-01-01"),
         endDate: new RFCDate("2026-12-31"),
         countryCode: "US",
