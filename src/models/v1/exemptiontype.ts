@@ -12,6 +12,9 @@ export const ExemptionType = {
   Transaction: "transaction",
   ReverseCharge: "reverse_charge",
   Partial: "partial",
+  MpuRegularLongTermPurchase: "mpu_regular_long_term_purchase",
+  MpuRegularOneTimePurchase: "mpu_regular_one_time_purchase",
+  MpuBlanket: "mpu_blanket",
 } as const;
 export type ExemptionType = ClosedEnum<typeof ExemptionType>;
 
