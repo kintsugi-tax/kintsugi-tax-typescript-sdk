@@ -23,6 +23,17 @@ import {
   PublicRegistrationsRegimeEnum$inboundSchema,
   PublicRegistrationsRegimeEnum$outboundSchema,
 } from "./publicregistrationsregimeenum.js";
+import {
+  PublicSecurityQuestion,
+  PublicSecurityQuestion$inboundSchema,
+  PublicSecurityQuestion$Outbound,
+  PublicSecurityQuestion$outboundSchema,
+} from "./publicsecurityquestion.js";
+import {
+  PublicTaxTypeEnum,
+  PublicTaxTypeEnum$inboundSchema,
+  PublicTaxTypeEnum$outboundSchema,
+} from "./publictaxtypeenum.js";
 
 export type JurisdictionSpecificFields = string | number | boolean;
 
@@ -111,6 +122,42 @@ export type RegistrationCreate = {
    */
   requestId?: string | null | undefined;
   /**
+   * Which taxes a registration account covers.
+   */
+  publicTaxTypeEnum?: PublicTaxTypeEnum | undefined;
+  /**
+   * Set true to also file the one period before the first filing period of a US registration. Needs `registrationDate`. If it cannot be filed, the registration is still created and `backFilingNotice` says why. The notice is `null` while that is undecided, such as with an UNKNOWN `filingFrequency`.
+   */
+  createBackFiling?: boolean | undefined;
+  /**
+   * Month, 1 to 12, on which each filing period ends, for a filer whose fiscal year is offset from the calendar. Omit it for calendar periods. A jurisdiction or frequency without offset periods is a 400.
+   */
+  periodEndMonth?: number | null | undefined;
+  /**
+   * The organization's tax ID for this jurisdiction, such as a VAT number. It is saved on the organization, and `GET /organization-details` returns it in `taxIds`. It replaces the one for the same country and state. An empty value is ignored. An organization with no business details is a 400.
+   */
+  taxId?: string | null | undefined;
+  /**
+   * Set true to collect tax now and send the details later. The registration opens in PROCESSING, and `filingFrequency` is then UNKNOWN, or the only frequency the jurisdiction offers. Sending it with `taxType` RETAIL_DELIVERY_FEE is a 400 `invalid_request`.
+   */
+  isPreCollecting?: boolean | undefined;
+  /**
+   * Username for the jurisdiction's portal, up to 200 characters. Surrounding spaces are removed. Stored encrypted and write-only: reveal it through the credentials reveal endpoint.
+   */
+  username?: string | null | undefined;
+  /**
+   * Password for the jurisdiction's portal, up to 200 characters. Stored exactly as sent, encrypted and write-only: reveal it through the credentials reveal endpoint.
+   */
+  password?: string | null | undefined;
+  /**
+   * PIN for the jurisdiction's portal, up to 200 characters. Stored encrypted and write-only. It is kept only where the portal uses a PIN, and ignored elsewhere.
+   */
+  pin?: string | null | undefined;
+  /**
+   * Security questions for the jurisdiction's portal. Send at most 10, each question and answer up to 500 characters. Stored encrypted and write-only: reveal them through the credentials reveal endpoint. An empty list stores none.
+   */
+  securityQuestions?: Array<PublicSecurityQuestion> | null | undefined;
+  /**
    * Values this jurisdiction requires, such as a portal id or a state account code. Names are camelCase and differ by jurisdiction. A jurisdiction that needs none rejects this field. A single local rate date sent here is ignored. Credentials are readable only through the reveal endpoint.
    */
   jurisdictionSpecificFields?:
@@ -195,6 +242,16 @@ export const RegistrationCreate$inboundSchema: z.ZodType<
     salesTaxId: z.nullable(z.string()).optional(),
     iorNumber: z.nullable(z.string()).optional(),
     requestId: z.nullable(z.string()).optional(),
+    taxType: PublicTaxTypeEnum$inboundSchema.optional(),
+    createBackFiling: z.boolean().default(false),
+    periodEndMonth: z.nullable(z.number().int()).optional(),
+    taxId: z.nullable(z.string()).optional(),
+    isPreCollecting: z.boolean().default(false),
+    username: z.nullable(z.string()).optional(),
+    password: z.nullable(z.string()).optional(),
+    pin: z.nullable(z.string()).optional(),
+    securityQuestions: z.nullable(z.array(PublicSecurityQuestion$inboundSchema))
+      .optional(),
     jurisdictionSpecificFields: z.nullable(
       z.record(
         z.nullable(z.union([z.string(), z.number().int(), z.boolean()])),
@@ -203,6 +260,7 @@ export const RegistrationCreate$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "filingFrequency": "publicFilingFrequencyEnum",
+      "taxType": "publicTaxTypeEnum",
     });
   })
 );
@@ -228,6 +286,15 @@ export type RegistrationCreate$Outbound = {
   salesTaxId?: string | null | undefined;
   iorNumber?: string | null | undefined;
   requestId?: string | null | undefined;
+  taxType?: string | undefined;
+  createBackFiling: boolean;
+  periodEndMonth?: number | null | undefined;
+  taxId?: string | null | undefined;
+  isPreCollecting: boolean;
+  username?: string | null | undefined;
+  password?: string | null | undefined;
+  pin?: string | null | undefined;
+  securityQuestions?: Array<PublicSecurityQuestion$Outbound> | null | undefined;
   jurisdictionSpecificFields?:
     | { [k: string]: string | number | boolean | null }
     | null
@@ -274,6 +341,17 @@ export const RegistrationCreate$outboundSchema: z.ZodType<
     salesTaxId: z.nullable(z.string()).optional(),
     iorNumber: z.nullable(z.string()).optional(),
     requestId: z.nullable(z.string()).optional(),
+    publicTaxTypeEnum: PublicTaxTypeEnum$outboundSchema.optional(),
+    createBackFiling: z.boolean().default(false),
+    periodEndMonth: z.nullable(z.number().int()).optional(),
+    taxId: z.nullable(z.string()).optional(),
+    isPreCollecting: z.boolean().default(false),
+    username: z.nullable(z.string()).optional(),
+    password: z.nullable(z.string()).optional(),
+    pin: z.nullable(z.string()).optional(),
+    securityQuestions: z.nullable(
+      z.array(PublicSecurityQuestion$outboundSchema),
+    ).optional(),
     jurisdictionSpecificFields: z.nullable(
       z.record(
         z.nullable(z.union([z.string(), z.number().int(), z.boolean()])),
@@ -282,6 +360,7 @@ export const RegistrationCreate$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       publicFilingFrequencyEnum: "filingFrequency",
+      publicTaxTypeEnum: "taxType",
     });
   })
 );

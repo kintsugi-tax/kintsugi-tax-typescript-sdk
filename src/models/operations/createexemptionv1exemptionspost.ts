@@ -14,7 +14,7 @@ export type CreateExemptionV1ExemptionsPostRequest = {
    * The unique identifier for the organization making the request
    */
   xOrganizationId: string | null;
-  exemptionCreate: v1.ExemptionCreate;
+  v1ExemptionCreate: v1.V1ExemptionCreate;
 };
 
 /** @internal */
@@ -25,18 +25,18 @@ export const CreateExemptionV1ExemptionsPostRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "x-organization-id": z.nullable(z.string()),
-    ExemptionCreate: v1.ExemptionCreate$inboundSchema,
+    V1ExemptionCreate: v1.V1ExemptionCreate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "x-organization-id": "xOrganizationId",
-      "ExemptionCreate": "exemptionCreate",
+      "V1ExemptionCreate": "v1ExemptionCreate",
     });
   })
 );
 /** @internal */
 export type CreateExemptionV1ExemptionsPostRequest$Outbound = {
   "x-organization-id": string | null;
-  ExemptionCreate: v1.ExemptionCreate$Outbound;
+  V1ExemptionCreate: v1.V1ExemptionCreate$Outbound;
 };
 
 /** @internal */
@@ -47,11 +47,11 @@ export const CreateExemptionV1ExemptionsPostRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOrganizationId: z.nullable(z.string()),
-    exemptionCreate: v1.ExemptionCreate$outboundSchema,
+    v1ExemptionCreate: v1.V1ExemptionCreate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOrganizationId: "x-organization-id",
-      exemptionCreate: "ExemptionCreate",
+      v1ExemptionCreate: "V1ExemptionCreate",
     });
   })
 );

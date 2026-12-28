@@ -24,7 +24,10 @@ import {
   ExemptionType$outboundSchema,
 } from "./exemptiontype.js";
 
-export type ExemptionCreate = {
+/**
+ * ``POST /v1/exemptions`` body. MPU writes stay on the tenanted API.
+ */
+export type V1ExemptionCreate = {
   exemptionType: ExemptionType;
   /**
    * The jurisdiction identifier for the exemption
@@ -70,8 +73,8 @@ export type ExemptionCreate = {
 };
 
 /** @internal */
-export const ExemptionCreate$inboundSchema: z.ZodType<
-  ExemptionCreate,
+export const V1ExemptionCreate$inboundSchema: z.ZodType<
+  V1ExemptionCreate,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -104,7 +107,7 @@ export const ExemptionCreate$inboundSchema: z.ZodType<
   })
 );
 /** @internal */
-export type ExemptionCreate$Outbound = {
+export type V1ExemptionCreate$Outbound = {
   exemption_type: string;
   jurisdiction?: string | null | undefined;
   country_code?: string | null | undefined;
@@ -120,10 +123,10 @@ export type ExemptionCreate$Outbound = {
 };
 
 /** @internal */
-export const ExemptionCreate$outboundSchema: z.ZodType<
-  ExemptionCreate$Outbound,
+export const V1ExemptionCreate$outboundSchema: z.ZodType<
+  V1ExemptionCreate$Outbound,
   z.ZodTypeDef,
-  ExemptionCreate
+  V1ExemptionCreate
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     exemptionType: ExemptionType$outboundSchema,
@@ -155,17 +158,19 @@ export const ExemptionCreate$outboundSchema: z.ZodType<
   })
 );
 
-export function exemptionCreateToJSON(
-  exemptionCreate: ExemptionCreate,
+export function v1ExemptionCreateToJSON(
+  v1ExemptionCreate: V1ExemptionCreate,
 ): string {
-  return JSON.stringify(ExemptionCreate$outboundSchema.parse(exemptionCreate));
+  return JSON.stringify(
+    V1ExemptionCreate$outboundSchema.parse(v1ExemptionCreate),
+  );
 }
-export function exemptionCreateFromJSON(
+export function v1ExemptionCreateFromJSON(
   jsonString: string,
-): SafeParseResult<ExemptionCreate, SDKValidationError> {
+): SafeParseResult<V1ExemptionCreate, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => ExemptionCreate$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ExemptionCreate' from JSON`,
+    (x) => V1ExemptionCreate$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'V1ExemptionCreate' from JSON`,
   );
 }
