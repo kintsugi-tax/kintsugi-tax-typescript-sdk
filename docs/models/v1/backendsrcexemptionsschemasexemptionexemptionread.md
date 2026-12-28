@@ -7,7 +7,7 @@ import { BackendSrcExemptionsSchemasExemptionExemptionRead } from "@kintsugi-tax
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: BackendSrcExemptionsSchemasExemptionExemptionRead = {
-  exemptionType: "reverse_charge",
+  exemptionType: "mpu_regular_long_term_purchase",
   startDate: new RFCDate("2024-06-26"),
   id: "<id>",
 };
