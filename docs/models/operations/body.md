@@ -15,6 +15,13 @@ const value: tenanted.RegistrationCreate = {
   registrationEmail: "tax@example.com",
   createFilingsFrom: new RFCDate("2026-01-01"),
   salesTaxId: "123-456789",
+  periodEndMonth: 2,
+  securityQuestions: [
+    {
+      question: "What was the name of your first pet?",
+      answer: "Rex",
+    },
+  ],
   jurisdictionSpecificFields: {
     "businessName": "Example Inc",
     "registrationType": "SALES_TAX",
@@ -38,6 +45,12 @@ const value: tenanted.SstRegistrationCreate = {
 const value: tenanted.OssRegistrationCreate = {
   registrationImportType: "OSS",
   ossMemberStateOfIdentificationCode: "IE",
+  securityQuestions: [
+    {
+      question: "What was the name of your first pet?",
+      answer: "Rex",
+    },
+  ],
 };
 ```
 

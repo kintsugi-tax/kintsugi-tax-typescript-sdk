@@ -28,16 +28,19 @@ export type ExemptionSpec = {
    *
    * @remarks
    *
-   * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer; ``TRANSACTION`` exempts a
-   * specific sale; ``REVERSE_CHARGE`` shifts liability to the buyer under B2B
-   * rules. ``PARTIAL`` is a customer exemption for a named certificate form
-   * that reduces tax rather than removing it.
+   * ``CUSTOMER`` and ``WHOLESALE`` exempt by buyer. ``TRANSACTION`` exempts one
+   * sale. ``REVERSE_CHARGE`` shifts liability to the buyer. ``PARTIAL`` reduces
+   * tax from a named form. California MPU types are Regular or Blanket.
    */
   publicExemptionTypeEnum: PublicExemptionTypeEnum;
   /**
    * Partial-exemption form code, such as CDTFA-230-M. Required when `exemptionType` is `partial`. Omit it for every other type.
    */
   certificateType?: string | null | undefined;
+  /**
+   * In-jurisdiction use share percent for a Regular MPU certificate (greater than 0 and less than 100). Required for Regular MPU types; omit for Blanket and non-MPU.
+   */
+  jurisdictionUsePercent?: string | null | undefined;
   /**
    * First day the exemption is in force, as YYYY-MM-DD.
    */
@@ -55,7 +58,7 @@ export type ExemptionSpec = {
    */
   jurisdiction?: string | null | undefined;
   /**
-   * Whether the exemption is claimed on the basis of resale.
+   * Whether the exemption is claimed on the basis of resale. When `true` on an ACTIVE exemption, the customer is also marked a reseller and their other active exemptions become `wholesale`.
    */
   reseller?: boolean | undefined;
   /**
@@ -81,6 +84,7 @@ export const ExemptionSpec$inboundSchema: z.ZodType<
   z.object({
     exemptionType: PublicExemptionTypeEnum$inboundSchema,
     certificateType: z.nullable(z.string()).optional(),
+    jurisdictionUsePercent: z.nullable(z.string()).optional(),
     startDate: z.string().transform(v => new RFCDate(v)),
     endDate: z.nullable(z.string().transform(v => new RFCDate(v))).optional(),
     countryCode: z.nullable(z.string()).optional(),
@@ -100,6 +104,7 @@ export const ExemptionSpec$inboundSchema: z.ZodType<
 export type ExemptionSpec$Outbound = {
   exemptionType: string;
   certificateType?: string | null | undefined;
+  jurisdictionUsePercent?: string | null | undefined;
   startDate: string;
   endDate?: string | null | undefined;
   countryCode?: string | null | undefined;
@@ -119,6 +124,7 @@ export const ExemptionSpec$outboundSchema: z.ZodType<
   z.object({
     publicExemptionTypeEnum: PublicExemptionTypeEnum$outboundSchema,
     certificateType: z.nullable(z.string()).optional(),
+    jurisdictionUsePercent: z.nullable(z.string()).optional(),
     startDate: z.instanceof(RFCDate).transform(v => v.toString()),
     endDate: z.nullable(z.instanceof(RFCDate).transform(v => v.toString()))
       .optional(),
