@@ -96,7 +96,7 @@ async function $do(
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = encodeJSON("body", payload.ExemptionCreate, { explode: true });
+  const body = encodeJSON("body", payload.V1ExemptionCreate, { explode: true });
 
   const path = pathToFunc("/v1/exemptions")();
 

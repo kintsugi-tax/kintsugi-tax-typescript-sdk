@@ -11,7 +11,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type GetFilingsSummaryFilingsSummaryGetRequest = {
   /**
-   * Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files.
+   * Comma-separated list of who files the return: `KINTSUGI` or `PARTNER`. Matches any listed value. This is the filing's `executedBy`. For a portfolio caller, `PARTNER` returns only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent.
    */
   managedBy?: string | null | undefined;
   apiVersion?: RFCDate | undefined;

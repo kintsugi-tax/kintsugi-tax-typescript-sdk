@@ -29,7 +29,7 @@ export type SouthCarolinaFields = {
    */
   scStateTaxId: string;
   /**
-   * South Carolina SID (Single Identification Number): 8 digits assigned by the state for filing returns.
+   * South Carolina SID (Single Identification Number): 7 or 8 digits assigned by the state for filing returns.
    */
   scSid: string;
   /**
