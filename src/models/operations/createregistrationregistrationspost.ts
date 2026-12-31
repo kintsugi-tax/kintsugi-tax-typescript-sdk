@@ -41,6 +41,11 @@ export type CreateRegistrationRegistrationsPostRequest = {
     | tenanted.RegistrationRegisterRequest;
 };
 
+export type CreateRegistrationRegistrationsPostResponse = {
+  headers: { [k: string]: Array<string> };
+  result: tenanted.RegistrationCreateResult;
+};
+
 /** @internal */
 export const Body$inboundSchema: z.ZodType<Body, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
@@ -180,5 +185,72 @@ export function createRegistrationRegistrationsPostRequestFromJSON(
         JSON.parse(x),
       ),
     `Failed to parse 'CreateRegistrationRegistrationsPostRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateRegistrationRegistrationsPostResponse$inboundSchema:
+  z.ZodType<
+    CreateRegistrationRegistrationsPostResponse,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      Headers: z.record(z.array(z.string())).default({}),
+      Result: tenanted.RegistrationCreateResult$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "Headers": "headers",
+        "Result": "result",
+      });
+    })
+  );
+/** @internal */
+export type CreateRegistrationRegistrationsPostResponse$Outbound = {
+  Headers: { [k: string]: Array<string> };
+  Result: tenanted.RegistrationCreateResult$Outbound;
+};
+
+/** @internal */
+export const CreateRegistrationRegistrationsPostResponse$outboundSchema:
+  z.ZodType<
+    CreateRegistrationRegistrationsPostResponse$Outbound,
+    z.ZodTypeDef,
+    CreateRegistrationRegistrationsPostResponse
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      headers: z.record(z.array(z.string())),
+      result: tenanted.RegistrationCreateResult$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        headers: "Headers",
+        result: "Result",
+      });
+    })
+  );
+
+export function createRegistrationRegistrationsPostResponseToJSON(
+  createRegistrationRegistrationsPostResponse:
+    CreateRegistrationRegistrationsPostResponse,
+): string {
+  return JSON.stringify(
+    CreateRegistrationRegistrationsPostResponse$outboundSchema.parse(
+      createRegistrationRegistrationsPostResponse,
+    ),
+  );
+}
+export function createRegistrationRegistrationsPostResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  CreateRegistrationRegistrationsPostResponse,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateRegistrationRegistrationsPostResponse$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'CreateRegistrationRegistrationsPostResponse' from JSON`,
   );
 }
