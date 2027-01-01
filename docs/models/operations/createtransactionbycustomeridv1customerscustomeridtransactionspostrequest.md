@@ -12,7 +12,7 @@ let value:
     transactionCreate: {
       organizationId: "<id>",
       externalId: "<id>",
-      date: new Date("2025-11-11T09:58:14.743Z"),
+      date: new Date("2026-11-11T19:04:16.153Z"),
       addresses: [],
       transactionItems: [],
     },

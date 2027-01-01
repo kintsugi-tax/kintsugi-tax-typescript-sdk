@@ -9,7 +9,7 @@ import { TransactionItemWrite } from "@kintsugi-tax/tax-platform-sdk/models/tena
 
 let value: TransactionItemWrite = {
   externalProductId: "SKU-ABC",
-  date: new Date("2026-01-27T01:37:57.272Z"),
+  date: new Date("2027-01-27T09:03:15.997Z"),
   quantity: "3",
   amount: "10.00",
   taxAmountImported: "10.00",

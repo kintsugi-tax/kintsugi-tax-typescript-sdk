@@ -7,7 +7,7 @@ import { TransactionItemBuilder } from "@kintsugi-tax/tax-platform-sdk/models/v1
 
 let value: TransactionItemBuilder = {
   organizationId: "<id>",
-  date: new Date("2024-04-16T00:27:37.172Z"),
+  date: new Date("2025-04-16T22:08:19.456Z"),
   externalProductId: "<id>",
 };
 ```

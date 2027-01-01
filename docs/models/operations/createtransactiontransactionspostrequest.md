@@ -12,7 +12,7 @@ let value: CreateTransactionTransactionsPostRequest = {
   entitySource: "QUICKBOOKS",
   transactionCreate: {
     externalId: "order-1001",
-    date: new Date("2025-07-07T01:27:18.843Z"),
+    date: new Date("2026-07-07T13:20:39.902Z"),
     originalTransactionId: "tran_12345",
     publicCurrencyEnum: "USD",
     totalAmount: "10.00",
@@ -25,7 +25,7 @@ let value: CreateTransactionTransactionsPostRequest = {
     items: [
       {
         externalProductId: "SKU-ABC",
-        date: new Date("2026-02-07T22:09:30.927Z"),
+        date: new Date("2027-02-08T05:19:15.077Z"),
         quantity: "3",
         amount: "10.00",
         taxAmountImported: "10.00",

@@ -1,0 +1,21 @@
+# PublicSecurityQuestion
+
+A security question and answer for a jurisdiction portal sign-in.
+
+## Example Usage
+
+```typescript
+import { PublicSecurityQuestion } from "@kintsugi-tax/tax-platform-sdk/models/tenanted";
+
+let value: PublicSecurityQuestion = {
+  question: "What was the name of your first pet?",
+  answer: "Rex",
+};
+```
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         | Example                                                                                             |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `question`                                                                                          | *string*                                                                                            | :heavy_check_mark:                                                                                  | The security question prompt shown by the jurisdiction portal.                                      | What was the name of your first pet?                                                                |
+| `answer`                                                                                            | *string*                                                                                            | :heavy_check_mark:                                                                                  | The answer to the security question. Write-only: reveal it through the credentials reveal endpoint. | Rex                                                                                                 |

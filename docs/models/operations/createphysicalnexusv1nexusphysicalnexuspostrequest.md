@@ -11,7 +11,7 @@ let value: CreatePhysicalNexusV1NexusPhysicalNexusPostRequest = {
   physicalNexusCreate: {
     countryCodeEnum: "BN",
     stateCode: "<value>",
-    startDate: new RFCDate("2024-06-06"),
+    startDate: new RFCDate("2025-06-07"),
     physicalNexusCategory: "WAREHOUSE_AND_INVENTORY_PRESENCE",
   },
 };

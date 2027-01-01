@@ -9,8 +9,8 @@ import { BackFilingRequestPeriod } from "@kintsugi-tax/tax-platform-sdk/models/t
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: BackFilingRequestPeriod = {
-  startDate: new RFCDate("2025-02-17"),
-  endDate: new RFCDate("2026-07-22"),
+  startDate: new RFCDate("2026-02-18"),
+  endDate: new RFCDate("2027-07-22"),
   label: "<value>",
 };
 ```

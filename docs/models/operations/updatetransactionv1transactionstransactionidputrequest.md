@@ -11,12 +11,12 @@ let value: UpdateTransactionV1TransactionsTransactionIdPutRequest = {
   transactionUpdate: {
     organizationId: "<id>",
     externalId: "<id>",
-    date: new Date("2026-04-30T15:53:47.696Z"),
+    date: new Date("2027-04-30T21:16:08.181Z"),
     addresses: [],
     transactionItems: [
       {
         organizationId: "<id>",
-        date: new Date("2026-05-11T06:28:04.969Z"),
+        date: new Date("2027-05-11T11:36:29.271Z"),
         externalProductId: "<id>",
       },
     ],

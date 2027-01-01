@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Summarize filings
  *
  * @remarks
- * Count filings by lifecycle status and total the scope's tax across every organization your credential owns; send an `Organization-Id`, `Connection-Id` or `Entity-Id` selector to narrow to one. A status with no filings is omitted rather than reported as zero. Pass `managedBy` to count only the filings that one party files. For a portfolio caller, `managedBy=PARTNER` counts only the filings that one of the caller's portfolios files.
+ * Count filings by lifecycle status and total the scope's tax across every organization your credential owns; send an `Organization-Id`, `Connection-Id` or `Entity-Id` selector to narrow to one. A status with no filings is omitted rather than reported as zero. Pass `managedBy` to count only the filings that one party files. For a portfolio caller, `managedBy=PARTNER` counts only the filings that one of the caller's portfolios files. A portfolio caller whose portfolios all fail the plan check gets 403 when only `PARTNER` is sent.
  *
  * If set, this operation will use {@link Security.tenantedAPIKeyHeader} from the global security.
  */

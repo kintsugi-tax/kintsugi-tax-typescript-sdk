@@ -197,7 +197,7 @@ export type UtahRegistrationPayload = {
    */
   locality?: string | null | undefined;
   /**
-   * 6-digit Sales Tax PIN from the Utah sales tax license or mailed separately.
+   * 6-character Sales Tax PIN from the Utah sales tax license or mailed separately (letters or digits).
    */
   pinPlainText?: string | null | undefined;
 };

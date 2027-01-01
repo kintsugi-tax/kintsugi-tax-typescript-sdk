@@ -7,7 +7,7 @@ import { TransactionItemCreateUpdate } from "@kintsugi-tax/tax-platform-sdk/mode
 
 let value: TransactionItemCreateUpdate = {
   organizationId: "<id>",
-  date: new Date("2024-05-16T16:52:29.971Z"),
+  date: new Date("2025-05-17T13:52:53.374Z"),
   externalProductId: "<id>",
 };
 ```

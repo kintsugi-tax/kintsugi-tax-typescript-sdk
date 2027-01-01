@@ -9,7 +9,7 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 let value: PhysicalNexusRead = {
   countryCodeEnum: "JO",
   stateCode: "<value>",
-  startDate: new RFCDate("2026-04-29"),
+  startDate: new RFCDate("2027-04-29"),
   physicalNexusCategory: "MANUFACTURE_OR_PRODUCTION_IN_CANADA",
   id: "<id>",
 };
