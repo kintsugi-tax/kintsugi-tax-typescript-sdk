@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Get a jurisdiction's registration form
  *
  * @remarks
- * Return the fields a jurisdiction requires on a registration: a JSON Schema plus UI metadata for rendering the form. This is reference data shared by every organization, but a valid credential is still required. The schema's property names match the `jurisdictionSpecificFields` you send on a registration create. When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is an empty object and `metadata` is `null`.
+ * Return the fields a jurisdiction requires on a registration: a JSON Schema plus UI metadata for rendering the form. This is reference data shared by every organization, but a valid credential is still required. The schema's property names match the `jurisdictionSpecificFields` you send on a registration create. When the jurisdiction needs no jurisdiction-specific fields, `defaultForm` is `true`, the schema is an empty object and `metadata` is `null`. `importPreparation` says what to have ready before an import.
  *
  * If set, this operation will use {@link Security.tenantedAPIKeyHeader} from the global security.
  */

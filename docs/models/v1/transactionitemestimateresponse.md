@@ -6,7 +6,7 @@
 import { TransactionItemEstimateResponse } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 
 let value: TransactionItemEstimateResponse = {
-  date: new Date("2024-04-15T17:25:36.380Z"),
+  date: new Date("2025-04-16T15:06:41.766Z"),
   amount: "250.16",
 };
 ```

@@ -10,7 +10,7 @@ let value: UpdatePhysicalNexusV1NexusPhysicalNexusPhysicalNexusIdPutRequest = {
   physicalNexusId: "<id>",
   xOrganizationId: "org_12345",
   physicalNexusUpdate: {
-    startDate: new RFCDate("2024-10-03"),
+    startDate: new RFCDate("2025-10-03"),
     physicalNexusCategory: "EMPLOYEES_AGENTS_CONTRACTORS",
   },
 };

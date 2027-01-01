@@ -8,12 +8,12 @@ import { TransactionUpdate } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 let value: TransactionUpdate = {
   organizationId: "<id>",
   externalId: "<id>",
-  date: new Date("2026-11-15T09:43:56.470Z"),
+  date: new Date("2027-11-15T10:45:09.612Z"),
   addresses: [],
   transactionItems: [
     {
       organizationId: "<id>",
-      date: new Date("2026-05-11T06:28:04.969Z"),
+      date: new Date("2027-05-11T11:36:29.271Z"),
       externalProductId: "<id>",
     },
   ],

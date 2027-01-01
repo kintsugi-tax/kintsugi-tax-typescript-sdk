@@ -70,6 +70,7 @@ export type TransactionImportCustomer = {
   registrationNumber?: string | null | undefined;
   addressStatus?: AddressStatus | undefined;
   externalFriendlyId?: string | null | undefined;
+  customerGroupId?: string | null | undefined;
 };
 
 /** @internal */
@@ -98,6 +99,7 @@ export const TransactionImportCustomer$inboundSchema: z.ZodType<
     registration_number: z.nullable(z.string()).optional(),
     address_status: AddressStatus$inboundSchema.optional(),
     external_friendly_id: z.nullable(z.string()).optional(),
+    customer_group_id: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "street_1": "street1",
@@ -111,6 +113,7 @@ export const TransactionImportCustomer$inboundSchema: z.ZodType<
       "registration_number": "registrationNumber",
       "address_status": "addressStatus",
       "external_friendly_id": "externalFriendlyId",
+      "customer_group_id": "customerGroupId",
     });
   })
 );
@@ -135,6 +138,7 @@ export type TransactionImportCustomer$Outbound = {
   registration_number?: string | null | undefined;
   address_status?: string | undefined;
   external_friendly_id?: string | null | undefined;
+  customer_group_id?: string | null | undefined;
 };
 
 /** @internal */
@@ -163,6 +167,7 @@ export const TransactionImportCustomer$outboundSchema: z.ZodType<
     registrationNumber: z.nullable(z.string()).optional(),
     addressStatus: AddressStatus$outboundSchema.optional(),
     externalFriendlyId: z.nullable(z.string()).optional(),
+    customerGroupId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       street1: "street_1",
@@ -176,6 +181,7 @@ export const TransactionImportCustomer$outboundSchema: z.ZodType<
       registrationNumber: "registration_number",
       addressStatus: "address_status",
       externalFriendlyId: "external_friendly_id",
+      customerGroupId: "customer_group_id",
     });
   })
 );

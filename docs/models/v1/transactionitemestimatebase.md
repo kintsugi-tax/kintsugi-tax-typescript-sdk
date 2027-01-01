@@ -6,7 +6,7 @@
 import { TransactionItemEstimateBase } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 
 let value: TransactionItemEstimateBase = {
-  date: new Date("2026-01-14T21:46:54.339Z"),
+  date: new Date("2027-01-15T05:28:11.698Z"),
   amount: "511.85",
 };
 ```

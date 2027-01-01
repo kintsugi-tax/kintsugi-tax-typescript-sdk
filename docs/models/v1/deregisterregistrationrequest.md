@@ -9,7 +9,7 @@ import { DeregisterRegistrationRequest } from "@kintsugi-tax/tax-platform-sdk/mo
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: DeregisterRegistrationRequest = {
-  closureDate: new RFCDate("2026-09-16"),
+  closureDate: new RFCDate("2027-09-16"),
   deregistrationReasonEnum: "CLOSING_NEXUS_IN_STATE",
   finalReturnAcknowledged: true,
 };
