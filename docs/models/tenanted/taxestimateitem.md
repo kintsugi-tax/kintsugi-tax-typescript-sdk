@@ -23,7 +23,7 @@ let value: TaxEstimateItem = {
   taxAmount: "10.00",
   taxRate: "0.082500000",
   exempt: true,
-  exemptReason: "ZERO_RATE_TAX",
+  exemptReason: "REVERSE_CHARGE",
   taxItems: [],
 };
 ```

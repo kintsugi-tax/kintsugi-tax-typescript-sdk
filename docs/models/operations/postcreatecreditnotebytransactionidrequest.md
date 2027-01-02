@@ -10,7 +10,7 @@ let value: POSTCreateCreditNoteByTransactionIdRequest = {
   xOrganizationId: "org_12345",
   creditNoteCreate: {
     externalId: "<id>",
-    date: new Date("2024-10-25T18:28:15.690Z"),
+    date: new Date("2025-10-26T11:55:43.048Z"),
     status: "PENDING",
     totalAmount: 4871.21,
     currencyEnum: "GNF",

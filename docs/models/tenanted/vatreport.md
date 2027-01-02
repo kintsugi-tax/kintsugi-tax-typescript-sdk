@@ -15,8 +15,8 @@ let value: VatReport = {
   returnForm: "<value>",
   returnFormLabel: "<value>",
   filingEntityRegistrationNumber: null,
-  periodStart: new RFCDate("2024-01-15"),
-  periodEnd: new RFCDate("2025-07-25"),
+  periodStart: new RFCDate("2025-01-15"),
+  periodEnd: new RFCDate("2026-07-26"),
   currency: "Metical",
   sections: [],
   vatReturnSummary: {

@@ -8,7 +8,7 @@ import { EstimateTaxV1TaxEstimatePostRequest } from "@kintsugi-tax/tax-platform-
 let value: EstimateTaxV1TaxEstimatePostRequest = {
   xOrganizationId: "org_12345",
   transactionEstimatePublicRequest: {
-    date: new Date("2025-10-01T04:29:50.884Z"),
+    date: new Date("2026-10-01T14:30:02.389Z"),
     externalId: "<id>",
     currencyEnum: "JEP",
     transactionItems: [],

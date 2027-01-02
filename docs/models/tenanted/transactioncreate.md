@@ -9,7 +9,7 @@ import { TransactionCreate } from "@kintsugi-tax/tax-platform-sdk/models/tenante
 
 let value: TransactionCreate = {
   externalId: "order-1001",
-  date: new Date("2025-04-23T10:04:17.590Z"),
+  date: new Date("2026-04-23T23:35:42.757Z"),
   originalTransactionId: "tran_12345",
   publicCurrencyEnum: "USD",
   totalAmount: "10.00",
@@ -22,7 +22,7 @@ let value: TransactionCreate = {
   items: [
     {
       externalProductId: "SKU-ABC",
-      date: new Date("2026-02-07T22:09:30.927Z"),
+      date: new Date("2027-02-08T05:19:15.077Z"),
       quantity: "3",
       amount: "10.00",
       taxAmountImported: "10.00",

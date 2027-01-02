@@ -7,6 +7,12 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  ImportPreparationGuide,
+  ImportPreparationGuide$inboundSchema,
+  ImportPreparationGuide$Outbound,
+  ImportPreparationGuide$outboundSchema,
+} from "./importpreparationguide.js";
+import {
   JurisdictionFormMetadata,
   JurisdictionFormMetadata$inboundSchema,
   JurisdictionFormMetadata$Outbound,
@@ -37,6 +43,10 @@ export type JurisdictionFields = {
    * UI metadata for rendering the form. `null` when `defaultForm` is `true`.
    */
   metadata?: JurisdictionFormMetadata | null | undefined;
+  /**
+   * What to have ready before importing a registration here. `null` when nothing is recorded, which does not depend on `defaultForm`.
+   */
+  importPreparation?: ImportPreparationGuide | null | undefined;
 };
 
 /** @internal */
@@ -51,6 +61,8 @@ export const JurisdictionFields$inboundSchema: z.ZodType<
     defaultForm: z.boolean(),
     jurisdictionFieldsJsonSchema: z.record(z.any()),
     metadata: z.nullable(JurisdictionFormMetadata$inboundSchema).optional(),
+    importPreparation: z.nullable(ImportPreparationGuide$inboundSchema)
+      .optional(),
   })
 );
 /** @internal */
@@ -60,6 +72,7 @@ export type JurisdictionFields$Outbound = {
   defaultForm: boolean;
   jurisdictionFieldsJsonSchema: { [k: string]: any };
   metadata?: JurisdictionFormMetadata$Outbound | null | undefined;
+  importPreparation?: ImportPreparationGuide$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -74,6 +87,8 @@ export const JurisdictionFields$outboundSchema: z.ZodType<
     defaultForm: z.boolean(),
     jurisdictionFieldsJsonSchema: z.record(z.any()),
     metadata: z.nullable(JurisdictionFormMetadata$outboundSchema).optional(),
+    importPreparation: z.nullable(ImportPreparationGuide$outboundSchema)
+      .optional(),
   })
 );
 

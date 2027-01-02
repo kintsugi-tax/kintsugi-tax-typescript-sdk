@@ -9,7 +9,7 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 let value: OssRegistrationCountryRead = {
   id: "<id>",
   countryCodeEnum: "BT",
-  effectiveDate: new RFCDate("2024-11-06"),
+  effectiveDate: new RFCDate("2025-11-07"),
   ossCountryStatusEnum: "ACTIVE",
 };
 ```

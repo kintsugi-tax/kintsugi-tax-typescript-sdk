@@ -7,14 +7,14 @@ import { CreditNoteCreate } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 
 let value: CreditNoteCreate = {
   externalId: "<id>",
-  date: new Date("2025-04-22T00:27:29.737Z"),
+  date: new Date("2026-04-22T14:00:45.312Z"),
   status: "PENDING",
   totalAmount: 2510.95,
   currencyEnum: "LBP",
   transactionItems: [
     {
       externalId: "<id>",
-      date: new Date("2025-07-21T22:17:01.130Z"),
+      date: new Date("2026-07-22T09:50:50.126Z"),
       externalProductId: "<id>",
       quantity: "<value>",
       amount: "572.08",

@@ -7,7 +7,7 @@ import { PhysicalNexusUpdate } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: PhysicalNexusUpdate = {
-  startDate: new RFCDate("2026-08-19"),
+  startDate: new RFCDate("2027-08-19"),
   physicalNexusCategory: "OWN_LEASE_A_PROPERTY",
 };
 ```

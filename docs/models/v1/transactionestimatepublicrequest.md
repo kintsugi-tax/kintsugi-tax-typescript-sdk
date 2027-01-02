@@ -9,12 +9,12 @@ This model excludes internal fields like enriched_fields and total_amount that s
 import { TransactionEstimatePublicRequest } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 
 let value: TransactionEstimatePublicRequest = {
-  date: new Date("2024-03-15T23:27:34.414Z"),
+  date: new Date("2025-03-16T21:49:03.780Z"),
   externalId: "<id>",
   currencyEnum: "MDL",
   transactionItems: [
     {
-      date: new Date("2024-01-24T06:13:30.947Z"),
+      date: new Date("2025-01-24T05:42:57.360Z"),
       amount: "511.80",
     },
   ],

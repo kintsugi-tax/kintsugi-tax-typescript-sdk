@@ -10,7 +10,7 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: TransactionUpdate = {
   externalId: "order-1001",
-  date: new Date("2026-11-15T09:43:56.470Z"),
+  date: new Date("2027-11-15T10:45:09.612Z"),
   publicCurrencyEnum: "USD",
   totalAmount: "10.00",
   addresses: [
@@ -22,7 +22,7 @@ let value: TransactionUpdate = {
   items: [
     {
       externalProductId: "SKU-ABC",
-      date: new Date("2026-02-07T22:09:30.927Z"),
+      date: new Date("2027-02-08T05:19:15.077Z"),
       quantity: "3",
       amount: "10.00",
       taxAmountImported: "10.00",
@@ -31,7 +31,8 @@ let value: TransactionUpdate = {
   ],
   source: "API",
   requiresExemption: {
-    publicExemptionTypeEnum: "partial",
+    publicExemptionTypeEnum: "mpu_blanket",
+    jurisdictionUsePercent: "25.00",
     startDate: new RFCDate("2026-01-01"),
     endDate: new RFCDate("2026-12-31"),
     countryCode: "US",
