@@ -19,7 +19,7 @@ import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: TransactionEmbeddedExemption = {
   exemptionType: "customer",
-  startDate: new RFCDate("2026-10-12"),
+  startDate: new RFCDate("2027-10-12"),
 };
 ```
 

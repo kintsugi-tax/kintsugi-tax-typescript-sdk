@@ -18,8 +18,8 @@ let value: FilingPage = {
       filingCategory: "REGULAR",
       publicTaxTypeEnum: "USE_TAX",
       countryCode: "US",
-      startDate: new RFCDate("2025-10-25"),
-      endDate: new RFCDate("2026-11-13"),
+      startDate: new RFCDate("2026-10-26"),
+      endDate: new RFCDate("2027-11-13"),
       isPrepayment: false,
       isFinal: true,
       transactionCount: 671527,
@@ -80,8 +80,8 @@ let value: FilingPage = {
           returnForm: "<value>",
           returnFormLabel: "<value>",
           filingEntityRegistrationNumber: "<value>",
-          periodStart: new RFCDate("2025-03-21"),
-          periodEnd: new RFCDate("2024-12-02"),
+          periodStart: new RFCDate("2026-03-22"),
+          periodEnd: new RFCDate("2025-12-02"),
           currency: "Naira",
           sections: [
             {
@@ -114,8 +114,8 @@ let value: FilingPage = {
           returnForm: "<value>",
           returnFormLabel: "<value>",
           filingEntityRegistrationNumber: "<value>",
-          periodStart: new RFCDate("2025-03-06"),
-          periodEnd: new RFCDate("2026-10-04"),
+          periodStart: new RFCDate("2026-03-07"),
+          periodEnd: new RFCDate("2027-10-04"),
           currency: "Metical",
           sections: [],
           vatReturnSummary: {

@@ -8,7 +8,7 @@ import { TransactionPublicRequest } from "@kintsugi-tax/tax-platform-sdk/models/
 let value: TransactionPublicRequest = {
   organizationId: "<id>",
   externalId: "<id>",
-  date: new Date("2026-08-06T06:22:13.173Z"),
+  date: new Date("2027-08-06T09:36:19.402Z"),
   addresses: [
     {
       addressType: "SHIP_FROM",

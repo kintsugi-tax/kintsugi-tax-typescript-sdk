@@ -11,7 +11,7 @@ let value:
     registrationId: "regs_123456",
     xOrganizationId: "org_12345",
     deregisterRegistrationRequest: {
-      closureDate: new RFCDate("2025-01-10"),
+      closureDate: new RFCDate("2026-01-10"),
       deregistrationReasonEnum: "CLOSING_NEXUS_IN_STATE",
       finalReturnAcknowledged: true,
     },

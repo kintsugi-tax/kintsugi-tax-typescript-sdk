@@ -10,7 +10,7 @@ let value: CreateTransactionV1TransactionsPostRequest = {
   transactionPublicRequest: {
     organizationId: "<id>",
     externalId: "<id>",
-    date: new Date("2025-04-07T07:16:56.064Z"),
+    date: new Date("2026-04-07T21:09:31.706Z"),
     addresses: [
       {
         addressType: "SHIP_FROM",
@@ -19,7 +19,7 @@ let value: CreateTransactionV1TransactionsPostRequest = {
     transactionItems: [
       {
         organizationId: "<id>",
-        date: new Date("2024-04-15T14:57:10.761Z"),
+        date: new Date("2025-04-16T12:38:24.274Z"),
         externalProductId: "<id>",
       },
     ],

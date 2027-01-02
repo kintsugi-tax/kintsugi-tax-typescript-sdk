@@ -6,12 +6,12 @@
 import { TransactionEstimateResponse } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 
 let value: TransactionEstimateResponse = {
-  date: new Date("2025-06-27T15:48:30.039Z"),
+  date: new Date("2026-06-28T03:54:12.274Z"),
   externalId: "<id>",
   currencyEnum: "ALL",
   transactionItems: [
     {
-      date: new Date("2025-01-26T05:18:30.923Z"),
+      date: new Date("2026-01-26T20:44:30.129Z"),
       amount: "102.26",
     },
   ],

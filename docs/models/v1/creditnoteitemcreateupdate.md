@@ -7,7 +7,7 @@ import { CreditNoteItemCreateUpdate } from "@kintsugi-tax/tax-platform-sdk/model
 
 let value: CreditNoteItemCreateUpdate = {
   externalId: "<id>",
-  date: new Date("2026-05-09T16:48:14.799Z"),
+  date: new Date("2027-05-09T21:58:42.815Z"),
   externalProductId: "<id>",
   quantity: "<value>",
   amount: "446.87",

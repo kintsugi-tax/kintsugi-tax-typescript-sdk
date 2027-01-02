@@ -7,8 +7,8 @@ import { FilingRead } from "@kintsugi-tax/tax-platform-sdk/models/v1";
 import { RFCDate } from "@kintsugi-tax/tax-platform-sdk/types";
 
 let value: FilingRead = {
-  startDate: new RFCDate("2026-06-13"),
-  endDate: new RFCDate("2025-06-22"),
+  startDate: new RFCDate("2027-06-13"),
+  endDate: new RFCDate("2026-06-22"),
   countryCodeEnum: "VC",
   id: "<id>",
   registrationId: "<id>",

@@ -18,7 +18,7 @@ let value: UpdateCreditNoteTransactionsTransactionIdPatchRequest = {
     items: [
       {
         externalProductId: "SKU-ABC",
-        date: new Date("2026-02-07T22:09:30.927Z"),
+        date: new Date("2027-02-08T05:19:15.077Z"),
         quantity: "3",
         amount: "10.00",
         taxAmountImported: "10.00",

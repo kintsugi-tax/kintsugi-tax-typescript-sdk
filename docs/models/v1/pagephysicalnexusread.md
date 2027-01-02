@@ -11,7 +11,7 @@ let value: PagePhysicalNexusRead = {
     {
       countryCodeEnum: "TM",
       stateCode: "<value>",
-      startDate: new RFCDate("2024-07-18"),
+      startDate: new RFCDate("2025-07-19"),
       physicalNexusCategory: "INVENTORY",
       id: "<id>",
     },
